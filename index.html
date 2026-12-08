@@ -811,6 +811,92 @@ body.light .crop-box{background:#fff;color:#1f2937}
 .chat-box.is-locked .chat-head>div:last-child{display:none}
 .chat-box.is-locked .chat-window{height:calc(100dvh - 250px);min-height:380px}
 @media(max-width:768px){.chat-box.is-locked .chat-window{height:calc(100dvh - 290px)}}
+
+/* nova12: đăng bài qua nút + */
+#composeModal{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,1,12,.72)}
+#composeModal.show{display:flex}
+.compose-sheet{width:100%;max-width:560px;max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:24px;padding:14px}
+.compose-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px;font-size:17px}
+.compose-head button{background:none;border:0;color:var(--muted);padding:6px}
+.compose-sheet .create{margin:0}
+@media(max-width:768px){#composeModal{align-items:flex-start;padding:12px}.compose-sheet{max-height:calc(100dvh - 24px)}}
+/* nova12: thẻ bài viết gọn */
+.post-card .post-head{justify-content:flex-start;gap:12px}
+.post-card .post-head .mini-avatar{width:46px;height:46px;flex-shrink:0}
+.post-card .user-info-area{flex:1;min-width:0}
+.post-card .actions{gap:18px}
+.post-card .action{flex:0 0 auto;background:none;border:0;padding:6px 4px;font-size:14px}
+.post-card .action .ico{width:21px;height:21px}
+.post-card .action:last-child{margin-left:auto}
+
+/* nova13: giao diện chat */
+body.on-chat .icon-btn{background:none!important;border-color:transparent!important;box-shadow:none!important;outline:0}
+#chat>h2{display:none}
+.chat-face{position:relative;display:inline-flex;flex-shrink:0}
+.chat-face .on-dot{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid var(--bg)}
+.chat-tabs .chat-tab{padding:6px 16px 6px 7px;border-radius:30px;gap:8px;min-height:44px;flex-shrink:0}
+.chat-tab .mini-avatar{width:30px;height:30px;font-size:12px}
+.chat-tab.new{border-style:dashed;padding-left:16px}
+.chat-head .chat-title{gap:11px;min-width:0;flex:1}
+.chat-title .mini-avatar{width:44px;height:44px}
+.ct-text{min-width:0}
+.ct-name{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct-sub{font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap}
+.chat-head button.secondary{background:none!important;border:0!important;box-shadow:none;padding:7px!important}
+.chat-head button.secondary .ico{width:21px;height:21px}
+.chat-head .lbl{display:none}
+.message-wrapper.other{padding-left:42px}
+.msg-face{position:absolute;left:0;bottom:0;width:34px;height:34px;font-size:13px}
+.message{padding:11px 16px;border-radius:18px}
+.message.me{background:linear-gradient(135deg,#9d4edd,#5b45d6)}
+.msg-time{font-size:11px;margin-top:4px;display:flex;align-items:center;gap:4px}
+.ticks{color:#8b7cff;display:inline-flex}
+.chat-input.main-input{align-items:center;gap:6px}
+.ci-btn{background:none;border:0;color:var(--muted);padding:6px;display:inline-flex;flex-shrink:0}
+.ci-btn .ico{width:23px;height:23px}
+.ci-field{flex:1;min-width:0;display:flex;align-items:center;background:var(--input-bg);border:1px solid var(--border);border-radius:13px;padding-right:4px}
+.ci-field:focus-within{border-color:var(--purple)}
+.chat-input .ci-field input{background:none;border:0}
+.chat-input.main-input button.send{background:linear-gradient(135deg,#9d4edd,#5b45d6);align-self:stretch;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:600;padding:0 14px}
+.message-wrapper .msg-line{width:100%}
+@media(max-width:768px){
+ .chat-window{height:calc(100dvh - 360px)}
+ .chat-head{padding:10px;gap:4px}
+ .chat-head button.secondary{padding:6px 4px!important}
+ .chat-head>div:last-child{gap:2px!important}
+ .chat-title .mini-avatar{width:38px;height:38px}
+ .ct-name{font-size:15px}
+ .ct-sub{font-size:11px;white-space:normal;line-height:1.35}
+ .chat-input.main-input{padding:8px;gap:3px}
+ .ci-btn{padding:5px 3px}
+ .chat-input .ci-field input{padding:11px 6px 11px 10px}
+}
+.nav-btn[data-page="chat"]{position:relative}
+.nav-btn[data-page="chat"].unread::after{content:"";position:absolute;top:8px;right:calc(50% - 17px);width:9px;height:9px;border-radius:50%;background:#a855f7;box-shadow:0 0 8px #a855f7}
+
+/* nova14: giao diện group */
+.g-create{margin-top:15px}
+.g-label{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px}
+.g-row{display:flex;gap:10px}
+.g-row .primary{border-radius:12px;padding:0 18px;white-space:nowrap}
+.g-field{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--input-bg);border:1px solid var(--border);border-radius:12px;color:var(--muted)}
+.g-field input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);padding:12px 0}
+.g-pick{display:none;margin-top:12px}.g-create.open .g-pick{display:block}
+.g-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1px solid var(--border);border-radius:14px;background:var(--card-bg);margin-bottom:16px}
+.g-tabs button{background:none;border:0;border-radius:10px;padding:10px 4px;color:var(--muted);font-weight:600}
+.g-tabs button.on{background:var(--input-bg);color:var(--text)}
+.g-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.g-head button{background:none;border:0;color:var(--muted)}
+.g-item{border-bottom:1px solid var(--border);padding:11px 0}
+.g-line{display:flex;align-items:center;gap:10px}
+.g-logo{position:relative;width:48px;height:48px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;background:var(--input-bg);border:1px solid var(--border)}
+.g-logo i{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#7c3aed;color:#fff;font-size:12px}
+.g-info{flex:1;min-width:0}
+.g-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-open{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:11px;white-space:nowrap;font-size:13px}
+.g-more{background:none;border:0;color:var(--muted);padding:8px 2px;letter-spacing:1px}
+.g-manage{margin-top:8px}
+.g-manage>button{margin-top:10px}
 </style>
 </head>
 
@@ -906,7 +992,7 @@ body.light .crop-box{background:#fff;color:#1f2937}
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><line x1="12" y1="15" x2="12" y2="21"/></symbol>
   <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 17l2-10 5 4 2-6 2 6 5-4 2 10H3z"/><line x1="3" y1="20" x2="21" y2="20"/></symbol>
   <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M8.5 3h7l-2 7h-3z"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol><symbol id="i-checks" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
 
   <!-- Row 7 -->
   <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></symbol>
@@ -1015,44 +1101,6 @@ body.light .crop-box{background:#fff;color:#1f2937}
    <div class="card" id="moodBoxHome"></div>
    <div class="card" id="bdayBoxHome"></div>
    <div class="card" id="notesBoxHome"></div>
-   <div class="card create">
-    <textarea id="postText" maxlength="3000" placeholder="Bạn đang nghĩ gì? Gõ @ để gắn thẻ bạn bè, dùng #hashtag (tối đa 3000 chữ)..." oninput="handlePostInput(this)" onkeyup="handlePostInput(this)" onclick="handlePostInput(this)"></textarea>
-    <div class="char-counter" id="postCharCounter">0 / 3000 chữ</div>
-    
-    <!-- Hộp gợi ý @mention bạn bè -->
-    <div id="mentionDropdown"></div>
-
-    <div id="postImagePreviewContainer" style="display:none;margin-top:10px;">
-      <div id="postImageGrid" style="display:grid;grid-template-columns:repeat(4, 1fr);gap:8px;"></div>
-    </div>
-
-    <div class="post-opts" id="postOpts">
-     <div class="opt-row">
-      <span class="opt-label">Chế độ đăng</span>
-      <div class="seg" id="privacySeg">
-       <button type="button" data-v="PUBLIC" class="on"><svg class="ico"><use href="#i-globe"/></svg> Công khai</button>
-       <button type="button" data-v="FRIENDS"><svg class="ico"><use href="#i-users"/></svg> Bạn bè</button>
-       <button type="button" data-v="ONLY_ME"><svg class="ico"><use href="#i-lock"/></svg> Riêng tư</button>
-      </div>
-      <input type="hidden" id="postPrivacy" value="PUBLIC">
-     </div>
-     <div class="opt-row">
-      <span class="opt-label">Ẩn danh</span>
-      <label class="tgl"><input type="checkbox" id="postAnonymous" checked><span class="tgl-slider"></span></label>
-      <span id="anonHint" class="muted">BẬT — người khác chỉ thấy "Anonymous"</span>
-     </div>
-     <div class="opt-row">
-      <span class="opt-label">Nhạy cảm</span>
-      <label class="tgl"><input type="checkbox" id="postSensitive"><span class="tgl-slider"></span></label>
-      <span class="muted">Che ảnh/chữ (máu me, 18+, độc hại...)</span>
-     </div>
-    </div>
-    <div class="row" style="margin-top:12px;gap:8px;">
-     <button class="secondary" style="padding:8px 12px;font-size:14px" onclick="document.getElementById('postImageFile').click()" title="Đính kèm ảnh (tối đa 8)"><svg class="ico"><use href="#i-camera"/></svg> Ảnh</button>
-     <button class="secondary" id="optToggle" style="padding:8px 12px;font-size:14px;flex:1" onclick="togglePostOpts()" title="Chế độ đăng · Ẩn danh · Nhạy cảm"><svg class="ico"><use href="#i-settings"/></svg> <span id="optSummary"></span></button>
-     <button class="primary" id="postBtn" onclick="createPost()">Đăng</button>
-    </div>
-   </div>
    <div class="feed-tabs" id="feedTabs">
     <button class="on" data-f="foryou" onclick="setFeedMode('foryou')"><svg class="ico"><use href="#i-sparkles"/></svg> Dành cho bạn</button>
     <button data-f="latest" onclick="setFeedMode('latest')"><svg class="ico"><use href="#i-clock"/></svg> Mới nhất</button>
@@ -1090,7 +1138,7 @@ body.light .crop-box{background:#fff;color:#1f2937}
     <div class="chat-head">
      <div class="chat-title" id="chatTitle">Chưa chọn cuộc trò chuyện</div>
      <div style="display:flex;gap:6px;">
-      <button class="secondary" style="padding:6px 10px;font-size:13px" onclick="toggleKeyPanel()"><svg class="ico"><use href="#i-lock"/></svg><span class="lbl"> Mã</span></button>
+      <button class="secondary" style="padding:6px 10px;font-size:13px" onclick="toggleKeyPanel()" title="Mã cuộc trò chuyện"><svg class="ico"><use href="#i-key"/></svg><span class="lbl"> Mã</span></button>
       <button class="secondary" style="padding:6px 10px;font-size:13px" onclick="openBgModal()" title="Đổi nền cuộc trò chuyện"><svg class="ico"><use href="#i-palette"/></svg><span class="lbl"> Nền</span></button>
       <button id="lockBtn" class="secondary" style="padding:6px 10px;font-size:13px;color:var(--danger);border-color:var(--danger);" title="Khóa / Mở khóa cuộc trò chuyện"><svg class="ico"><use href="#i-lock"/></svg><span class="lbl"> Khóa lại</span></button>
       <button class="secondary" style="padding:6px 10px;font-size:13px" onclick="clearChatMessages()" title="Xóa tất cả tin nhắn (giữ bạn bè)"><svg class="ico"><use href="#i-trash"/></svg><span class="lbl"> Xóa</span></button>
@@ -1110,22 +1158,35 @@ body.light .crop-box{background:#fff;color:#1f2937}
     <div class="chat-window" id="chatWindow"><div id="messages"></div></div>
 
     <div id="emojiPanelMain" class="emoji-panel"></div>
-    <div class="chat-input">
-     <button class="secondary" style="padding:0 10px;font-size:16px" onclick="toggleEmoji('Main')" title="Emoji"><svg class="ico"><use href="#i-smile"/></svg></button>
-     <button class="secondary" style="padding:0 10px;font-size:16px" onclick="document.getElementById('chatImageFile').click()" title="Gửi ảnh"><svg class="ico"><use href="#i-camera"/></svg></button>
-     <input id="messageInput" placeholder="Nhập tin nhắn..." autocomplete="off" onkeydown="if(event.key==='Enter')sendMessage()">
-     <button class="send" onclick="sendMessage()">Gửi</button>
+    <div class="chat-input main-input">
+     <button class="ci-btn" onclick="document.getElementById('chatImageFile').click()" title="Gửi ảnh từ thư viện" aria-label="Gửi ảnh từ thư viện"><svg class="ico"><use href="#i-plus"/></svg></button>
+     <button class="ci-btn" onclick="document.getElementById('chatCameraFile').click()" title="Chụp ảnh" aria-label="Chụp ảnh"><svg class="ico"><use href="#i-camera"/></svg></button>
+     <div class="ci-field">
+      <input id="messageInput" placeholder="Nhập tin nhắn..." autocomplete="off" onkeydown="if(event.key==='Enter')sendMessage()">
+      <button class="ci-btn" onclick="toggleEmoji('Main')" title="Emoji" aria-label="Emoji"><svg class="ico"><use href="#i-smile"/></svg></button>
+     </div>
+     <button class="send" onclick="sendMessage()"><svg class="ico"><use href="#i-send"/></svg> Gửi</button>
     </div>
    </div>
   </section>
 
   <section id="groups" class="page">
    <div class="friends-top"><h2><svg class="ico"><use href="#i-users"/></svg> Group & Thành viên</h2><button class="secondary" style="padding:8px 14px" onclick="showPage('friends')"><svg class="ico"><use href="#i-arrow-left"/></svg> Bạn bè</button></div>
-   <div class="card" style="margin-top:15px">
-    <input id="groupName" class="input" placeholder="Tên group mới" maxlength="40">
-    <div class="muted" style="margin-bottom:4px">Chọn bạn bè để thêm vào group:</div>
-    <div id="groupPicker" style="max-height:170px;overflow:auto;margin-bottom:10px"></div>
-    <button class="primary full" onclick="createGroup()"><svg class="ico"><use href="#i-plus"/></svg> Tạo group</button>
+   <div class="card g-create" id="groupCreate">
+    <div class="g-label"><svg class="ico"><use href="#i-plus"/></svg> Tạo nhóm mới</div>
+    <div class="g-row">
+     <label class="g-field"><svg class="ico"><use href="#i-users"/></svg><input id="groupName" placeholder="Tên group mới..." maxlength="40" onfocus="document.getElementById('groupCreate').classList.add('open')"></label>
+     <button class="primary" onclick="createGroup()"><svg class="ico"><use href="#i-plus"/></svg> Tạo</button>
+    </div>
+    <div class="g-pick">
+     <div class="muted" style="margin-bottom:4px">Chọn bạn bè để thêm vào group:</div>
+     <div id="groupPicker" style="max-height:170px;overflow:auto"></div>
+    </div>
+   </div>
+   <div class="g-tabs">
+    <button class="on" data-g="mine" onclick="setGroupTab('mine')">Nhóm của bạn</button>
+    <button data-g="explore" onclick="setGroupTab('explore')">Khám phá</button>
+    <button data-g="invites" onclick="setGroupTab('invites')">Lời mời</button>
    </div>
    <div id="groupList"></div>
   </section>
@@ -1438,6 +1499,50 @@ body.light .crop-box{background:#fff;color:#1f2937}
  <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><svg class="ico"><use href="#i-user"/></svg>Me</button>
 </nav>
 
+<div id="composeModal" onclick="if(event.target===this)closeCompose()">
+ <div class="compose-sheet" role="dialog" aria-modal="true" aria-label="Tạo bài viết">
+  <div class="compose-head"><b>Tạo bài viết</b><button type="button" onclick="closeCompose()" aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button></div>
+   <div class="card create">
+    <textarea id="postText" maxlength="3000" placeholder="Bạn đang nghĩ gì? Gõ @ để gắn thẻ bạn bè, dùng #hashtag (tối đa 3000 chữ)..." oninput="handlePostInput(this)" onkeyup="handlePostInput(this)" onclick="handlePostInput(this)"></textarea>
+    <div class="char-counter" id="postCharCounter">0 / 3000 chữ</div>
+    
+    <!-- Hộp gợi ý @mention bạn bè -->
+    <div id="mentionDropdown"></div>
+
+    <div id="postImagePreviewContainer" style="display:none;margin-top:10px;">
+      <div id="postImageGrid" style="display:grid;grid-template-columns:repeat(4, 1fr);gap:8px;"></div>
+    </div>
+
+    <div class="post-opts" id="postOpts">
+     <div class="opt-row">
+      <span class="opt-label">Chế độ đăng</span>
+      <div class="seg" id="privacySeg">
+       <button type="button" data-v="PUBLIC" class="on"><svg class="ico"><use href="#i-globe"/></svg> Công khai</button>
+       <button type="button" data-v="FRIENDS"><svg class="ico"><use href="#i-users"/></svg> Bạn bè</button>
+       <button type="button" data-v="ONLY_ME"><svg class="ico"><use href="#i-lock"/></svg> Riêng tư</button>
+      </div>
+      <input type="hidden" id="postPrivacy" value="PUBLIC">
+     </div>
+     <div class="opt-row">
+      <span class="opt-label">Ẩn danh</span>
+      <label class="tgl"><input type="checkbox" id="postAnonymous" checked><span class="tgl-slider"></span></label>
+      <span id="anonHint" class="muted">BẬT — người khác chỉ thấy "Anonymous"</span>
+     </div>
+     <div class="opt-row">
+      <span class="opt-label">Nhạy cảm</span>
+      <label class="tgl"><input type="checkbox" id="postSensitive"><span class="tgl-slider"></span></label>
+      <span class="muted">Che ảnh/chữ (máu me, 18+, độc hại...)</span>
+     </div>
+    </div>
+    <div class="row" style="margin-top:12px;gap:8px;">
+     <button class="secondary" style="padding:8px 12px;font-size:14px" onclick="document.getElementById('postImageFile').click()" title="Đính kèm ảnh (tối đa 8)"><svg class="ico"><use href="#i-camera"/></svg> Ảnh</button>
+     <button class="secondary" id="optToggle" style="padding:8px 12px;font-size:14px;flex:1" onclick="togglePostOpts()" title="Chế độ đăng · Ẩn danh · Nhạy cảm"><svg class="ico"><use href="#i-settings"/></svg> <span id="optSummary"></span></button>
+     <button class="primary" id="postBtn" onclick="createPost()">Đăng</button>
+    </div>
+   </div>
+ </div>
+</div>
+
 <div id="modal" class="modal" onclick="if(event.target===this)closeModal()">
  <div class="modal-box">
   <h3>Chia sẻ bài viết</h3>
@@ -1473,6 +1578,7 @@ body.light .crop-box{background:#fff;color:#1f2937}
 
 <input id="avatarFile" type="file" accept="image/*" style="display:none" onchange="changeAvatar(this)">
 <input id="chatBgFile" type="file" accept="image/*" style="display:none" onchange="setChatBgImage(this)">
+<input id="chatCameraFile" type="file" accept="image/*" capture="environment" style="display:none" onchange="sendChatImage(this)">
 <input id="chatImageFile" type="file" accept="image/*" style="display:none" onchange="sendChatImage(this)">
 <input id="floatImageFile" type="file" accept="image/*" style="display:none" onchange="sendFloatImage(this)">
 <input id="postImageFile" type="file" accept="image/*" multiple style="display:none" onchange="previewPostImage(this)">
@@ -2278,6 +2384,7 @@ function attachFloatMessages(chatId) {
 
   floatMsgUnsub = onSnapshot(query(collection(db, "chats", chatId, "messages"), orderBy("createdAt", "asc"), limit(100)), async s => {
     floatDocs = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    markRead(chatId, floatDocs);
     floatTexts = await Promise.all(floatDocs.map(m => decrypt(m, chatObj)));
     renderFloat(true);
   }, err => { console.error(err); toast("Không tải được tin nhắn"); });
@@ -2372,6 +2479,8 @@ window.showPage = page => {
   if (page === "groups") { renderGroups(); renderGroupPicker(); }
   if (page === "notifications") renderNotifications();
   if (page === "profile") { updateProfileView(); renderMyPosts(); renderMyShares(); renderMyComments(); }
+  document.body.classList.toggle("on-chat", page === "chat");
+  if (me) updateChatDot();
   document.body.classList.toggle("on-profile", page === "profile" || page === "userProfile");
   if (page === "a11y") renderA11y();
   if (page === "settings") { renderVibBtn(); initBdayForm(); $("newName").value = me?.name || ""; $("newHandle").value = me?.handle || ""; $("myNidLine").textContent = me?.nid ? "NOVA ID của bạn: " + me.nid + " (cố định)" : ""; }
@@ -2495,6 +2604,7 @@ window.createPost = async () => {
     renderPostImagePreviews();
     $("mentionDropdown").classList.remove("show");
     const counter = $("postCharCounter"); if (counter) counter.textContent = "0 / 3000 chữ";
+    closeCompose();
     toast("Đăng bài thành công");
   } catch (e) {
     console.error(e);
@@ -2555,12 +2665,23 @@ window.switchUPTab = (tab, btn) => {
   }
 };
 
+const loadingAuthors = new Set();
+function loadPostAuthor(uid){
+  if (loadingAuthors.has(uid)) return;
+  loadingAuthors.add(uid);
+  getUser(uid).then(u => {
+    if (!u.avatar) return;
+    document.querySelectorAll(`.post-card .post-head .mini-avatar[data-uid="${CSS.escape(uid)}"]`)
+      .forEach(el => el.innerHTML = `<img src="${escapeHTML(u.avatar)}" alt="">`);
+  }).finally(() => loadingAuthors.delete(uid));
+}
+
 function postHTML(p, withActions = true, ctx = "feed"){
   const mine = p.userId === me.id;
   const isAnon = p.isAnonymous ?? true;
   const privacy = p.privacy || "PUBLIC";
 
-  let displayName = isAnon ? `${ico("mask")} Anonymous` : escapeHTML(p.authorName || "Người dùng NOVA");
+  let displayName = isAnon ? "Anonymous" : escapeHTML(p.authorName || "Người dùng NOVA");
   let displayHandle = isAnon ? "@anonymous" : "@" + escapeHTML(p.authorHandle || "user");
   if (mine) { displayName += isAnon ? " (bạn)" : " (chính bạn)"; }
   const anonTag = mine ? (isAnon ? `<span class="anon-tag">[Ẩn danh]</span>` : `<span class="name-tag">[Hiện tên]</span>`) : "";
@@ -2577,15 +2698,21 @@ function postHTML(p, withActions = true, ctx = "feed"){
   const ts = p.createdAt || new Date();
   const cKey = ctx + ":" + p.id;
 
-  let html = `<div class="card">
+  const author = isAnon ? null : userCache.get(p.userId);
+  if (!isAnon && p.userId && !author) loadPostAuthor(p.userId);
+  const avatar = isAnon ? `<div class="mini-avatar">${ico("mask")}</div>`
+    : avatarHTML({ id: p.userId, name: p.authorName, avatar: author?.avatar });
+
+  let html = `<div class="card post-card">
     <div class="post-head">
+      ${avatar}
       <div class="user-info-area">
         <span class="user" ${(!isAnon && p.userId) ? `data-uid="${escapeHTML(p.userId)}"` : ""}>${displayName}${anonTag}</span>
         <span class="user-handle">${displayHandle}</span>
       </div>
       <span class="time">${ago(ts)} <span class="privacy-badge">${privacyLabel}</span></span>
     </div>
-    <div class="post-id">Post ID: ${escapeHTML(p.postCode)}</div>
+    ${isAnon ? `<div class="post-id">Post ID: ${escapeHTML(p.postCode)}</div>` : ""}
     ${p.text ? sensWrap(p, `<div class="post-text">${formatPostText(p.text)}</div>`, "txt") : ""}`;
 
   const imgs = p.images || (p.image ? [p.image] : []);
@@ -2608,7 +2735,7 @@ function postHTML(p, withActions = true, ctx = "feed"){
     html += `<div class="actions">
       <button class="action ${liked ? "liked" : ""}" onclick="likePost('${p.id}')">${ico("heart")} ${likes.length}</button>
       <button class="action" onclick="toggleComments('${p.id}','${ctx}')">${ico("comment")} ${comments.length}</button>
-      <button class="action" onclick="openShare('${p.id}')">${ico("share")} Share</button>
+      <button class="action" onclick="openShare('${p.id}')">${ico("share")}</button>
       ${!mine ? `<button class="action" title="Báo cáo nội dung nhạy cảm" onclick="reportPost('${p.id}')">${ico("flag")}</button>` : ""}
       ${mine ? `<button class="action" style="color:var(--danger)" onclick="deletePost('${p.id}')">${ico("trash")}</button>` : ""}
     </div>
@@ -2842,9 +2969,14 @@ window.setFeedMode = m => {
   renderFeed();
 };
 window.composeNow = () => {
-  showPage("home"); window.scrollTo({ top: 0, behavior: "smooth" });
-  setTimeout(() => $("postText")?.focus(), 250);
+  $("composeModal").classList.add("show");
+  $("postText").focus();
 };
+window.closeCompose = () => {
+  $("composeModal").classList.remove("show");
+  $("mentionDropdown").classList.remove("show");
+};
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeCompose(); });
 function renderFeed(){
   if (!me) return;
   const focused = document.activeElement?.id || "";
@@ -3760,6 +3892,7 @@ async function renderGroupPicker(){
 window.createGroup = async () => {
   const name = $("groupName").value.trim();
   const picked = [...$("groupPicker").querySelectorAll("input:checked")].map(i => i.value);
+  $("groupCreate").classList.add("open");
   if (!name) { toast("Nhập tên group"); return; }
   if (!picked.length) { toast("Chọn ít nhất 1 thành viên"); return; }
   const members = [me.id, ...new Set(picked)];
@@ -3767,37 +3900,60 @@ window.createGroup = async () => {
     const key = generateChatKey();
     const ref = await addDoc(collection(db,"chats"), { type: "group", name, owner: me.id, members, keyCheck: await makeKeyCheck(key), createdAt: serverTimestamp(), lastAt: serverTimestamp() });
     saveKey(ref.id, key);
-    $("groupName").value = ""; $("groupPicker").querySelectorAll("input").forEach(i => i.checked = false);
+    $("groupName").value = ""; $("groupCreate").classList.remove("open"); $("groupPicker").querySelectorAll("input").forEach(i => i.checked = false);
     currentChat = ref.id; showPage("chat"); attachMessages(); toast("Đã tạo group");
   } catch (e) { console.error(e); toast("Tạo group thất bại"); }
 };
 
+let groupTab = "mine", groupShowAll = false, groupRender = 0;
+const groupOpen = new Set();
+window.setGroupTab = t => {
+  groupTab = t;
+  document.querySelectorAll(".g-tabs button").forEach(b => b.classList.toggle("on", b.dataset.g === t));
+  renderGroups();
+};
+window.toggleGroupAll = () => { groupShowAll = !groupShowAll; renderGroups(); };
+window.toggleGroupMenu = id => { groupOpen.has(id) ? groupOpen.delete(id) : groupOpen.add(id); renderGroups(); };
 async function renderGroups(){
-  const box = $("groupList"); const groups = chats.filter(c => c.type === "group");
-  if (!groups.length) { box.innerHTML = ""; return; }
+  const tok = ++groupRender, box = $("groupList");
+  if (groupTab !== "mine") {
+    box.innerHTML = `<div class="empty">${groupTab === "explore" ? "Khám phá nhóm" : "Lời mời vào nhóm"} đang được phát triển.</div>`;
+    return;
+  }
+  const groups = chats.filter(c => c.type === "group");
+  if (!groups.length) { box.innerHTML = `<div class="empty">Bạn chưa có group nào.</div>`; return; }
   const friendIds = friendships.map(f => f.members.find(m => m !== me.id));
   const friendUsers = await Promise.all(friendIds.map(id => getUser(id)));
-  const html = await Promise.all(groups.map(async g => {
-    const isOwner = g.owner === me.id;
-    const members = await Promise.all(g.members.map(async uid => {
-      const u = await getUser(uid);
-      return `<div class="item"><div class="item-left">${avatarHTML(u)}<div><div class="item-name" data-uid="${escapeHTML(uid)}">${escapeHTML(u.name)} ${uid === g.owner ? "· Chủ nhóm" : ""}</div></div></div>
-        ${isOwner && uid !== me.id ? `<button class="danger-btn" onclick="kickMember('${g.id}','${uid}')">Kick</button>` : ""}</div>`;
-    }));
-    const addable = friendUsers.filter(u => !g.members.includes(u.id));
-    const addRow = (isOwner && addable.length) ? `<div class="search-friend" style="margin-top:10px">
-      <select id="addSel-${g.id}" class="input" style="margin-bottom:0">${addable.map(u => `<option value="${u.id}">${escapeHTML(u.name)}</option>`).join("")}</select>
-      <button class="primary" onclick="addMember('${g.id}')">+ Thêm</button></div>` : "";
-    return `<div class="card"><div class="row">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div class="group-logo-badge">${escapeHTML(initial(g.name))}</div>
-        <div><h3>${escapeHTML(g.name)}</h3><div class="muted">${g.members.length} thành viên</div></div>
-      </div>
-      <div class="btn-row"><button class="primary" onclick="openGroup('${g.id}')">Mở chat</button>
-      ${isOwner ? `<button class="danger-btn" onclick="deleteGroup('${g.id}')">Giải tán</button>` : `<button class="secondary" onclick="leaveGroup('${g.id}')">Rời nhóm</button>`}</div>
-    </div>${addRow}${members.join("")}</div>`;
+  const shown = groupShowAll ? groups : groups.slice(0, 6);
+  const rows = await Promise.all(shown.map(async g => {
+    const isOwner = g.owner === me.id, open = groupOpen.has(g.id);
+    const unread = g.reads?.[me.id] && g.lastAt && sortKey(g.lastAt) > sortKey(g.reads[me.id]) + 2000;
+    const active = g.lastAt && Date.now() - sortKey(g.lastAt) < 86400000;
+    let manage = "";
+    if (open) {
+      const members = await Promise.all(g.members.map(async uid => {
+        const u = await getUser(uid);
+        return `<div class="item"><div class="item-left">${avatarHTML(u)}<div><div class="item-name" data-uid="${escapeHTML(uid)}">${escapeHTML(u.name)} ${uid === g.owner ? "· Chủ nhóm" : ""}</div></div></div>
+          ${isOwner && uid !== me.id ? `<button class="danger-btn" onclick="kickMember('${g.id}','${uid}')">Kick</button>` : ""}</div>`;
+      }));
+      const addable = friendUsers.filter(u => !g.members.includes(u.id));
+      const addRow = (isOwner && addable.length) ? `<div class="search-friend" style="margin-top:10px">
+        <select id="addSel-${g.id}" class="input" style="margin-bottom:0">${addable.map(u => `<option value="${u.id}">${escapeHTML(u.name)}</option>`).join("")}</select>
+        <button class="primary" onclick="addMember('${g.id}')">+ Thêm</button></div>` : "";
+      manage = `<div class="g-manage">${addRow}${members.join("")}
+        ${isOwner ? `<button class="danger-btn" onclick="deleteGroup('${g.id}')">Giải tán</button>` : `<button class="secondary" onclick="leaveGroup('${g.id}')">Rời nhóm</button>`}</div>`;
+    }
+    return `<div class="g-item">
+      <div class="g-line">
+        <div class="g-logo">${escapeHTML(initial(g.name))}${isOwner ? `<i title="Bạn là chủ nhóm">${ico("check")}</i>` : ""}</div>
+        <div class="g-info"><div class="g-name">${escapeHTML(g.name)}</div>
+          <div class="muted">${g.members.length} thành viên${unread ? " • Có tin mới" : active ? " • Hoạt động" : ""}</div></div>
+        <button class="secondary g-open" onclick="openGroup('${g.id}')">${ico("comment")} Mở chat</button>
+        <button class="g-more" onclick="toggleGroupMenu('${g.id}')" aria-label="Quản lý nhóm" aria-expanded="${open}">•••</button>
+      </div>${manage}</div>`;
   }));
-  box.innerHTML = html.join("");
+  if (tok !== groupRender) return;
+  box.innerHTML = `<div class="g-head"><b>Group của bạn</b>${groups.length > 6 ? `<button onclick="toggleGroupAll()">${groupShowAll ? "Thu gọn" : `Xem tất cả (${groups.length})`}</button>` : `<span class="muted">${groups.length} nhóm</span>`}</div>` + rows.join("");
 }
 window.openGroup = id => { currentChat = id; showPage("chat"); attachMessages(); };
 window.addMember = async gid => {
@@ -3948,13 +4104,60 @@ async function renderChatTabs(){
     const name = await chatName(c);
     const k = getKey(c);
     const unlocked = !!(k && await keyMatches(c, k));
-    return `<button class="chat-tab ${c.id === currentChat ? "active" : ""}" onclick="selectChat('${c.id}')">${unlocked ? ico("unlock") : ico("lock")} ${c.type === "group" ? ico("users") + " " : ""}${escapeHTML(name)}</button>`;
+    const peer = await chatPeer(c);
+    return `<button class="chat-tab ${c.id === currentChat ? "active" : ""}" onclick="selectChat('${c.id}')">${chatFace(c, name, peer)}<span>${escapeHTML(name)}</span>${unlocked ? "" : ico("lock")}</button>`;
   }));
-  box.innerHTML = tabs.join("");
+  box.innerHTML = tabs.join("") + `<button class="chat-tab new" onclick="showPage('friends')">${ico("user-plus")} Tạo chat</button>`;
   const cur = chats.find(c => c.id === currentChat);
-  $("chatTitle").innerHTML = cur ? `${cur.type === "group" ? ico("users") + " " : ""}${escapeHTML(await chatName(cur))}` : "";
+  if (cur) {
+    const name = await chatName(cur), peer = await chatPeer(cur);
+    const k = getKey(cur), ok = !!(k && await keyMatches(cur, k));
+    const status = cur.type === "group" ? `${cur.members.length} thành viên` : isOnline(peer) ? "Đang hoạt động" : "Ngoại tuyến";
+    $("chatTitle").innerHTML = `${chatFace(cur, name, peer)}<div class="ct-text"><div class="ct-name">${escapeHTML(name)}</div><div class="ct-sub">${status} • ${ico(ok ? "lock" : "unlock")} ${ok ? "Mã hóa" : "Đang khóa"}</div></div>`;
+  }
+  updateChatDot();
   await syncChatHeader();
 }
+
+/* ---- trạng thái hoạt động & đã xem ---- */
+const peerCache = new Map();
+async function chatPeer(c){
+  if (c.type === "group") return null;
+  const uid = c.members.find(m => m !== me.id);
+  const hit = peerCache.get(uid);
+  if (hit && Date.now() - hit.at < 60000) return hit.u;
+  let u = await getUser(uid);
+  try { const sn = await getDoc(doc(db, "users", uid)); if (sn.exists()) u = { id: uid, ...sn.data() }; } catch {}
+  peerCache.set(uid, { u, at: Date.now() });
+  return u;
+}
+const isOnline = u => !!u?.lastSeen && Date.now() - toDate(u.lastSeen).getTime() < 300000;
+function chatFace(c, name, peer){
+  const inner = c.type === "group" ? ico("users")
+    : peer?.avatar ? `<img src="${escapeHTML(peer.avatar)}" alt="">` : escapeHTML(initial(name));
+  return `<span class="chat-face"><span class="mini-avatar">${inner}</span>${isOnline(peer) ? '<i class="on-dot"></i>' : ""}</span>`;
+}
+setInterval(() => { if (me && currentPage === "chat" && !document.hidden) renderChatTabs(); }, 60000);
+
+const lastMarked = {};
+async function markRead(chatId, docs){
+  const c = chats.find(x => x.id === chatId), last = docs[docs.length - 1];
+  if (!c || !last?.createdAt || document.hidden || lastMarked[chatId] === last.id) return;
+  const mineAt = c.reads?.[me.id];
+  if (mineAt && sortKey(mineAt) >= sortKey(last.createdAt)) return;
+  lastMarked[chatId] = last.id;
+  try { await updateDoc(doc(db, "chats", chatId), { [`reads.${me.id}`]: serverTimestamp() }); }
+  catch (e) { console.warn("markRead:", e); }
+}
+const isSeen = (c, m) => {
+  const others = (c.members || []).filter(u => u !== me.id);
+  return !!m.createdAt && others.length > 0 && others.every(u => c.reads?.[u] && sortKey(c.reads[u]) >= sortKey(m.createdAt));
+};
+function updateChatDot(){
+  const unread = chats.some(c => !(c.id === currentChat && currentPage === "chat") && c.reads?.[me.id] && c.lastAt && sortKey(c.lastAt) > sortKey(c.reads[me.id]) + 2000);
+  document.querySelector('.nav-btn[data-page="chat"]')?.classList.toggle("unread", unread);
+}
+document.addEventListener("visibilitychange", () => { if (me && !document.hidden && currentPage === "chat") renderMessages(); });
 
 window.selectChat = async id => {
   currentChat = id;
@@ -4277,6 +4480,8 @@ async function renderMessages(stick = false){
     return;
   }
 
+  const peer = await chatPeer(c);
+  const senders = new Map(await Promise.all([...new Set(msgDocs.map(m => m.sender))].map(async u => [u, await getUser(u)])));
   const near = stick || (win.scrollHeight - win.scrollTop - win.clientHeight < 90);
   const rows = await Promise.all(msgDocs.map(async m => ({
     m, text: await decrypt(m, c), sender: c.type === "group" && m.sender !== me.id ? (await getUser(m.sender)).name : ""
@@ -4287,7 +4492,7 @@ async function renderMessages(stick = false){
     if (isMsgHidden(c.id, m.id)) return "";
     const mine = m.sender === me.id;
     const day = dayLabel(m.createdAt);
-    const sep = day !== lastDay ? `<div class="day-sep">${escapeHTML(day)}</div>` : ""; lastDay = day;
+    const sep = day !== lastDay ? `<div class="day-sep">— ${day === dayLabel(new Date()) ? "Hôm nay" : escapeHTML(day)} —</div>` : ""; lastDay = day;
     const locked = !m.isRecalled && text.startsWith("Không giải mã được");
     const isImg = !m.isRecalled && !locked && text.startsWith("data:image/");
     const cls = m.isRecalled ? "recalled" : locked ? "locked" : "";
@@ -4306,9 +4511,11 @@ async function renderMessages(stick = false){
       <div class="msg-tools">${tools}</div></div>
       <div class="reaction-picker">${EMOJIS.map(e => `<span onclick="reactMessage('${m.id}','${e}')">${e}</span>`).join("")}</div>
       ${chips ? `<div class="reactions">${chips}</div>` : ""}
-      <div class="msg-time">${hhmm(m.createdAt)}</div></div>`;
+      <div class="msg-time">${hhmm(m.createdAt)}${mine && !m.isRecalled ? ` <span class="ticks" title="${isSeen(c, m) ? "Đã xem" : "Đã gửi"}">${ico(isSeen(c, m) ? "checks" : "check")}</span>` : ""}</div>
+      ${mine ? "" : avatarHTML(c.type === "group" ? senders.get(m.sender) : peer, "mini-avatar msg-face")}</div>`;
   }).join("");
   if (near) win.scrollTop = win.scrollHeight;
+  if (currentPage === "chat") markRead(c.id, msgDocs);
 }
 
 window.togglePicker = btn => {
