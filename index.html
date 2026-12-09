@@ -1046,6 +1046,45 @@ body.light .post-meta,body.light .ct-sub{color:#6a6590}
 #moodBoxSide,#bdayBoxSide,#notesBoxSide{display:none!important}
 #moodBoxHome,#bdayBoxHome,#notesBoxHome{display:none!important}
 #moodBoxHome.open,#bdayBoxHome.open,#notesBoxHome.open{display:block!important;margin-bottom:14px}
+
+/* nova22: tâm trạng dạng story */
+.story-row{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:6px;scrollbar-width:none}
+.story-row::-webkit-scrollbar{display:none}
+.story-row:empty{display:none}
+.st-item{flex:0 0 auto;width:68px;text-align:center;cursor:pointer;background:none;border:0;padding:0;color:var(--text);font:inherit}
+.st-ring{position:relative;width:62px;height:62px;margin:0 auto 5px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,#9b4dff,#ff5ecb,#ffb454)}
+.st-ring.seen{background:var(--border)}
+.st-ring.add{background:none;border:2px dashed var(--border);padding:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--purple)}
+.st-ring .mini-avatar,.st-ring .avatar{width:100%;height:100%;border-radius:50%;border:2.5px solid var(--bg,#0b0618);font-size:20px;box-sizing:border-box}
+.st-ring .mini-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.st-emo{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:var(--card,#1a1030);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px}
+.st-name{font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.mood-aud{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.mood-aud button{border:1px solid var(--border);background:none;color:var(--muted);border-radius:999px;padding:6px 11px;font-size:12px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.mood-aud button.on{background:#9b4dff22;border-color:var(--purple);color:var(--text)}
+.mood-pick{max-height:170px;overflow:auto;border:1px solid var(--border);border-radius:12px;padding:4px 10px;margin-bottom:8px}
+.mood-pick label{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;cursor:pointer}
+.mood-pick label .mini-avatar{width:26px;height:26px;font-size:11px;flex-shrink:0}
+.mood-pick input{width:auto;margin:0;accent-color:#9b4dff}
+.story-view{position:fixed;inset:0;z-index:170;background:rgba(6,3,16,.9);display:none;align-items:center;justify-content:center;padding:14px}
+.story-view.show{display:flex}
+.sv-box{position:relative;width:100%;max-width:400px;height:min(640px,88vh);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;color:#fff;background:linear-gradient(160deg,var(--sv1,#6d28d9),var(--sv2,#db2777))}
+.sv-bars{display:flex;gap:4px;padding:12px 14px 0}
+.sv-bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+.sv-bars i b{position:absolute;inset:0;width:0;background:#fff;display:block}
+.sv-bars i.done b{width:100%}
+.sv-bars i.run b{animation:svrun 5s linear forwards}
+@keyframes svrun{to{width:100%}}
+.sv-head{display:flex;align-items:center;gap:10px;padding:12px 14px;position:relative;z-index:2}
+.sv-head .mini-avatar{width:38px;height:38px;border:2px solid #fff}
+.sv-head .nm{font-weight:700;font-size:14px}.sv-head .tm{font-size:11px;opacity:.85}
+.sv-x{margin-left:auto;background:rgba(0,0,0,.25);border:0;color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sv-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 28px;gap:18px}
+.sv-body .em{font-size:96px;line-height:1}
+.sv-body .tx{font-size:24px;font-weight:700;line-height:1.3;word-break:break-word}
+.sv-foot{padding:12px 16px 16px;display:flex;justify-content:center;gap:8px;font-size:12px;opacity:.9;align-items:center;min-height:20px}
+.sv-nav{position:absolute;top:70px;bottom:50px;width:35%;background:none;border:0;cursor:pointer}
+.sv-nav.l{left:0}.sv-nav.r{right:0}
 </style>
 </head>
 
@@ -1250,6 +1289,7 @@ body.light .post-meta,body.light .ct-sub{color:#6a6590}
    <div class="card" id="moodBoxHome"></div>
    <div class="card" id="bdayBoxHome"></div>
    <div class="card" id="notesBoxHome"></div>
+   <div class="story-row" id="storyRow"></div>
    <div class="feed-tabs" id="feedTabs">
     <button class="on" data-f="foryou" onclick="setFeedMode('foryou')">Dành cho bạn</button>
     <button data-f="latest" onclick="setFeedMode('latest')">Mới nhất</button>
@@ -1773,6 +1813,7 @@ body.light .post-meta,body.light .ct-sub{color:#6a6590}
 <input id="floatImageFile" type="file" accept="image/*" style="display:none" onchange="sendFloatImage(this)">
 <input id="postImageFile" type="file" accept="image/*" multiple style="display:none" onchange="previewPostImage(this)">
 
+<div class="story-view" id="storyView" onclick="if(event.target===this)closeStory()"><div class="sv-box" id="svBox"></div></div>
 <div id="cropModal">
  <div class="crop-box">
   <h3 id="cropTitle">Căn chỉnh ảnh</h3>
@@ -2364,6 +2405,7 @@ function startListeners(){
   listen(query(collection(db,"friendships"), where("members","array-contains",me.id)), s => {
     friendships = s.docs.map(d => ({ id: d.id, ...d.data() }));
     renderFriendList(); renderGroupPicker(); renderGroups(); updateProfileView(); renderSidebars(); loadFriendMoods();
+    syncMyCounts();
     if (currentPage === "home") renderFeed();
     if (currentPage === "userProfile" && viewingUid) { renderUserPosts(viewingUid); renderUserShares(viewingUid); }
   });
@@ -2380,7 +2422,7 @@ function startListeners(){
   listen(query(collection(db,"shares"), where("userId","==",me.id)), s => {
     myShares = s.docs.map(d => ({ id: d.id, ...d.data() }));
     myShares.sort((a,b) => sortKey(b.createdAt) - sortKey(a.createdAt));
-    renderMyShares(); updateProfileView();
+    renderMyShares(); updateProfileView(); syncMyCounts();
     if (currentPage === "profile") renderMyShares();
   });
   listen(query(collection(db,"notifications"), where("to","==",me.id)), s => {
@@ -3410,14 +3452,24 @@ function renderSearchHome(){
 const MOOD_TTL = 24 * 3600 * 1000;
 const MOOD_EMOJIS = ["😊","😄","😍","😎","🥳","💪","🔥","🤔","😴","😢","😡","🎧"];
 let friendMoods = [];
-let moodDraft = { emoji: "😊", text: "" };
+let moodDraft = { emoji: "😊", text: "", audience: "FRIENDS", allowed: [] };
 const activeMood = m => (m && m.text && m.at && (Date.now() - m.at) < MOOD_TTL) ? m : null;
 function moodLeft(m){
   const h = Math.max(1, Math.ceil((MOOD_TTL - (Date.now() - m.at)) / 3600000));
   return h + " giờ";
 }
-function moodBadge(m){
+const MOOD_AUD = { PUBLIC: ["globe", "Công khai"], FRIENDS: ["users", "Bạn bè"], SOME: ["lock", "Một số bạn bè"] };
+function canSeeMood(u){
+  const m = activeMood(u?.mood); if (!m) return false;
+  if (u.id === me?.id) return true;
+  const a = m.audience || "FRIENDS";
+  if (a === "PUBLIC") return true;
+  if (a === "SOME") return (m.allowed || []).includes(me?.id);
+  return friendships.some(f => f.members.includes(u.id));
+}
+function moodBadge(m, owner){
   const mo = activeMood(m); if (!mo) return "";
+  if (owner && !canSeeMood({ ...owner, mood: mo })) return "";
   return `<span class="name-tag" style="margin-left:0;font-size:13px">${escapeHTML(mo.emoji)} ${escapeHTML(mo.text)}</span>`;
 }
 function moodHTML(k){
@@ -3427,17 +3479,23 @@ function moodHTML(k){
   if (mine) {
     html += `<div class="mood-mine"><span class="big">${escapeHTML(mine.emoji)}</span>
       <div style="min-width:0;flex:1"><div style="word-break:break-word">${escapeHTML(mine.text)}</div>
-      <div class="muted" style="font-size:11px;margin-top:2px">${ago(mine.at)} · hết hạn sau ${moodLeft(mine)}</div></div>
+      <div class="muted" style="font-size:11px;margin-top:2px">${ago(mine.at)} · ${MOOD_AUD[mine.audience || "FRIENDS"][1]} · hết hạn sau ${moodLeft(mine)}</div></div>
       <div class="btn-row"><button class="tool-btn" title="Sửa" onclick="editMood()">${ico("edit")}</button>
       <button class="tool-btn" title="Xóa" onclick="deleteMood()">${ico("x")}</button></div></div>`;
   }
+  const aud = Object.entries(MOOD_AUD).map(([k, [ic, nm]]) => `<button class="${moodDraft.audience === k ? "on" : ""}" onclick="setMoodAud('${k}')">${ico(ic)} ${nm}</button>`).join("");
+  const pick = moodDraft.audience === "SOME"
+    ? `<div class="mood-pick">${friendUsers.length ? friendUsers.map(u => `<label><input type="checkbox" ${moodDraft.allowed.includes(u.id) ? "checked" : ""} onchange="toggleMoodAllowed('${escapeHTML(u.id)}',this.checked)">${avatarHTML(u, "mini-avatar")}<span>${escapeHTML(u.name || "Bạn bè")}</span></label>`).join("") : `<p class="muted" style="font-size:12px;margin:8px 0">Bạn chưa có bạn bè nào để chọn.</p>`}</div>`
+    : "";
   html += `<div class="mood-emojis">${chips}</div>
+    <div class="muted" style="font-size:12px;font-weight:bold;margin-bottom:6px">Ai được xem?</div>
+    <div class="mood-aud">${aud}</div>${pick}
     <div class="comment-input-row" style="margin-top:0">
       <input id="moodInput-${k}" maxlength="60" placeholder="${mine ? "Cập nhật tâm trạng..." : "Hôm nay bạn thế nào?"}" value="${escapeHTML(moodDraft.text)}"
         oninput="setMoodText(this.value)" onkeydown="if(event.key==='Enter')postMood()">
       <button onclick="postMood()">Đăng</button>
     </div>
-    <div class="muted" style="font-size:11px;margin-top:6px">Bạn bè xem được · tự biến mất sau 24 giờ</div>`;
+    <div class="muted" style="font-size:11px;margin-top:6px">Hiện như story · tự biến mất sau 24 giờ</div>`;
   html += `<div style="margin-top:14px"><div class="muted" style="font-size:12px;font-weight:bold;margin-bottom:4px">Tâm trạng của bạn bè</div>`;
   html += friendMoods.length
     ? friendMoods.map(u => `<div class="mood-friend" data-uid="${escapeHTML(u.id)}">
@@ -3453,6 +3511,7 @@ function renderMood(){
   const ae = document.activeElement;
   const fid = ae?.id || "", pos = ae?.selectionStart;
   [["Side","moodBoxSide"],["Home","moodBoxHome"]].forEach(([k, id]) => { const el = $(id); if (el) el.innerHTML = moodHTML(k); });
+  renderStories();
   if (fid.startsWith("moodInput-")) { const f = $(fid); if (f) { f.focus(); try { f.setSelectionRange(pos, pos); } catch {} } }
 }
 async function loadFriendMoods(){
@@ -3464,14 +3523,59 @@ async function loadFriendMoods(){
   }));
   if (!me) return;
   friendUsers = res.filter(Boolean);
-  friendMoods = friendUsers.filter(u => activeMood(u.mood)).sort((a, b) => b.mood.at - a.mood.at);
+  friendMoods = friendUsers.filter(u => canSeeMood(u)).sort((a, b) => b.mood.at - a.mood.at);
   renderMood(); renderBdays();
 }
 window.pickMoodEmoji = e => { moodDraft.emoji = e; renderMood(); };
+window.setMoodAud = a => { moodDraft.audience = a; renderMood(); };
+window.toggleMoodAllowed = (id, on) => { const s = new Set(moodDraft.allowed); on ? s.add(id) : s.delete(id); moodDraft.allowed = [...s]; };
+/* ---- story ---- */
+let storyList = [], storyIdx = 0, storyTimer = null;
+const STORY_GRADS = [["#6d28d9","#db2777"],["#2563eb","#7c3aed"],["#059669","#2563eb"],["#ea580c","#db2777"],["#7c3aed","#0ea5e9"],["#be123c","#7c3aed"]];
+const storySeen = () => { try { return JSON.parse(localStorage.getItem("nova_story_seen") || "{}"); } catch { return {}; } };
+function renderStories(){
+  const row = $("storyRow"); if (!row || !me) return;
+  const mine = activeMood(me.mood), seen = storySeen();
+  const list = friendMoods.filter(u => u.id !== me.id);
+  const mineHTML = mine
+    ? `<button class="st-item" onclick="openStory('${escapeHTML(me.id)}')"><div class="st-ring">${avatarHTML(me, "mini-avatar")}<span class="st-emo">${escapeHTML(mine.emoji)}</span></div><div class="st-name">Tin của bạn</div></button>`
+    : `<button class="st-item" onclick="openMoodComposer()"><div class="st-ring add">+</div><div class="st-name">Tâm trạng</div></button>`;
+  row.innerHTML = mineHTML + list.map(u => `<button class="st-item" onclick="openStory('${escapeHTML(u.id)}')"><div class="st-ring ${seen[u.id] === u.mood.at ? "seen" : ""}">${avatarHTML(u, "mini-avatar")}<span class="st-emo">${escapeHTML(u.mood.emoji)}</span></div><div class="st-name">${escapeHTML(u.name || "Bạn bè")}</div></button>`).join("");
+}
+window.openMoodComposer = () => {
+  const btn = document.querySelector('#mobChips button[data-w="moodBoxHome"]');
+  const box = $("moodBoxHome");
+  if (box && !box.classList.contains("open") && btn) btn.click();
+  box?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+};
+window.openStory = uid => {
+  const all = [me, ...friendMoods.filter(u => u.id !== me.id)].filter(u => activeMood(u.mood));
+  storyList = all; storyIdx = Math.max(0, all.findIndex(u => u.id === uid));
+  $("storyView").classList.add("show"); showStory();
+};
+function showStory(){
+  clearTimeout(storyTimer);
+  const u = storyList[storyIdx]; if (!u) { closeStory(); return; }
+  const m = activeMood(u.mood); if (!m) { nextStory(); return; }
+  const seen = storySeen(); seen[u.id] = m.at; try { localStorage.setItem("nova_story_seen", JSON.stringify(seen)); } catch {}
+  const g = STORY_GRADS[(m.at || 0) % STORY_GRADS.length], isMe = u.id === me.id;
+  const box = $("svBox"); box.style.setProperty("--sv1", g[0]); box.style.setProperty("--sv2", g[1]);
+  const aud = MOOD_AUD[m.audience || "FRIENDS"];
+  box.innerHTML = `<div class="sv-bars">${storyList.map((_, i) => `<i class="${i < storyIdx ? "done" : i === storyIdx ? "run" : ""}"><b></b></i>`).join("")}</div>
+    <div class="sv-head">${avatarHTML(u, "mini-avatar")}<div><div class="nm">${escapeHTML(isMe ? "Tin của bạn" : (u.name || "Bạn bè"))}</div><div class="tm">${ago(m.at)} · hết hạn sau ${moodLeft(m)}</div></div><button class="sv-x" onclick="closeStory()" title="Đóng">${ico("x")}</button></div>
+    <div class="sv-body"><div class="em">${escapeHTML(m.emoji)}</div><div class="tx">${escapeHTML(m.text)}</div></div>
+    <div class="sv-foot">${isMe ? ico(aud[0]) + " " + aud[1] + (m.audience === "SOME" ? " (" + (m.allowed || []).length + " người)" : "") : ""}</div>
+    <button class="sv-nav l" onclick="prevStory()" aria-label="Trước"></button><button class="sv-nav r" onclick="nextStory()" aria-label="Sau"></button>`;
+  storyTimer = setTimeout(nextStory, 5000);
+}
+window.nextStory = () => { if (storyIdx >= storyList.length - 1) { closeStory(); return; } storyIdx++; showStory(); };
+window.prevStory = () => { if (storyIdx > 0) storyIdx--; showStory(); };
+window.closeStory = () => { clearTimeout(storyTimer); $("storyView").classList.remove("show"); $("svBox").innerHTML = ""; renderStories(); };
+document.addEventListener("keydown", e => { if (!$("storyView")?.classList.contains("show")) return; if (e.key === "Escape") closeStory(); else if (e.key === "ArrowRight") nextStory(); else if (e.key === "ArrowLeft") prevStory(); });
 window.setMoodText = v => { moodDraft.text = v; };
 window.editMood = () => {
   const m = activeMood(me.mood); if (!m) return;
-  moodDraft = { emoji: m.emoji, text: m.text };
+  moodDraft = { emoji: m.emoji, text: m.text, audience: m.audience || "FRIENDS", allowed: [...(m.allowed || [])] };
   renderMood();
   const inp = document.querySelector("#moodBoxHome input"); 
   const visible = [$("moodInput-Side"), $("moodInput-Home")].find(el => el && el.offsetParent !== null);
@@ -3480,7 +3584,9 @@ window.editMood = () => {
 window.postMood = async () => {
   const text = moodDraft.text.trim();
   if (!text) { toast("Viết vài chữ về tâm trạng của bạn nhé"); return; }
-  const mood = { emoji: moodDraft.emoji, text: text.slice(0, 60), at: Date.now() };
+  if (moodDraft.audience === "SOME" && !moodDraft.allowed.length) { toast("Chọn ít nhất 1 người bạn được xem"); return; }
+  const mood = { emoji: moodDraft.emoji, text: text.slice(0, 60), at: Date.now(), audience: moodDraft.audience };
+  if (mood.audience === "SOME") mood.allowed = [...moodDraft.allowed];
   try {
     await updateDoc(doc(db, "users", me.id), { mood });
     me.mood = mood;
@@ -5229,7 +5335,7 @@ window.openUserProfile = async uid => {
   renderAvatarBox($("upAvatar"), u);
   $("upName").textContent = u.name || "Nova";
   $("upEmail").textContent = idLine(u) || "Thành viên NOVA";
-  $("upMood").innerHTML = moodBadge(u.mood);
+  $("upMood").innerHTML = moodBadge(u.mood, u);
   $("upBday").innerHTML = bdayBadge(u);
   renderUPActions(uid);
   showPage("userProfile");
@@ -5255,7 +5361,9 @@ function renderUPActions(uid){
 }
 let upView = "grid";
 function userPostList(uid){
-  return posts.filter(p => !p.isShared && p.userId === uid && (p.isAnonymous ?? true) === false && canViewPost(p));
+  const all = [...posts]; const ids = new Set(posts.map(p => p.id));
+  extraPosts.forEach(p => { if (!ids.has(p.id)) all.push(p); });
+  return all.filter(p => !p.isShared && p.userId === uid && (p.isAnonymous ?? true) === false && canViewPost(p));
 }
 function postCell(p){
   const imgs = p.images || (p.image ? [p.image] : []);
@@ -5271,10 +5379,28 @@ function updateUPStats(uid){
   if ($("upPostCount")) $("upPostCount").textContent = list.length;
   if ($("upLikeCount")) $("upLikeCount").textContent = list.reduce((s, p) => s + (p.likes || []).length, 0);
 }
+/* Đếm bạn bè / chia sẻ: người xem thường không được đọc friendships/shares của người khác,
+   nên mỗi tài khoản tự ghi số đếm vào hồ sơ của mình (friendCount, shareCount). */
+let _syncedCounts = "";
+function syncMyCounts(){
+  if (!me || !me.id) return;
+  const fc = friendships.length, sc = myShares.length, key = me.id + ":" + fc + ":" + sc;
+  if (_syncedCounts === key) return; _syncedCounts = key;
+  me.friendCount = fc; me.shareCount = sc;
+  updateDoc(doc(db, "users", me.id), { friendCount: fc, shareCount: sc }).catch(() => { _syncedCounts = ""; });
+}
 async function loadUPCounts(uid){
-  let fc = "—", sc = "—";
-  try { fc = (await getDocs(query(collection(db,"friendships"), where("members","array-contains",uid)))).size; } catch {}
-  try { sc = (await getDocs(query(collection(db,"shares"), where("userId","==",uid)))).size; } catch {}
+  let fc = "—", sc = "—", ud = null;
+  try { const sn = await getDoc(doc(db,"users",uid)); if (sn.exists()) ud = sn.data(); } catch {}
+  if (ud && typeof ud.friendCount === "number") fc = ud.friendCount;
+  if (ud && typeof ud.shareCount === "number") sc = ud.shareCount;
+  if (fc === "—") { try { fc = (await getDocs(query(collection(db,"friendships"), where("members","array-contains",uid)))).size; } catch {} }
+  if (sc === "—") { try { sc = (await getDocs(query(collection(db,"shares"), where("userId","==",uid)))).size; } catch {} }
+  try {
+    const ps = await getDocs(query(collection(db,"posts"), where("userId","==",uid)));
+    ps.docs.forEach(d => { if (!posts.some(p => p.id === d.id)) extraPosts.set(d.id, { id: d.id, ...d.data() }); });
+    if (viewingUid === uid) renderUserPosts(uid);
+  } catch {}
   if (viewingUid !== uid) return;
   if ($("upFriendCount")) $("upFriendCount").textContent = fc;
   if ($("upShareCount")) $("upShareCount").textContent = sc;
@@ -5626,7 +5752,7 @@ window.openUserProfile = async uid => {
   $("upName").textContent = u.name || "Nova";
   $("upBarTitle").textContent = u.name || "Trang cá nhân";
   $("upEmail").textContent = idLine(u) || "Thành viên NOVA";
-  $("upMood").innerHTML = moodBadge(u.mood);
+  $("upMood").innerHTML = moodBadge(u.mood, u);
   $("upBday").innerHTML = bdayBadge(u);
   $("upFriendCount").textContent = "–"; $("upShareCount").textContent = "–";
   document.querySelectorAll("#userProfile .pf-tabs .profile-tab-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
