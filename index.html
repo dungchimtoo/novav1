@@ -1033,6 +1033,19 @@ body.light .post-text .hashtag{color:#7c3aed}
 body.light .post-text .mention-tag{color:#2563eb}
 body.light .chat-head .ct-name{color:var(--text)}
 body.light .post-meta,body.light .ct-sub{color:#6a6590}
+/* nova21: gộp Tâm trạng / Sinh nhật / Memory thành 1 nút trên điện thoại */
+.hero-more{display:none}
+@media(max-width:1024px){
+ .hero-wrap{position:relative}
+ .hero-more{display:flex;position:absolute;right:12px;top:12px;z-index:3;width:38px;height:38px;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px)}
+ .hero-more.has{background:#fff;color:#7c3aed}
+ .hero::after{display:none}
+ .hero-wrap .mob-chips{display:none;position:absolute;right:12px;top:56px;z-index:40;flex-direction:column;gap:2px;margin:0;padding:6px;overflow:visible;border-radius:16px;background:var(--bg);border:1px solid var(--border);box-shadow:0 12px 32px rgba(40,10,100,.35)}
+ .hero-wrap .mob-chips.show{display:flex}
+ .hero-wrap .mob-chips button{border:0;background:none;border-radius:10px;padding:11px 16px;font-size:14px;color:var(--text);justify-content:flex-start;gap:10px}
+ .hero-wrap .mob-chips button.on{background:var(--input-bg)}
+ .hero-wrap .hero{margin-bottom:12px}
+}
 </style>
 </head>
 
@@ -1225,11 +1238,14 @@ body.light .post-meta,body.light .ct-sub{color:#6a6590}
  <main class="main">
 
   <section id="home" class="page active">
+   <div class="hero-wrap">
    <div class="hero"><div class="hero-t">Chào <span id="heroName">bạn</span></div><div class="hero-s">Khám phá thế giới cùng NOVA</div></div>
+   <button class="hero-more" id="heroMore" onclick="toggleHeroMenu()" aria-label="Tâm trạng, Sinh nhật, Memory" aria-expanded="false" title="Tiện ích"><svg class="ico"><use href="#i-grid"/></svg></button>
    <div class="mob-chips" id="mobChips">
     <button data-w="moodBoxHome" onclick="toggleWidget(this)"><svg class="ico"><use href="#i-comment"/></svg> Tâm trạng</button>
     <button data-w="bdayBoxHome" onclick="toggleWidget(this)"><svg class="ico"><use href="#i-cake"/></svg> Sinh nhật</button>
     <button data-w="notesBoxHome" onclick="toggleWidget(this)"><svg class="ico"><use href="#i-file"/></svg> Memory</button>
+   </div>
    </div>
    <div class="card" id="moodBoxHome"></div>
    <div class="card" id="bdayBoxHome"></div>
@@ -3937,7 +3953,17 @@ window.toggleWidget = btn => {
   ["moodBoxHome", "bdayBoxHome", "notesBoxHome"].forEach(x => $(x)?.classList.remove("open"));
   document.querySelectorAll("#mobChips button").forEach(b => b.classList.remove("on"));
   if (open) { box.classList.add("open"); btn.classList.add("on"); }
+  $("mobChips").classList.remove("show"); $("heroMore").setAttribute("aria-expanded", "false");
+  $("heroMore").classList.toggle("has", open);
 };
+window.toggleHeroMenu = () => {
+  const m = $("mobChips"), show = !m.classList.contains("show");
+  m.classList.toggle("show", show); $("heroMore").setAttribute("aria-expanded", show);
+};
+document.addEventListener("click", e => {
+  const m = $("mobChips");
+  if (m?.classList.contains("show") && !e.target.closest("#mobChips, #heroMore")) { m.classList.remove("show"); $("heroMore").setAttribute("aria-expanded", "false"); }
+});
 
 async function searchEverything(){
   const raw = $("searchInput").value.trim();
