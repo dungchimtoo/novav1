@@ -981,6 +981,8 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
 .sh-meta .ico{width:13px;height:13px;vertical-align:-2px}
 .sh-meta b{color:var(--text)}
 .sh-text{margin-top:3px;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.sh-thumb.ph{display:flex;align-items:center;justify-content:center;background:var(--input-bg);color:var(--muted)}
+.sh-row .post-menu{align-self:center}
 </style>
 </head>
 
@@ -1199,7 +1201,7 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
   </section>
 
   <section id="friends" class="page">
-   <div class="friends-top"><h2><svg class="ico"><use href="#i-users"/></svg> Bạn bè <span class="fr-badge" id="friendCount">0</span></h2><button class="secondary" style="padding:8px 14px" onclick="showPage('groups')"><svg class="ico"><use href="#i-layers"/></svg> Group</button></div>
+   <div class="friends-top"><h2><svg class="ico"><use href="#i-users"/></svg> Bạn bè <span class="fr-badge" id="frTotal">0</span></h2><button class="secondary" style="padding:8px 14px" onclick="showPage('groups')"><svg class="ico"><use href="#i-layers"/></svg> Group</button></div>
    <div class="fr-chips">
     <button class="on" data-fr="all" onclick="setFriendTab('all')">Tất cả</button>
     <button data-fr="requests" onclick="setFriendTab('requests')"><svg class="ico"><use href="#i-user-plus"/></svg> Lời mời</button>
@@ -1251,7 +1253,6 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
      <div class="key-actions" id="keyActions">
       <button onclick="copyChatKey()"><svg class="ico"><use href="#i-clipboard"/></svg> Copy</button>
       <button onclick="newChatKey()"><svg class="ico"><use href="#i-refresh"/></svg> Đổi mã</button>
-      <button onclick="addOldKey()"><svg class="ico"><use href="#i-key"/></svg> Thêm mã cũ</button>
      </div>
     </div>
 
@@ -3997,10 +3998,7 @@ function useQRText(text){
   id = id.trim().toUpperCase();
   if (!/^NV-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id)) return false;
   closeScanQR();
-  setFriendTab("all");
-  $("friendEmail").value = id;
-  findFriend();
-  $("friendResult").scrollIntoView({ block: "center", behavior: "smooth" });
+  openFriendByNid(id);
   return true;
 }
 window.closeScanQR = () => {
@@ -4060,9 +4058,15 @@ function openPendingFriend(){
   let id = null;
   try { id = sessionStorage.getItem("nova_add"); sessionStorage.removeItem("nova_add"); } catch {}
   if (!id || !me) return;
-  showPage("friends"); setFriendTab("all");
-  $("friendEmail").value = id.slice(0, 20);
-  findFriend();
+  openFriendByNid(id);
+}
+// Tìm theo NOVA ID rồi mở thẳng trang cá nhân của người đó (ở đó có nút kết bạn)
+async function openFriendByNid(id){
+  try {
+    const found = await findUserByAny(id);
+    if (!found) { toast("Không tìm thấy tài khoản này"); return; }
+    await openUserProfile(found.id);
+  } catch (e) { console.error(e); toast("Không mở được trang cá nhân, thử lại sau"); }
 }
 
 window.findFriend = async () => {
@@ -4116,7 +4120,7 @@ window.declineRequest = async reqId => { try { await deleteDoc(doc(db,"friendReq
 let friendRender = 0;
 async function renderFriendList(){
   const box = $("friendList"), tok = ++friendRender;
-  $("friendCount").textContent = friendships.length;
+  $("frTotal").textContent = friendships.length;
   document.querySelector('.fr-chips [data-fr="all"]').textContent = `Tất cả (${friendships.length})`;
   if (!friendships.length) { box.innerHTML = `<p class="muted">Chưa có bạn bè nào</p>`; return; }
   const items = await Promise.all(friendships.map(async f => {
@@ -4299,7 +4303,7 @@ async function decrypt(msg, c){
       decCache.set(ck, text); return text;
     } catch {}
   }
-  return "Không giải mã được (dùng nút \"Thêm mã cũ\" để nhập mã lúc tin nhắn này được gửi)";
+  return "Không giải mã được (tin nhắn này được gửi bằng mã khác)";
 }
 
 function keyMatches(c, key){ return verifyKey(c, key); }
@@ -4907,19 +4911,6 @@ window.copyChatKey = async () => {
   catch { prompt("Copy mã này và chia sẻ cho người kia:", key); }
 };
 
-window.addOldKey = async () => {
-  const c = chats.find(x => x.id === currentChat);
-  if (!c) return;
-  const val = (prompt("Dán mã 24 ký tự cũ vào đây để đọc lại tin nhắn gửi bằng mã đó:") || "").trim().toUpperCase();
-  if (!val) return;
-  if (val.length !== 24) { toast("Mã phải đúng 24 ký tự"); return; }
-  vaultAdd(c.id, val);
-  try { await updateDoc(doc(db,"chats",c.id), { oldKeys: arrayUnion(val) }); } catch {}
-  decCache.clear();
-  await renderMessages(false);
-  toast("Đã thêm mã cũ — tin nhắn dùng mã này đã được giải mã");
-};
-
 window.newChatKey = async () => {
   const c = chats.find(x => x.id === currentChat);
   if (!c) return;
@@ -5053,13 +5044,13 @@ function shareCardHTML(s, canRemove){
   const open = p ? `onclick="openPostView('${p.id}')"` : "";
   const who = p ? ((p.isAnonymous ?? true) ? "Anonymous" : escapeHTML(p.authorName || "Người dùng")) : "";
   const code = p ? escapeHTML(p.postCode) : (s.postCode ? escapeHTML(s.postCode) : "Bài đã xóa");
-  const thumb = imgs.length && !flagged ? `<img class="sh-thumb" src="${escapeHTML(imgs[0])}" alt="">` : "";
+  const thumb = imgs.length && !flagged ? `<img class="sh-thumb" src="${escapeHTML(imgs[0])}" alt="">` : `<div class="sh-thumb ph">${ico(flagged ? "alert" : "file")}</div>`;
   const line = flagged ? `${ico("alert")} Nội dung nhạy cảm` : escapeHTML((text || (imgs.length ? "(bài đăng ảnh)" : "")).slice(0, 200));
   return `<div class="sh-row ${p ? "clickable" : ""}" ${open}>
     ${thumb}
     <div class="sh-main"><div class="sh-meta">${ico("share")} ${who ? `<b>${who}</b> · ` : ""}${code}</div>
       <div class="sh-text">${line}</div></div>
-    ${canRemove ? `<button class="sh-del" title="Gỡ chia sẻ" aria-label="Gỡ chia sẻ" onclick="event.stopPropagation();unshare('${s.id}')">${ico("trash")}</button>` : ""}</div>`;
+    ${canRemove ? `<details class="cm-menu post-menu" onclick="event.stopPropagation()"><summary aria-label="Tùy chọn">•••</summary><div><button class="danger" onclick="unshare('${s.id}')">${ico("trash")} Gỡ chia sẻ</button></div></details>` : ""}</div>`;
 }
 function renderMyShares(){
   const box = $("myShares");
@@ -5731,11 +5722,9 @@ function renderKeyPanel(c, key, ok, isOwner){
     if (ok) {
       h += b("copyChatKey()", "clipboard", "Copy");
       if (isOwner) h += b("newChatKey()", "refresh", "Đổi mã");
-      h += b("addOldKey()", "key", "Thêm mã cũ");
       h += b("lockChat()", "lock", "Khóa lại");
     } else {
       h += b("focusUnlock()", "unlock", "Mở khóa");
-      h += b("addOldKey()", "key", "Thêm mã cũ");
       h += b("forgetChatKey()", "help", "Quên mã khóa?");
       if (auth.currentUser?.providerData?.some(p => p.providerId === "password")) h += b("forgotPassword()", "key", "Quên mật khẩu?");
     }
