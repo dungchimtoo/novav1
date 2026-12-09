@@ -5419,6 +5419,7 @@ async function loadUPCounts(uid){
     if (viewingUid === uid) renderUserPosts(uid);
   } catch {}
   if (viewingUid !== uid) return;
+  if (isFriend(uid)) fc = fc === "—" ? "1+" : Math.max(1, fc);
   if ($("upFriendCount")) $("upFriendCount").textContent = fc;
   if ($("upShareCount")) $("upShareCount").textContent = sc;
 }
@@ -5771,7 +5772,7 @@ window.openUserProfile = async uid => {
   $("upEmail").textContent = idLine(u) || "Thành viên NOVA";
   $("upMood").innerHTML = moodBadge(u.mood, u);
   $("upBday").innerHTML = bdayBadge(u);
-  $("upFriendCount").textContent = "–"; $("upShareCount").textContent = "–";
+  $("upFriendCount").textContent = isFriend(uid) ? "1+" : "–"; $("upShareCount").textContent = "–";
   document.querySelectorAll("#userProfile .pf-tabs .profile-tab-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
   $("upColPosts").style.display = "block"; $("upColPhotos").style.display = "none"; $("upColShares").style.display = "none";
   renderUPActions(uid);
