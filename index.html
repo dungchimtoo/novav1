@@ -898,16 +898,9 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
 .cm-send{width:36px;height:36px;flex-shrink:0;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#7c3aed,#a855f7)}
 /* nova15: bạn bè */
 .fr-badge{font-size:13px;padding:2px 9px;border-radius:10px;background:#9b4dff33;color:#c994ff}
-.fr-chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding:2px}
-.fr-chips button{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:20px;background:var(--card-bg);border:1px solid var(--border);color:var(--muted);font-weight:600;font-size:13px}
-.fr-chips button.on{color:#fff;background:linear-gradient(135deg,#7c3aed,#a855f7);border-color:#b57bff}
-.fr-req summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .fr-card{display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:8px;border:1px solid var(--border);border-radius:16px;background:var(--card-bg)}
 .fr-info{flex:1;min-width:0}
 .fr-info .item-sub{white-space:nowrap}
-.fr-status{font-size:12px;color:var(--muted);margin-top:2px}
-.fr-status.on{color:#22c55e}
-.fr-msg{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:11px;font-size:13px;white-space:nowrap}
 .g-add{margin:8px 0 0 58px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#c994ff;font-size:13px;font-weight:600;padding:2px 0}
 
 /* nova16: lưu bài vào ghi chú, vạch ngăn */
@@ -929,8 +922,6 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
 .post-menu>div button.danger{color:var(--danger)}
 .post-badge{color:#c994ff}
 .post-meta .post-badge .ico{width:15px;height:15px;vertical-align:-3px}
-.qr-row{display:flex;gap:10px;margin-bottom:14px}
-.qr-row button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px;border-radius:12px}
 #scanVideo{width:100%;max-height:50vh;margin-top:12px;border-radius:12px;background:#000;object-fit:cover}
 .lock-more{margin-top:14px;width:100%}
 .lock-more summary{cursor:pointer;text-align:center;color:var(--muted);font-size:13px;list-style:none}
@@ -1007,7 +998,7 @@ body.light .hero::after{color:#fff}
 body.light .icon-btn{background:#fff;color:var(--text);border-color:var(--border)}
 body.light .mini-word{background:linear-gradient(90deg,#6d28d9,#a78bfa);-webkit-background-clip:text;background-clip:text}
 body.light .feed-tabs button:not(.on){background:#fff}
-body.light .feed-tabs button.on,body.light .fr-chips button.on{color:#fff}
+body.light .feed-tabs button.on{color:#fff}
 body.light .chat-tab:not(.active){background:#fff}
 body.light .chat-tab.active{background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-color:#a78bfa;color:#4c1d95;box-shadow:0 4px 14px rgba(124,58,237,.18)}
 body.light .message.other{background:#fff;border:1px solid var(--border);color:var(--text)}
@@ -1015,7 +1006,6 @@ body.light .chat-input .ci-field,body.light .ci-field{background:#fff}
 body.light .cm-anon input:checked+span,body.light .op-tag,body.light .fr-badge,body.light .anon-tag{background:#ede9fe;border-color:#c4b5fd;color:#6d28d9}
 body.light .cm-at,body.light .post-badge,body.light .pc-rep summary,body.light .g-add,body.light .note-open,body.light .ticks,body.light .post-card .action.saved,body.light .ct-sub .ico{color:#7c3aed}
 body.light .name-tag{background:#dcfce7;border-color:#86efac;color:#15803d}
-body.light .fr-status.on{color:#16a34a}
 body.light .post-menu>div,body.light .cm-menu>button{background:#fff;box-shadow:0 10px 28px rgba(109,40,217,.2)}
 body.light .post-menu>div button{color:var(--text)}
 body.light .post-menu>div button.danger,body.light .cm-menu>button{color:var(--danger)}
@@ -1085,6 +1075,35 @@ body.light .post-meta,body.light .ct-sub{color:#6a6590}
 .sv-foot{padding:12px 16px 16px;display:flex;justify-content:center;gap:8px;font-size:12px;opacity:.9;align-items:center;min-height:20px}
 .sv-nav{position:absolute;top:70px;bottom:50px;width:35%;background:none;border:0;cursor:pointer}
 .sv-nav.l{left:0}.sv-nav.r{right:0}
+
+/* nova23: trang Bạn bè gọn */
+.fr-search{display:flex;align-items:center;gap:8px;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:5px 5px 5px 14px;margin:12px 0}
+.fr-search>.ico{color:var(--muted);flex-shrink:0}
+.fr-search input{flex:1;min-width:0;border:0;background:none;outline:0;color:var(--text);font-size:14px;padding:8px 0;margin:0;box-shadow:none}
+.fr-qr{width:38px;height:38px;border-radius:12px;border:0;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.fr-find{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:10px;padding:11px 14px;border-radius:14px;border:1px dashed var(--purple);background:#9b4dff14;color:var(--text);font-size:14px;text-align:left}
+.fr-tabs{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--border);margin:4px 0 8px;scrollbar-width:none}
+.fr-tabs::-webkit-scrollbar{display:none}
+.fr-tabs button{flex-shrink:0;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 0;color:var(--muted);font-size:14px;font-weight:600;box-shadow:none}
+.fr-tabs button.on{color:var(--text);font-weight:700;border-bottom-color:var(--purple)}
+.fr-bd{display:inline-block;margin-left:5px;min-width:18px;padding:1px 6px;border-radius:10px;background:#ff4d6d;color:#fff;font-size:10px;line-height:15px;text-align:center}
+.fr-inv{background:linear-gradient(135deg,#3a1a78,#24104d);border:1px solid var(--border);border-radius:16px;padding:12px;margin:10px 0}
+body.light .fr-inv{background:linear-gradient(135deg,#efe7ff,#e4d6ff)}
+.fr-inv-h{font-size:11px;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.fr-inv .item{border:0;background:none;padding:6px 0;margin:0;gap:8px}
+.fr-inv .item-left{min-width:0;flex:1}.fr-inv .item-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr-inv .btn-row{flex-shrink:0;gap:6px}.fr-inv .btn-row button{padding:8px 12px;font-size:12px;border-radius:10px;width:auto}
+.fr-sec{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:16px 0 2px}
+#friendList .fr-card{border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;padding:10px 0;margin:0}
+#friendList .fr-card:last-child{border-bottom:0}
+.fr-ic{width:36px;height:36px;border-radius:12px;border:1px solid var(--border);background:var(--card-bg);color:var(--text);display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.fr-info .item-sub .on{color:#22c55e}
+body.light .fr-info .item-sub .on{color:#16a34a}
+.qr-seg{display:flex;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:4px;margin:0 0 14px}
+.qr-seg button{flex:1;border:0;background:none;color:var(--muted);padding:9px;border-radius:11px;font-size:13px;font-weight:600;margin:0}
+.qr-seg button.on{background:var(--purple);color:#fff}
+.qr-acts{display:flex;gap:8px;margin-top:10px}.qr-acts button{flex:1}
+@media(max-width:640px){#qrModal,#scanModal{align-items:flex-end;padding:0}#qrModal .modal-box,#scanModal .modal-box{width:100%;max-width:none;border-radius:26px 26px 0 0;padding-bottom:96px}}
 </style>
 </head>
 
@@ -1308,34 +1327,16 @@ body.light .post-meta,body.light .ct-sub{color:#6a6590}
 
   <section id="friends" class="page">
    <div class="friends-top"><h2><svg class="ico"><use href="#i-users"/></svg> Bạn bè <span class="fr-badge" id="frTotal">0</span></h2><button class="secondary" style="padding:8px 14px" onclick="showPage('groups')"><svg class="ico"><use href="#i-layers"/></svg> Group</button></div>
-   <div class="fr-chips">
+   <div class="fr-search"><svg class="ico"><use href="#i-search"/></svg><input id="friendEmail" placeholder="Tìm bạn, @tên, NV-ID, Gmail..." oninput="frSearchInput()" onkeydown="if(event.key==='Enter')findFriend()" autocomplete="off"><button class="fr-qr" onclick="openMyQR()" title="Mã QR kết bạn" aria-label="Mã QR kết bạn"><svg class="ico"><use href="#i-grid"/></svg></button></div>
+   <div id="friendResult"></div>
+   <div class="fr-tabs">
     <button class="on" data-fr="all" onclick="setFriendTab('all')">Tất cả</button>
-    <button data-fr="requests" onclick="setFriendTab('requests')"><svg class="ico"><use href="#i-user-plus"/></svg> Lời mời</button>
-    <button onclick="showPage('groups')"><svg class="ico"><use href="#i-users"/></svg> Nhóm</button>
-    <button data-fr="suggest" onclick="setFriendTab('suggest')"><svg class="ico"><use href="#i-sparkles"/></svg> Gợi ý</button>
+    <button data-fr="requests" onclick="setFriendTab('requests')">Lời mời<span class="fr-bd" id="reqBadge" style="display:none">0</span></button>
+    <button onclick="showPage('groups')">Nhóm</button>
+    <button data-fr="suggest" onclick="setFriendTab('suggest')">Gợi ý</button>
    </div>
-   <div class="qr-row" data-show="all">
-    <button class="secondary" onclick="openMyQR()"><svg class="ico"><use href="#i-grid"/></svg> Mã QR của tôi</button>
-    <button class="primary" onclick="openScanQR()"><svg class="ico"><use href="#i-camera"/></svg> Quét QR</button>
-   </div>
-   <div class="card" data-show="all">
-    <h3>Tìm kiếm &amp; Kết bạn</h3>
-    <p class="muted" style="margin:4px 0 12px">Kết bạn nhanh qua @tên, NOVA ID hoặc Gmail chính xác</p>
-    <div class="search-friend">
-     <input id="friendEmail" class="input" placeholder="@tên, NV-XXXX-XXXX, Gmail" onkeydown="if(event.key==='Enter')findFriend()">
-     <button class="primary" onclick="findFriend()"><svg class="ico"><use href="#i-search"/></svg> Tìm</button>
-    </div>
-    <div id="friendResult"></div>
-   </div>
-   <details class="card fr-req" id="requestBox" data-show="all requests">
-    <summary><span><svg class="ico"><use href="#i-mail"/></svg> <b>Lời mời kết bạn</b> <span class="fr-badge" id="requestCount">0</span></span><span class="muted">⌄</span></summary>
-    <div id="requests"></div>
-   </details>
-   <div data-show="all">
-    <h3><svg class="ico"><use href="#i-user-plus"/></svg> Bạn bè của bạn</h3>
-    <input id="friendFilter" class="input" style="margin:10px 0" placeholder="Tìm trong bạn bè..." oninput="filterFriends()">
-    <div id="friendList"></div>
-   </div>
+   <div id="requestBox" data-show="all requests"><div id="requests"></div></div>
+   <div data-show="all"><div id="friendList"></div></div>
    <div class="card" data-show="suggest" style="display:none"><h3><svg class="ico"><use href="#i-sparkles"/></svg> Gợi ý kết bạn</h3><div id="friendSuggest"></div></div>
   </section>
 
@@ -1752,19 +1753,18 @@ body.light .post-meta,body.light .ct-sub{color:#6a6590}
 
 <div id="qrModal" class="modal" onclick="if(event.target===this)this.classList.remove('show')">
  <div class="modal-box" style="text-align:center">
-  <h3>Mã QR kết bạn</h3>
+  <div class="qr-seg"><button class="on">Mã của tôi</button><button onclick="qrToScan()">Quét mã</button></div>
   <div class="muted" id="qrName" style="margin:4px 0 12px"></div>
   <canvas id="qrCanvas" style="width:100%;max-width:260px;border-radius:12px"></canvas>
   <p class="muted" style="margin-top:8px">Mở camera điện thoại và quét để kết bạn</p>
-  <button class="primary full" onclick="copyFriendLink()">Copy link kết bạn</button>
-  <button class="secondary full" onclick="downloadQR()">Tải ảnh QR</button>
+  <div class="qr-acts"><button class="primary" onclick="copyFriendLink()">Copy link</button><button class="secondary" onclick="downloadQR()">Tải ảnh QR</button></div>
   <button class="secondary full" onclick="document.getElementById('qrModal').classList.remove('show')">Đóng</button>
  </div>
 </div>
 
 <div id="scanModal" class="modal" onclick="if(event.target===this)closeScanQR()">
  <div class="modal-box" style="text-align:center">
-  <h3>Quét QR kết bạn</h3>
+  <div class="qr-seg"><button onclick="scanToQR()">Mã của tôi</button><button class="on">Quét mã</button></div>
   <video id="scanVideo" playsinline muted></video>
   <p class="muted" id="scanHint" style="margin-top:8px"></p>
   <button class="primary full" onclick="document.getElementById('scanFile').click()">Chọn ảnh QR từ máy</button>
@@ -3495,7 +3495,7 @@ function moodHTML(k){
         oninput="setMoodText(this.value)" onkeydown="if(event.key==='Enter')postMood()">
       <button onclick="postMood()">Đăng</button>
     </div>
-    <div class="muted" style="font-size:11px;margin-top:6px">Hiện như story · tự biến mất sau 24 giờ</div>`;
+    `;
   html += `<div style="margin-top:14px"><div class="muted" style="font-size:12px;font-weight:bold;margin-bottom:4px">Tâm trạng của bạn bè</div>`;
   html += friendMoods.length
     ? friendMoods.map(u => `<div class="mood-friend" data-uid="${escapeHTML(u.id)}">
@@ -4278,15 +4278,20 @@ window.sendFriendRequest = async targetId => {
   } catch (e) { console.error(e); toast("Gửi lời mời thất bại"); }
 };
 
+let frTab = "all";
+function applyFriendVisibility(){
+  document.querySelectorAll("#friends [data-show]").forEach(el => el.style.display = el.dataset.show.split(" ").includes(frTab) ? "" : "none");
+  if (frTab === "all" && !incoming.length && $("requestBox")) $("requestBox").style.display = "none";
+}
 function renderRequests(){
-  const box = $("requests");
-  $("requestCount").textContent = incoming.length;
-  if (incoming.length) $("requestBox").open = true;
-  if (!incoming.length) { box.innerHTML = `<p class="muted" style="margin-top:10px">Không có lời mời nào</p>`; return; }
-  box.innerHTML = incoming.map(r => `<div class="item"><div class="item-left">${avatarHTML({ id: r.from, name: r.fromName })}
+  const box = $("requests"), b = $("reqBadge");
+  b.textContent = incoming.length; b.style.display = incoming.length ? "" : "none";
+  if (!incoming.length) { box.innerHTML = `<p class="muted" style="margin:14px 0">Không có lời mời nào</p>`; applyFriendVisibility(); return; }
+  box.innerHTML = `<div class="fr-inv"><div class="fr-inv-h">LỜI MỜI KẾT BẠN · ${incoming.length}</div>` + incoming.map(r => `<div class="item"><div class="item-left">${avatarHTML({ id: r.from, name: r.fromName })}
     <div><div class="item-name" data-uid="${escapeHTML(r.from)}">${escapeHTML(r.fromName || "Nova")}</div></div></div>
     <div class="btn-row"><button class="primary" onclick="acceptRequest('${r.id}','${r.from}')">Chấp nhận</button>
-    <button class="secondary" onclick="declineRequest('${r.id}')">Từ chối</button></div></div>`).join("");
+    <button class="secondary" onclick="declineRequest('${r.id}')">Từ chối</button></div></div>`).join("") + `</div>`;
+  applyFriendVisibility();
 }
 
 window.acceptRequest = async (reqId, fromId) => {
@@ -4303,33 +4308,45 @@ let friendRender = 0;
 async function renderFriendList(){
   const box = $("friendList"), tok = ++friendRender;
   $("frTotal").textContent = friendships.length;
-  document.querySelector('.fr-chips [data-fr="all"]').textContent = `Tất cả (${friendships.length})`;
   if (!friendships.length) { box.innerHTML = `<p class="muted">Chưa có bạn bè nào</p>`; return; }
   const items = await Promise.all(friendships.map(async f => {
     const fid = f.members.find(m => m !== me.id);
     const u = await chatPeer({ members: [me.id, fid] });
     const sub = idLine(u), online = isOnline(u);
     const status = online ? "Đang hoạt động" : u.lastSeen ? "Hoạt động " + ago(u.lastSeen) : "Ngoại tuyến";
-    return `<div class="fr-card" data-q="${escapeHTML(`${u.name || ""} ${sub || ""}`.toLowerCase())}">
+    return { online, html: `<div class="fr-card" data-q="${escapeHTML(`${u.name || ""} ${sub || ""}`.toLowerCase())}">
       <span class="chat-face">${avatarHTML({ ...u, id: fid })}${online ? '<i class="on-dot"></i>' : ""}</span>
       <div class="fr-info"><div class="item-name" data-uid="${escapeHTML(fid)}">${escapeHTML(u.name)}</div>
-        ${sub ? `<div class="item-sub">${escapeHTML(sub)}</div>` : ""}<div class="fr-status ${online ? "on" : ""}">${status}</div></div>
-      <button class="primary fr-msg" onclick="openChatWith('${fid}')">${ico("comment")} Nhắn tin</button>
+        <div class="item-sub">${u.handle ? "@" + escapeHTML(u.handle) + " · " : ""}<span class="${online ? "on" : ""}">${status}</span></div></div>
+      <button class="fr-ic" title="Nhắn tin" aria-label="Nhắn tin" onclick="openChatWith('${fid}')">${ico("comment")}</button>
       <details class="cm-menu"><summary aria-label="Tùy chọn">•••</summary><button onclick="unfriend('${f.id}')">${ico("x")} Hủy kết bạn</button></details>
-    </div>`;
+    </div>` };
   }));
   if (tok !== friendRender) return;
-  box.innerHTML = items.join("");
+  const on = items.filter(x => x.online), off = items.filter(x => !x.online);
+  box.innerHTML = (on.length ? `<div class="fr-sec">Đang hoạt động · ${on.length}</div>` + on.map(x => x.html).join("") : "")
+    + (off.length ? `<div class="fr-sec">${on.length ? "Tất cả bạn bè" : "Bạn bè · " + off.length}</div>` + off.map(x => x.html).join("") : "");
   filterFriends();
 }
 window.filterFriends = () => {
-  const q = $("friendFilter").value.trim().toLowerCase();
-  document.querySelectorAll("#friendList .fr-card").forEach(el => el.style.display = el.dataset.q.includes(q) ? "" : "none");
+  const q = $("friendEmail").value.trim().toLowerCase().replace(/^@/, "");
+  let shown = 0;
+  document.querySelectorAll("#friendList .fr-card").forEach(el => { const ok = el.dataset.q.includes(q); el.style.display = ok ? "" : "none"; if (ok) shown++; });
+  document.querySelectorAll("#friendList .fr-sec").forEach(el => el.style.display = q ? "none" : "");
+  return shown;
 };
+window.frSearchInput = () => {
+  const raw = $("friendEmail").value.trim(), box = $("friendResult"), shown = filterFriends();
+  const idLike = /^@|^nv-|@.+\./i.test(raw);
+  box.innerHTML = raw.length >= 2 && (idLike || !shown)
+    ? `<button class="fr-find" onclick="findFriend()">${ico("user-plus")} <span>Tìm người dùng “${escapeHTML(raw)}”</span></button>` : "";
+};
+window.qrToScan = () => { $("qrModal").classList.remove("show"); openScanQR(); };
+window.scanToQR = () => { closeScanQR(); openMyQR(); };
 window.setFriendTab = async tab => {
-  document.querySelectorAll(".fr-chips [data-fr]").forEach(b => b.classList.toggle("on", b.dataset.fr === tab));
-  document.querySelectorAll("#friends [data-show]").forEach(el => el.style.display = el.dataset.show.split(" ").includes(tab) ? "" : "none");
-  if (tab === "requests") $("requestBox").open = true;
+  frTab = tab;
+  document.querySelectorAll(".fr-tabs [data-fr]").forEach(b => b.classList.toggle("on", b.dataset.fr === tab));
+  applyFriendVisibility();
   if (tab !== "suggest") return;
   const box = $("friendSuggest");
   box.innerHTML = `<p class="muted">Đang tải...</p>`;
@@ -5273,6 +5290,7 @@ window.copyPost = async () => {
 };
 
 document.addEventListener("click", e => {
+  if (e.target.closest("#storyView, .story-row, .mood-pick")) return;
   const t = e.target.closest("[data-uid]");
   if (t && t.dataset.uid) { e.stopPropagation(); openUserProfile(t.dataset.uid); }
 });
