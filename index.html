@@ -136,9 +136,7 @@ h2{font-size:20px}
 .post-head{display:flex;justify-content:space-between;margin-bottom:6px;gap:8px}
 .user-info-area{display:flex;flex-direction:column}
 .user{color:#bd87ff;font-weight:bold}
-.user-handle{color:var(--muted);font-size:12px;margin-top:1px}
 .time{color:var(--muted);font-size:12px;text-align:right}
-.post-id{font-size:11px;color:var(--muted);margin:2px 0 10px}
 .post-text{line-height:1.6;white-space:pre-wrap;word-break:break-word}
 .post-text .hashtag{color:#b875ff;font-weight:500;cursor:pointer}
 .post-text .hashtag:hover{text-decoration:underline}
@@ -152,15 +150,6 @@ h2{font-size:20px}
 .comments{border-top:1px solid var(--border);margin-top:13px;padding-top:10px}
 
 /* GIAO DIỆN BÌNH LUẬN & TRẢ LỜI MỚI */
-.comment-item {
-  background: var(--input-bg);
-  padding: 10px;
-  border-radius: 10px;
-  margin-top: 8px;
-  font-size: 13px;
-  word-break: break-word;
-  border: 1px solid var(--border);
-}
 .comment-replies {
   margin-left: 20px;
   margin-top: 6px;
@@ -208,8 +197,6 @@ h2{font-size:20px}
   cursor: pointer;
   white-space: nowrap;
 }
-
-.privacy-badge{font-size:11px;padding:2px 6px;border-radius:6px;background:var(--input-bg);border:1px solid var(--border);color:var(--muted);margin-left:6px;display:inline-flex;align-items:center;gap:4px}
 .anon-tag{font-size:11px;padding:2px 6px;border-radius:6px;background:#9b4dff22;border:1px solid #9b4dff66;color:#c994ff;margin-left:6px;font-weight:normal}
 
 /* TRANG CÁ NHÂN: LAYOUT 2 CỘT TRÁI - PHẢI */
@@ -280,9 +267,6 @@ h2{font-size:20px}
 .mini-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#6725cc,#c275ff);
  display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff;flex-shrink:0}
 .mini-avatar.sm{width:28px;height:28px;font-size:12px}
-.group-logo-badge{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#7628e8,#b866ff);
- display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;color:#fff;
- box-shadow:0 0 12px #7c3aed55;flex-shrink:0}
 .btn-row{display:flex;gap:6px;flex-shrink:0}
 .search-friend{display:flex;gap:8px}
 .search-friend input{flex:1;margin-bottom:0}
@@ -347,15 +331,12 @@ h2{font-size:20px}
 .avatar{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#6725cc,#c275ff);
  display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:30px;font-weight:bold;color:#fff}
 .profile-name{font-size:22px;font-weight:bold}
-.setting{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);gap:10px}
-.setting:last-child{border-bottom:0}
 .danger{color:var(--danger)}
 
 /* AVATAR */
 .avatar,.mini-avatar{overflow:hidden}
 .avatar img,.mini-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar.editable{cursor:pointer}
-.avatar-hint{font-size:12px;color:#b875ff;margin-top:6px;cursor:pointer}
 
 [data-uid]{cursor:pointer}
 .item-name[data-uid]:hover{text-decoration:underline}
@@ -377,7 +358,6 @@ h2{font-size:20px}
  display:flex;justify-content:space-around;align-items:center;background:var(--card-bg);border-top:1px solid var(--border);z-index:30}
 .nav-btn{background:none;border:0;color:var(--muted);font-size:11px;position:relative;flex:1;height:100%}
 .nav-btn.active{color:#bd7fff}
-.nav-icon{display:block;font-size:21px;margin-bottom:2px}
 .dot{position:absolute;top:8px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:var(--danger);display:none}
 .dot.show{display:block}
 
@@ -520,13 +500,8 @@ details.set-acc .input{margin-bottom:10px}
 .set-logout{width:100%;margin-top:14px;padding:13px;border-radius:14px;border:1px solid var(--danger);background:transparent;color:var(--danger);font-weight:bold;display:flex;align-items:center;justify-content:center;gap:8px}
 .set-logout:hover{background:var(--danger);color:#fff}
 /* XEM BÀI GỐC */
-#pvModal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;z-index:140;padding:20px;overflow-y:auto}
-#pvModal.show{display:flex}
-#pvBox{width:100%;max-width:640px;background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:14px;margin:auto}
 .shared-card.clickable{cursor:pointer}
 .shared-card.clickable:hover{border-color:var(--purple)}
-.clickable-zone{cursor:pointer}
-.clickable-zone:hover .post-id{color:var(--purple)}
 
 /* nova11: chế độ chỉ xem, ghi chú, sinh nhật */
 .chat-locked-container.ro{min-height:0!important;height:auto!important;padding:12px!important;margin:0 0 12px!important;border:1px solid var(--border);border-radius:14px;background:var(--input-bg)}
@@ -575,9 +550,6 @@ details.set-acc .input{margin-bottom:10px}
  .card{padding:14px;border-radius:16px}
  .game-grid{grid-template-columns:1fr 1fr;gap:10px}
  .game-card{padding:12px}
- .stat-card{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center;padding:10px}
- .stat-card .setting{flex-direction:column;border-bottom:0;padding:6px 0;gap:4px;font-size:12px}
- .stat-card .setting strong{font-size:18px}
  #chat>h2{display:none}
  .chat-window{height:calc(100dvh - 350px);min-height:220px;padding:10px}
  .chat-head{padding:10px 12px;gap:8px}
@@ -955,6 +927,8 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
 .post-menu>div button{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;background:none;border:0;color:var(--text);padding:10px;text-align:left;font-size:14px}
 .post-menu>div button small{width:100%;color:var(--muted);font-size:11px}
 .post-menu>div button.danger{color:var(--danger)}
+.post-badge{color:#c994ff}
+.post-meta .post-badge .ico{width:15px;height:15px;vertical-align:-3px}
 </style>
 </head>
 
@@ -1012,8 +986,7 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
   <symbol id="i-cake" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M12 7v4"/><path d="M12 3v1"/></symbol>
   <symbol id="i-party" viewBox="0 0 24 24"><polygon points="4 20 10 7 17 14 4 20"/><path d="M14 4l1 2M19 6l-1 2M20 12l-2-.5"/></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
 
   <!-- Row 4 -->
@@ -1022,8 +995,7 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
   <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></symbol>
   <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="17" y1="11" x2="23" y2="11"/></symbol>
-  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
   <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
   <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
@@ -1034,8 +1006,7 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
   <symbol id="i-chevron-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
   <symbol id="i-chevron-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></symbol>
-  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
   <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
   <symbol id="i-volume" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
@@ -2795,8 +2766,7 @@ function postHTML(p, withActions = true, ctx = "feed"){
       ${avatar}
       <div class="user-info-area">
         <span class="user" ${(!isAnon && p.userId) ? `data-uid="${escapeHTML(p.userId)}"` : ""}>${displayName}</span>
-        <span class="post-meta">${handle}${toDate(ts).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"})} · ${ago(ts)}</span>
-        <span class="post-meta">${isAnon ? `${ico("mask")} Ẩn danh` : `${privacyIcon} ${privacyName}`}</span>
+        <span class="post-meta">${handle}${toDate(ts).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"})} · ${ago(ts)} · <span class="post-badge" title="${isAnon ? "Ẩn danh" : privacyName}" aria-label="${isAnon ? "Ẩn danh" : privacyName}">${isAnon ? ico("mask") : privacyIcon}</span></span>
       </div>
       <details class="cm-menu post-menu"><summary aria-label="Tùy chọn bài viết">•••</summary><div>
         <button data-code="${escapeHTML(p.postCode)}" onclick="copyPostCode(this)">${ico("clipboard")} Copy Post ID<small>${escapeHTML(p.postCode)}</small></button>
@@ -4353,10 +4323,7 @@ window.lockChat = async () => {
   if (!cur) { toast("Cuộc trò chuyện đang khóa sẵn"); return; }
   if (!confirm("Khóa cuộc trò chuyện trên máy này?\n\nBạn có thể mở khóa lại bất cứ lúc nào bằng mật khẩu tài khoản hoặc mã 24 ký tự (dùng nút Mã để copy mã trước khi khóa nếu cần).")) return;
   lsSet("nova_manual_lock_" + c.id, "1");
-  delete localKeys[c.id];
-  persistKeys();
-  localStorage.removeItem("nova_key_permanent_" + c.id);
-  localStorage.removeItem("nova_key_vault_" + c.id);
+  forgetKey(c.id);
   decCache.clear();
   $("keyPanel").classList.remove("open");
   await renderChatTabs();
