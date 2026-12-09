@@ -827,7 +827,6 @@ body.light .crop-box{background:#fff;color:#1f2937}
 .post-card .actions{gap:18px}
 .post-card .action{flex:0 0 auto;background:none;border:0;padding:6px 4px;font-size:14px}
 .post-card .action .ico{width:21px;height:21px}
-.post-card .action:last-child{margin-left:auto}
 
 /* nova13: giao diện chat */
 body.on-chat .icon-btn{background:none!important;border-color:transparent!important;box-shadow:none!important;outline:0}
@@ -945,6 +944,17 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
 .note-open{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:none;border:0;padding:0;color:#c994ff;font-size:12px;font-weight:600}
 @media(max-width:1024px){#feedTabs{border-top:1px solid var(--border);padding-top:14px;margin-top:2px}}
 .op-tag{font-size:11px;font-weight:600;padding:1px 7px;border-radius:8px;background:#9b4dff33;color:#c994ff}
+
+/* nova17: đầu bài viết gọn */
+.post-card .post-head{align-items:center;margin-bottom:10px}
+.post-card .user{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-meta{display:block;color:var(--muted);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-meta .ico{width:12px;height:12px;vertical-align:-1px}
+.post-menu{align-self:flex-start}
+.post-menu>div{position:absolute;right:0;top:100%;z-index:20;min-width:200px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.post-menu>div button{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;background:none;border:0;color:var(--text);padding:10px;text-align:left;font-size:14px}
+.post-menu>div button small{width:100%;color:var(--muted);font-size:11px}
+.post-menu>div button.danger{color:var(--danger)}
 </style>
 </head>
 
@@ -2728,6 +2738,15 @@ window.switchUPTab = (tab, btn) => {
   }
 };
 
+window.copyPostCode = async btn => {
+  const code = btn.dataset.code;
+  btn.closest("details").open = false;
+  try { await navigator.clipboard.writeText(code); toast("Đã copy " + code); }
+  catch { prompt("Post ID:", code); }
+};
+document.addEventListener("click", e => {
+  document.querySelectorAll("details.cm-menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; });
+});
 const loadingAuthors = new Set();
 function loadPostAuthor(uid){
   if (loadingAuthors.has(uid)) return;
@@ -2766,16 +2785,25 @@ function postHTML(p, withActions = true, ctx = "feed"){
   const avatar = isAnon ? `<div class="mini-avatar" style="background:hsl(${anonCode(p.id, p.userId).hue} 60% 45%)">${ico("mask")}</div>`
     : avatarHTML({ id: p.userId, name: p.authorName, avatar: author?.avatar });
 
+  const handle = isAnon ? "" : `<span>${displayHandle}</span> · `;
+  const privacyIcon = ico({ FRIENDS: "users", ONLY_ME: "lock" }[privacy] || "globe");
+  const privacyName = { FRIENDS: "Bạn bè", ONLY_ME: "Chỉ mình tôi" }[privacy] || "Công khai";
+  const mineNote = mine ? ` · ${isAnon ? "Ẩn danh" : "Hiện tên"}` : "";
+
   let html = `<div class="card post-card">
     <div class="post-head">
       ${avatar}
       <div class="user-info-area">
-        <span class="user" ${(!isAnon && p.userId) ? `data-uid="${escapeHTML(p.userId)}"` : ""}>${displayName}${anonTag}</span>
-        <span class="user-handle">${displayHandle}</span>
+        <span class="user" ${(!isAnon && p.userId) ? `data-uid="${escapeHTML(p.userId)}"` : ""}>${displayName}</span>
+        <span class="post-meta">${handle}${toDate(ts).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"})} · ${ago(ts)}</span>
+        <span class="post-meta">${isAnon ? `${ico("mask")} Ẩn danh` : `${privacyIcon} ${privacyName}`}</span>
       </div>
-      <span class="time">${ago(ts)} <span class="privacy-badge">${privacyLabel}</span></span>
+      <details class="cm-menu post-menu"><summary aria-label="Tùy chọn bài viết">•••</summary><div>
+        <button data-code="${escapeHTML(p.postCode)}" onclick="copyPostCode(this)">${ico("clipboard")} Copy Post ID<small>${escapeHTML(p.postCode)}</small></button>
+        ${withActions ? (mine ? `<button class="danger" onclick="deletePost('${p.id}')">${ico("trash")} Xóa bài</button>`
+          : `<button onclick="reportPost('${p.id}')">${ico("flag")} Báo cáo nhạy cảm</button>`) : ""}
+      </div></details>
     </div>
-    ${isAnon ? `<div class="post-id">Post ID: ${escapeHTML(p.postCode)}</div>` : ""}
     ${p.text ? sensWrap(p, `<div class="post-text">${formatPostText(p.text)}</div>`, "txt") : ""}`;
 
   const imgs = p.images || (p.image ? [p.image] : []);
@@ -2800,8 +2828,6 @@ function postHTML(p, withActions = true, ctx = "feed"){
       <button class="action" onclick="toggleComments('${p.id}','${ctx}')">${ico("comment")} ${comments.length}</button>
       <button class="action save-btn ${isSaved(p.id) ? "saved" : ""}" data-save="${escapeHTML(p.id)}" aria-pressed="${isSaved(p.id)}" title="Thêm vào ghi chú" onclick="toggleSavePost('${p.id}')">${ico("bookmark")}</button>
       <button class="action" onclick="openShare('${p.id}')">${ico("share")}</button>
-      ${!mine ? `<button class="action" title="Báo cáo nội dung nhạy cảm" onclick="reportPost('${p.id}')">${ico("flag")}</button>` : ""}
-      ${mine ? `<button class="action" style="color:var(--danger)" onclick="deletePost('${p.id}')">${ico("trash")}</button>` : ""}
     </div>
     
     <div id="comments-${ctx}-${p.id}" class="comments" style="display:${openComments.has(cKey) ? "block" : "none"}">
