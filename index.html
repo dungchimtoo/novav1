@@ -1154,6 +1154,7 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
     <button onclick="showPage('groups')"><svg class="ico"><use href="#i-users"/></svg> Nhóm</button>
     <button data-fr="suggest" onclick="setFriendTab('suggest')"><svg class="ico"><use href="#i-sparkles"/></svg> Gợi ý</button>
    </div>
+   <button class="secondary full" data-show="all" style="margin-bottom:14px" onclick="openMyQR()"><svg class="ico"><use href="#i-grid"/></svg> Mã QR của tôi</button>
    <div class="card" data-show="all">
     <h3>Tìm kiếm &amp; Kết bạn</h3>
     <p class="muted" style="margin:4px 0 12px">Kết bạn nhanh qua @tên, NOVA ID hoặc Gmail chính xác</p>
@@ -1584,6 +1585,18 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
      <button class="primary" id="postBtn" onclick="createPost()">Đăng</button>
     </div>
    </div>
+ </div>
+</div>
+
+<div id="qrModal" class="modal" onclick="if(event.target===this)this.classList.remove('show')">
+ <div class="modal-box" style="text-align:center">
+  <h3>Mã QR kết bạn</h3>
+  <div class="muted" id="qrName" style="margin:4px 0 12px"></div>
+  <canvas id="qrCanvas" style="width:100%;max-width:260px;border-radius:12px"></canvas>
+  <p class="muted" style="margin-top:8px">Mở camera điện thoại và quét để kết bạn</p>
+  <button class="primary full" onclick="copyFriendLink()">Copy link kết bạn</button>
+  <button class="secondary full" onclick="downloadQR()">Tải ảnh QR</button>
+  <button class="secondary full" onclick="document.getElementById('qrModal').classList.remove('show')">Đóng</button>
  </div>
 </div>
 
@@ -2169,6 +2182,7 @@ onAuthStateChanged(auth, async user => {
       moodTimer = setInterval(loadFriendMoods, 60000);
       renderMood();
       loadNotes(); initBdayForm(); renderBdays();
+      setTimeout(openPendingFriend, 1500);
       setTimeout(() => maybeBirthdayGreeting(), 900);
       setTimeout(() => handleKeyResetLink(), 1500);
 
@@ -2766,7 +2780,7 @@ function postHTML(p, withActions = true, ctx = "feed"){
       ${avatar}
       <div class="user-info-area">
         <span class="user" ${(!isAnon && p.userId) ? `data-uid="${escapeHTML(p.userId)}"` : ""}>${displayName}</span>
-        <span class="post-meta">${handle}${toDate(ts).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"})} · ${ago(ts)} · <span class="post-badge" title="${isAnon ? "Ẩn danh" : privacyName}" aria-label="${isAnon ? "Ẩn danh" : privacyName}">${isAnon ? ico("mask") : privacyIcon}</span></span>
+        <span class="post-meta">${handle}${toDate(ts).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"})} · ${ago(ts)} · <span class="post-badge" title="${privacyName}" aria-label="${privacyName}">${privacyIcon}</span></span>
       </div>
       <details class="cm-menu post-menu"><summary aria-label="Tùy chọn bài viết">•••</summary><div>
         <button data-code="${escapeHTML(p.postCode)}" onclick="copyPostCode(this)">${ico("clipboard")} Copy Post ID<small>${escapeHTML(p.postCode)}</small></button>
@@ -3882,6 +3896,51 @@ async function searchEverything(){
 
 const isFriend = uid => friendships.some(f => f.members.includes(uid));
 const pairId = (a,b) => [a,b].sort().join("_");
+
+/* ---- Mã QR kết bạn ---- */
+const friendLink = () => `${location.origin}${location.pathname}?add=${encodeURIComponent(me.nid)}`;
+const loadQRLib = () => window.qrcode ? Promise.resolve() : new Promise((ok, fail) => {
+  const sc = document.createElement("script");
+  sc.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
+  sc.onload = ok; sc.onerror = () => { sc.remove(); fail(); };
+  document.head.appendChild(sc);
+});
+window.openMyQR = async () => {
+  if (!me?.nid) { toast("Tài khoản chưa có NOVA ID, hãy tải lại trang"); return; }
+  try { await loadQRLib(); } catch { toast("Không tải được thư viện QR, kiểm tra mạng"); return; }
+  const qr = window.qrcode(0, "M"); qr.addData(friendLink()); qr.make();
+  const n = qr.getModuleCount(), cell = 10, pad = 40, cv = $("qrCanvas");
+  cv.width = cv.height = n * cell + pad * 2;
+  const g = cv.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+  g.fillStyle = "#000";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) g.fillRect(pad + x * cell, pad + y * cell, cell, cell);
+  $("qrName").textContent = `${me.name} · ${me.nid}`;
+  $("qrModal").classList.add("show");
+};
+window.copyFriendLink = async () => {
+  try { await navigator.clipboard.writeText(friendLink()); toast("Đã copy link kết bạn"); }
+  catch { prompt("Link kết bạn:", friendLink()); }
+};
+window.downloadQR = () => {
+  const a = document.createElement("a");
+  a.href = $("qrCanvas").toDataURL("image/png"); a.download = `nova-qr-${me.nid}.png`; a.click();
+};
+// Mở từ link ?add=NV-... : nhớ mã (kể cả khi phải đăng nhập), rồi hiện tài khoản để gửi lời mời
+(() => {
+  const url = new URL(location.href), id = url.searchParams.get("add");
+  if (!id) return;
+  try { sessionStorage.setItem("nova_add", id); } catch {}
+  url.searchParams.delete("add"); history.replaceState(null, "", url);
+})();
+function openPendingFriend(){
+  let id = null;
+  try { id = sessionStorage.getItem("nova_add"); sessionStorage.removeItem("nova_add"); } catch {}
+  if (!id || !me) return;
+  showPage("friends"); setFriendTab("all");
+  $("friendEmail").value = id.slice(0, 20);
+  findFriend();
+}
 
 window.findFriend = async () => {
   const raw = $("friendEmail").value.trim();
