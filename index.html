@@ -938,6 +938,13 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
 .fr-status.on{color:#22c55e}
 .fr-msg{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:11px;font-size:13px;white-space:nowrap}
 .g-add{margin:8px 0 0 58px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#c994ff;font-size:13px;font-weight:600;padding:2px 0}
+
+/* nova16: lưu bài vào ghi chú, vạch ngăn */
+.post-card .action.saved{color:#c994ff}
+.post-card .action.saved .ico{fill:currentColor}
+.note-open{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:none;border:0;padding:0;color:#c994ff;font-size:12px;font-weight:600}
+@media(max-width:1024px){#feedTabs{border-top:1px solid var(--border);padding-top:14px;margin-top:2px}}
+.op-tag{font-size:11px;font-weight:600;padding:1px 7px;border-radius:8px;background:#9b4dff33;color:#c994ff}
 </style>
 </head>
 
@@ -1033,7 +1040,7 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><line x1="12" y1="15" x2="12" y2="21"/></symbol>
   <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 17l2-10 5 4 2-6 2 6 5-4 2 10H3z"/><line x1="3" y1="20" x2="21" y2="20"/></symbol>
   <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5"/><path d="M8.5 3h7l-2 7h-3z"/></symbol>
-  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol><symbol id="i-checks" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol><symbol id="i-checks" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
 
   <!-- Row 7 -->
   <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></symbol>
@@ -2737,7 +2744,7 @@ function postHTML(p, withActions = true, ctx = "feed"){
   const isAnon = p.isAnonymous ?? true;
   const privacy = p.privacy || "PUBLIC";
 
-  let displayName = isAnon ? "Anonymous" : escapeHTML(p.authorName || "Người dùng NOVA");
+  let displayName = isAnon ? `Anonymous #${anonCode(p.id, p.userId).code}` : escapeHTML(p.authorName || "Người dùng NOVA");
   let displayHandle = isAnon ? "@anonymous" : "@" + escapeHTML(p.authorHandle || "user");
   if (mine) { displayName += isAnon ? " (bạn)" : " (chính bạn)"; }
   const anonTag = mine ? (isAnon ? `<span class="anon-tag">[Ẩn danh]</span>` : `<span class="name-tag">[Hiện tên]</span>`) : "";
@@ -2756,7 +2763,7 @@ function postHTML(p, withActions = true, ctx = "feed"){
 
   const author = isAnon ? null : userCache.get(p.userId);
   if (!isAnon && p.userId && !author) loadPostAuthor(p.userId);
-  const avatar = isAnon ? `<div class="mini-avatar">${ico("mask")}</div>`
+  const avatar = isAnon ? `<div class="mini-avatar" style="background:hsl(${anonCode(p.id, p.userId).hue} 60% 45%)">${ico("mask")}</div>`
     : avatarHTML({ id: p.userId, name: p.authorName, avatar: author?.avatar });
 
   let html = `<div class="card post-card">
@@ -2791,6 +2798,7 @@ function postHTML(p, withActions = true, ctx = "feed"){
     html += `<div class="actions">
       <button class="action ${liked ? "liked" : ""}" onclick="likePost('${p.id}')">${ico("heart")} ${likes.length}</button>
       <button class="action" onclick="toggleComments('${p.id}','${ctx}')">${ico("comment")} ${comments.length}</button>
+      <button class="action save-btn ${isSaved(p.id) ? "saved" : ""}" data-save="${escapeHTML(p.id)}" aria-pressed="${isSaved(p.id)}" title="Thêm vào ghi chú" onclick="toggleSavePost('${p.id}')">${ico("bookmark")}</button>
       <button class="action" onclick="openShare('${p.id}')">${ico("share")}</button>
       ${!mine ? `<button class="action" title="Báo cáo nội dung nhạy cảm" onclick="reportPost('${p.id}')">${ico("flag")}</button>` : ""}
       ${mine ? `<button class="action" style="color:var(--danger)" onclick="deletePost('${p.id}')">${ico("trash")}</button>` : ""}
@@ -2811,9 +2819,24 @@ function postHTML(p, withActions = true, ctx = "feed"){
   return html + `</div>`;
 }
 
-function commentPerson(x){
+// Mã ẩn danh: cố định cho 1 người trong 1 bài, sang bài khác thì đổi
+function anonCode(postId, uid){
+  let h = 2166136261;
+  for (const ch of `${postId}|${uid}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13;
+  const code = (h >>> 0).toString(36).toUpperCase().padStart(4, "0").slice(-4);
+  return { code, hue: (h >>> 0) % 360 };
+}
+function commentPerson(x, postId){
   const anon = x.isAnonymous ?? true, mine = x.userId === me.id;
-  if (anon) return { name: "Ẩn danh", tag: "Ẩn danh", head: `<b>Ẩn danh${mine ? " (bạn)" : ""}</b>`, face: `<div class="mini-avatar cm-face">${ico("mask")}</div>` };
+  if (anon) {
+    const a = anonCode(postId, x.userId), name = `Ẩn danh #${a.code}`, p = findPost(postId);
+    // chỉ gắn "Chủ bài" khi bài cũng ẩn danh, nếu không sẽ lộ tác giả
+    const op = p && (p.isAnonymous ?? true) && p.userId === x.userId;
+    return { name, tag: name,
+      head: `<b>${name}${mine ? " (bạn)" : ""}</b>${op ? ' <span class="op-tag">Chủ bài</span>' : ""}`,
+      face: `<div class="mini-avatar cm-face" style="background:hsl(${a.hue} 60% 45%)">${ico("mask")}</div>` };
+  }
   const u = userCache.get(x.userId);
   if (!u && x.userId) loadPostAuthor(x.userId);
   const name = x.authorName || "Người dùng";
@@ -2822,10 +2845,10 @@ function commentPerson(x){
     face: avatarHTML({ id: x.userId, name, avatar: u?.avatar }, "mini-avatar cm-face") };
 }
 function commentText(text){
-  return escapeHTML(text).replace(/^@(Ẩn danh|[^\s]+)/, '<span class="cm-at">@$1</span>');
+  return escapeHTML(text).replace(/^@(Ẩn danh(?: #[0-9A-Z]{4})?|[^\s]+)/, '<span class="cm-at">@$1</span>');
 }
-function commentRow(x, extra, menu){
-  const w = commentPerson(x);
+function commentRow(x, postId, extra, menu){
+  const w = commentPerson(x, postId);
   return `<div class="cm-row">${w.face}<div class="cm-body">
     <div class="cm-head"><span>${w.head} <span class="muted">· ${ago(x.createdAt)}</span></span>
       ${menu ? `<details class="cm-menu"><summary aria-label="Tùy chọn">•••</summary><button onclick="${menu}">${ico("trash")} Gỡ</button></details>` : ""}</div>
@@ -2836,12 +2859,12 @@ function renderCommentItem(c, postId, ctx) {
   const likes = c.likes || [], replies = c.replies || [];
   const postOwner = findPost(postId)?.userId === me.id;
   const key = escapeHTML(`${ctx}-${c.id}`), cid = escapeHTML(c.id);
-  const replyBtn = x => `<button data-tag="${escapeHTML(commentPerson(x).tag)}" data-box="${key}" onclick="toggleReplyBox(this.dataset.box, this.dataset.tag)">Trả lời</button>`;
+  const replyBtn = x => `<button data-tag="${escapeHTML(commentPerson(x, postId).tag)}" data-box="${key}" onclick="toggleReplyBox(this.dataset.box, this.dataset.tag)">Trả lời</button>`;
   const like = `<button class="${likes.includes(me.id) ? "liked" : ""}" onclick="likeComment('${postId}','${cid}','${ctx}')">${ico("heart")} ${likes.length || ""}</button>`;
 
   return `<div class="cm-thread">
-    ${commentRow(c, replyBtn(c) + like, (c.userId === me.id || postOwner) ? `deleteComment('${postId}','${cid}')` : "")}
-    ${replies.length ? `<div class="cm-replies">${replies.map(r => commentRow(r, replyBtn(r),
+    ${commentRow(c, postId, replyBtn(c) + like, (c.userId === me.id || postOwner) ? `deleteComment('${postId}','${cid}')` : "")}
+    ${replies.length ? `<div class="cm-replies">${replies.map(r => commentRow(r, postId, replyBtn(r),
       (r.userId === me.id || postOwner) ? `deleteReply('${postId}','${cid}','${escapeHTML(r.id)}')` : "")).join("")}</div>` : ""}
     <div id="reply-box-${key}" class="cm-input" style="display:none">
       <label class="cm-anon"><input type="checkbox" id="reply-anon-${key}" checked><span>${ico("mask")} Ẩn danh</span></label>
@@ -2858,7 +2881,7 @@ window.toggleReplyBox = (commentId, tag) => {
   const prefix = tag ? `@${tag} ` : "";
   if (box.style.display === "flex" && input.value === prefix) { box.style.display = "none"; return; }
   box.style.display = "flex";
-  input.value = prefix + input.value.replace(/^@(Ẩn danh|[^\s]+)\s*/, "");
+  input.value = prefix + input.value.replace(/^@(Ẩn danh(?: #[0-9A-Z]{4})?|[^\s]+)\s*/, "");
   input.focus();
 };
 
@@ -3745,13 +3768,38 @@ function notesHTML(k){
     <div>${list.length ? list.map(n => `<div class="note-item ${n.pin ? "pin" : ""}">
       ${n.text ? `<div class="note-text">${escapeHTML(n.text)}</div>` : ""}
       ${n.img ? `<img class="note-img" src="${escapeHTML(n.img)}" alt="" data-zoom="1">` : ""}
+      ${n.postId ? `<button class="note-open" data-id="${escapeHTML(n.postId)}" onclick="openPostView(this.dataset.id)">${ico("file")} Mở bài đăng</button>` : ""}
       <div class="note-foot"><span class="muted">${ago(n.at)}</span>
         <div><button onclick="pinNote('${n.id}')" title="${n.pin ? "Bỏ ghim" : "Ghim lên đầu"}">${ico("pin")}</button>
         <button onclick="delNote('${n.id}')" title="Xóa">${ico("trash")}</button></div></div></div>`).join("")
       : `<p class="muted" style="font-size:12px;margin-top:10px">Chưa có ghi chú nào.</p>`}</div>`;
 }
+const isSaved = id => notes.some(n => n.postId === id);
+function syncSaveBtns(){
+  document.querySelectorAll(".save-btn").forEach(b => {
+    const on = isSaved(b.dataset.save);
+    b.classList.toggle("saved", on); b.setAttribute("aria-pressed", on);
+  });
+}
+window.toggleSavePost = id => {
+  const before = notes;
+  if (isSaved(id)) {
+    notes = notes.filter(n => n.postId !== id);
+    if (!saveNotes()) { notes = before; return; }
+    toast("Đã bỏ khỏi ghi chú");
+  } else {
+    const p = findPost(id); if (!p) return;
+    const who = (p.isAnonymous ?? true) ? "Anonymous" : (p.authorName || "Người dùng NOVA");
+    const body = isFlagged(p) ? "Nội dung nhạy cảm" : (p.text || "(bài đăng ảnh)");
+    notes = [{ id: crypto.randomUUID(), postId: id, text: `${who}: ${body}`.slice(0, 300), img: null, pin: false, at: Date.now() }, ...notes];
+    if (!saveNotes()) { notes = before; return; }
+    toast("Đã thêm vào ghi chú (Memory)");
+  }
+  renderNotes();
+};
 function renderNotes(){
   if (!me) return;
+  syncSaveBtns();
   ["notesBoxSide", "notesBoxHome"].forEach(id => { const el = $(id); if (el) el.innerHTML = notesHTML(id === "notesBoxSide" ? "Side" : "Home"); });
 }
 window.noteImgPicked = async inp => {
