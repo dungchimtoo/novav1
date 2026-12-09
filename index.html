@@ -897,6 +897,47 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
 .g-more{background:none;border:0;color:var(--muted);padding:8px 2px;letter-spacing:1px}
 .g-manage{margin-top:8px}
 .g-manage>button{margin-top:10px}
+
+/* nova15: bình luận */
+.cm-row{display:flex;gap:10px;margin-top:12px;position:relative}
+.cm-face{width:38px;height:38px;font-size:14px}
+.cm-body{flex:1;min-width:0;font-size:14px}
+.cm-head{display:flex;justify-content:space-between;gap:8px}
+.cm-head .muted{font-size:12px;font-weight:400}
+.cm-text{margin-top:3px;word-break:break-word;white-space:pre-wrap}
+.cm-at{color:#b88cff}
+.cm-foot{display:flex;gap:16px;margin-top:5px}
+.cm-foot button{background:none;border:0;padding:2px 0;color:var(--muted);font-size:12px;display:inline-flex;align-items:center;gap:4px}
+.cm-foot button.liked{color:#ff6b9a}
+.cm-foot button.liked .ico{fill:#ff6b9a}
+.cm-replies{margin-left:18px;padding-left:20px}
+.cm-replies .cm-face{width:32px;height:32px;font-size:12px}
+.cm-replies .cm-row::before{content:"";position:absolute;left:-20px;top:-12px;width:14px;height:28px;border-left:2px solid var(--border);border-bottom:2px solid var(--border);border-bottom-left-radius:10px}
+.cm-replies .cm-row:not(:last-child)::after{content:"";position:absolute;left:-20px;top:6px;bottom:-12px;border-left:2px solid var(--border)}
+.cm-menu{position:relative;flex-shrink:0}
+.cm-menu summary{list-style:none;cursor:pointer;color:var(--muted);padding:0 4px;letter-spacing:1px}
+.cm-menu summary::-webkit-details-marker{display:none}
+.cm-menu>button{position:absolute;right:0;top:100%;z-index:20;white-space:nowrap;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 14px;color:var(--danger)}
+.cm-input{display:flex;align-items:center;gap:6px;margin-top:12px;padding:5px;border:1px solid var(--border);border-radius:30px;background:var(--input-bg)}
+.cm-input .cm-field{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);padding:7px 4px}
+.cm-anon{position:relative;flex-shrink:0;cursor:pointer}
+.cm-anon input{position:absolute;opacity:0;width:1px;height:1px}
+.cm-anon span{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:7px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted)}
+.cm-anon input:checked+span{background:#9b4dff33;border-color:#9b4dff88;color:#c994ff}
+.cm-send{width:36px;height:36px;flex-shrink:0;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#7c3aed,#a855f7)}
+/* nova15: bạn bè */
+.fr-badge{font-size:13px;padding:2px 9px;border-radius:10px;background:#9b4dff33;color:#c994ff}
+.fr-chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding:2px}
+.fr-chips button{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:20px;background:var(--card-bg);border:1px solid var(--border);color:var(--muted);font-weight:600;font-size:13px}
+.fr-chips button.on{color:#fff;background:linear-gradient(135deg,#7c3aed,#a855f7);border-color:#b57bff}
+.fr-req summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.fr-card{display:flex;align-items:center;gap:10px;padding:12px;margin-bottom:8px;border:1px solid var(--border);border-radius:16px;background:var(--card-bg)}
+.fr-info{flex:1;min-width:0}
+.fr-info .item-sub{white-space:nowrap}
+.fr-status{font-size:12px;color:var(--muted);margin-top:2px}
+.fr-status.on{color:#22c55e}
+.fr-msg{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:11px;font-size:13px;white-space:nowrap}
+.g-add{margin:8px 0 0 58px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#c994ff;font-size:13px;font-weight:600;padding:2px 0}
 </style>
 </head>
 
@@ -1118,17 +1159,32 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
   </section>
 
   <section id="friends" class="page">
-   <div class="friends-top"><h2><svg class="ico"><use href="#i-users"/></svg> Bạn bè</h2><button class="secondary" style="padding:8px 14px" onclick="showPage('groups')"><svg class="ico"><use href="#i-layers"/></svg> Group</button></div>
-   <div class="card" style="margin-top:15px">
-    <p class="muted" style="margin-bottom:12px">Nhập @tên, NOVA ID (NV-XXXX-XXXX) hoặc Gmail chính xác để kết bạn.</p>
+   <div class="friends-top"><h2><svg class="ico"><use href="#i-users"/></svg> Bạn bè <span class="fr-badge" id="friendCount">0</span></h2><button class="secondary" style="padding:8px 14px" onclick="showPage('groups')"><svg class="ico"><use href="#i-layers"/></svg> Group</button></div>
+   <div class="fr-chips">
+    <button class="on" data-fr="all" onclick="setFriendTab('all')">Tất cả</button>
+    <button data-fr="requests" onclick="setFriendTab('requests')"><svg class="ico"><use href="#i-user-plus"/></svg> Lời mời</button>
+    <button onclick="showPage('groups')"><svg class="ico"><use href="#i-users"/></svg> Nhóm</button>
+    <button data-fr="suggest" onclick="setFriendTab('suggest')"><svg class="ico"><use href="#i-sparkles"/></svg> Gợi ý</button>
+   </div>
+   <div class="card" data-show="all">
+    <h3>Tìm kiếm &amp; Kết bạn</h3>
+    <p class="muted" style="margin:4px 0 12px">Kết bạn nhanh qua @tên, NOVA ID hoặc Gmail chính xác</p>
     <div class="search-friend">
-     <input id="friendEmail" class="input" placeholder="@tên, NV-XXXX-XXXX hoặc Gmail" onkeydown="if(event.key==='Enter')findFriend()">
-     <button class="primary" onclick="findFriend()">Tìm</button>
+     <input id="friendEmail" class="input" placeholder="@tên, NV-XXXX-XXXX, Gmail" onkeydown="if(event.key==='Enter')findFriend()">
+     <button class="primary" onclick="findFriend()"><svg class="ico"><use href="#i-search"/></svg> Tìm</button>
     </div>
     <div id="friendResult"></div>
    </div>
-   <div class="card"><h3><svg class="ico"><use href="#i-mail"/></svg> Lời mời kết bạn</h3><div id="requests"></div></div>
-   <div class="card"><h3><svg class="ico"><use href="#i-user-plus"/></svg> Bạn bè của bạn</h3><div id="friendList"></div></div>
+   <details class="card fr-req" id="requestBox" data-show="all requests">
+    <summary><span><svg class="ico"><use href="#i-mail"/></svg> <b>Lời mời kết bạn</b> <span class="fr-badge" id="requestCount">0</span></span><span class="muted">⌄</span></summary>
+    <div id="requests"></div>
+   </details>
+   <div data-show="all">
+    <h3><svg class="ico"><use href="#i-user-plus"/></svg> Bạn bè của bạn</h3>
+    <input id="friendFilter" class="input" style="margin:10px 0" placeholder="Tìm trong bạn bè..." oninput="filterFriends()">
+    <div id="friendList"></div>
+   </div>
+   <div class="card" data-show="suggest" style="display:none"><h3><svg class="ico"><use href="#i-sparkles"/></svg> Gợi ý kết bạn</h3><div id="friendSuggest"></div></div>
   </section>
 
   <section id="chat" class="page">
@@ -2671,7 +2727,7 @@ function loadPostAuthor(uid){
   loadingAuthors.add(uid);
   getUser(uid).then(u => {
     if (!u.avatar) return;
-    document.querySelectorAll(`.post-card .post-head .mini-avatar[data-uid="${CSS.escape(uid)}"]`)
+    document.querySelectorAll(`.post-card .post-head .mini-avatar[data-uid="${CSS.escape(uid)}"], .cm-face[data-uid="${CSS.escape(uid)}"]`)
       .forEach(el => el.innerHTML = `<img src="${escapeHTML(u.avatar)}" alt="">`);
   }).finally(() => loadingAuthors.delete(uid));
 }
@@ -2745,81 +2801,65 @@ function postHTML(p, withActions = true, ctx = "feed"){
         ${comments.map(c => renderCommentItem(c, p.id, ctx)).join("")}
       </div>
       
-      <div class="comment-input-row" style="margin-top:12px">
-        <input id="comment-input-${ctx}-${p.id}" maxlength="300" placeholder="Viết bình luận..." onkeydown="if(event.key==='Enter')addComment('${p.id}','${ctx}')">
-        <label class="comment-anon-toggle" title="Bật để bình luận ẩn danh">
-          <input type="checkbox" id="comment-anon-${ctx}-${p.id}" checked> Ẩn danh
-        </label>
-        <button onclick="addComment('${p.id}','${ctx}')">Gửi</button>
+      <div class="cm-input">
+        <label class="cm-anon" title="Bật để bình luận ẩn danh"><input type="checkbox" id="comment-anon-${ctx}-${p.id}" checked><span>${ico("mask")} Ẩn danh</span></label>
+        <input class="cm-field" id="comment-input-${ctx}-${p.id}" maxlength="300" placeholder="Viết bình luận..." onkeydown="if(event.key==='Enter')addComment('${p.id}','${ctx}')">
+        <button class="cm-send" onclick="addComment('${p.id}','${ctx}')" aria-label="Gửi">${ico("send")}</button>
       </div>
     </div>`;
   }
   return html + `</div>`;
 }
 
+function commentPerson(x){
+  const anon = x.isAnonymous ?? true, mine = x.userId === me.id;
+  if (anon) return { name: "Ẩn danh", tag: "Ẩn danh", head: `<b>Ẩn danh${mine ? " (bạn)" : ""}</b>`, face: `<div class="mini-avatar cm-face">${ico("mask")}</div>` };
+  const u = userCache.get(x.userId);
+  if (!u && x.userId) loadPostAuthor(x.userId);
+  const name = x.authorName || "Người dùng";
+  return { name, tag: u?.handle || name,
+    head: `<b data-uid="${escapeHTML(x.userId || "")}">${escapeHTML(name)}</b>${u?.handle ? ` <span class="muted">@${escapeHTML(u.handle)}</span>` : ""}`,
+    face: avatarHTML({ id: x.userId, name, avatar: u?.avatar }, "mini-avatar cm-face") };
+}
+function commentText(text){
+  return escapeHTML(text).replace(/^@(Ẩn danh|[^\s]+)/, '<span class="cm-at">@$1</span>');
+}
+function commentRow(x, extra, menu){
+  const w = commentPerson(x);
+  return `<div class="cm-row">${w.face}<div class="cm-body">
+    <div class="cm-head"><span>${w.head} <span class="muted">· ${ago(x.createdAt)}</span></span>
+      ${menu ? `<details class="cm-menu"><summary aria-label="Tùy chọn">•••</summary><button onclick="${menu}">${ico("trash")} Gỡ</button></details>` : ""}</div>
+    <div class="cm-text">${commentText(x.text)}</div>
+    <div class="cm-foot">${extra}</div></div></div>`;
+}
 function renderCommentItem(c, postId, ctx) {
-  const isCmtAnon = c.isAnonymous ?? true;
-  const isMine = c.userId === me.id;
-  const cmtAuthor = isCmtAnon ? `${ico("mask")} Anonymous` : escapeHTML(c.authorName || "Người dùng");
-  const cmtAuthorTag = (isMine && isCmtAnon) ? " (bạn)" : "";
-
-  const commentLikes = c.likes || [];
-  const likedByMe = commentLikes.includes(me.id);
-  const replies = c.replies || [];
+  const likes = c.likes || [], replies = c.replies || [];
   const postOwner = findPost(postId)?.userId === me.id;
-  const canDelCmt = isMine || postOwner;
+  const key = escapeHTML(`${ctx}-${c.id}`), cid = escapeHTML(c.id);
+  const replyBtn = x => `<button data-tag="${escapeHTML(commentPerson(x).tag)}" data-box="${key}" onclick="toggleReplyBox(this.dataset.box, this.dataset.tag)">Trả lời</button>`;
+  const like = `<button class="${likes.includes(me.id) ? "liked" : ""}" onclick="likeComment('${postId}','${cid}','${ctx}')">${ico("heart")} ${likes.length || ""}</button>`;
 
-  return `<div class="comment-item">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <b>${cmtAuthor}${cmtAuthorTag}:</b>${isMine ? (isCmtAnon ? `<span class="anon-tag">[Ẩn danh]</span>` : `<span class="name-tag">[Hiện tên]</span>`) : ""}
-      <span class="muted" style="font-size:11px">${ago(c.createdAt)}</span>
-    </div>
-    <div style="margin-top:4px">${escapeHTML(c.text)}</div>
-    
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
-      <button class="action ${likedByMe ? "liked" : ""}" style="padding:2px 8px;font-size:11px;flex:unset" onclick="likeComment('${postId}', '${c.id}', '${ctx}')">
-        ${ico("heart")} ${commentLikes.length}
-      </button>
-      <span style="display:flex;gap:12px;align-items:center">
-        ${canDelCmt ? `<span class="muted" style="cursor:pointer;font-size:11px;color:var(--danger)" onclick="deleteComment('${postId}','${c.id}')">${ico("trash")} Gỡ</span>` : ""}
-        <span class="muted" style="cursor:pointer;font-size:11px" onclick="toggleReplyBox('${ctx}-${c.id}')">${ico("undo")} Trả lời</span>
-      </span>
-    </div>
-
-    <!-- Danh sách Reply -->
-    ${replies.length ? `<div class="comment-replies">${replies.map(r => {
-      const isRepAnon = r.isAnonymous ?? true;
-      const isRepMine = r.userId === me.id;
-      const repAuthor = isRepAnon ? `${ico("mask")} Anonymous` : escapeHTML(r.authorName || "Người dùng");
-      return `<div class="reply-item">
-        <div style="display:flex;justify-content:space-between">
-          <b>${repAuthor}${isRepMine && isRepAnon ? " (bạn)" : ""}:</b>${isRepMine ? (isRepAnon ? `<span class="anon-tag">[Ẩn danh]</span>` : `<span class="name-tag">[Hiện tên]</span>`) : ""}
-          <span class="muted" style="font-size:10px">${ago(r.createdAt)}${(isRepMine || postOwner) ? ` · <span style="cursor:pointer;color:var(--danger)" onclick="deleteReply('${postId}','${c.id}','${r.id}')">${ico("trash")} Gỡ</span>` : ""}</span>
-        </div>
-        <div style="margin-top:2px">${escapeHTML(r.text)}</div>
-      </div>`;
-    }).join("")}</div>` : ""}
-
-    <!-- Ô nhập Reply ẩn -->
-    <div id="reply-box-${ctx}-${c.id}" class="comment-input-row" style="display:none;margin-top:8px">
-      <input id="reply-input-${ctx}-${c.id}" maxlength="200" placeholder="Viết phản hồi..." onkeydown="if(event.key==='Enter')sendReply('${postId}','${c.id}','${ctx}')">
-      <label class="comment-anon-toggle">
-        <input type="checkbox" id="reply-anon-${ctx}-${c.id}" checked> Ẩn danh
-      </label>
-      <button onclick="sendReply('${postId}','${c.id}','${ctx}')">Gửi</button>
+  return `<div class="cm-thread">
+    ${commentRow(c, replyBtn(c) + like, (c.userId === me.id || postOwner) ? `deleteComment('${postId}','${cid}')` : "")}
+    ${replies.length ? `<div class="cm-replies">${replies.map(r => commentRow(r, replyBtn(r),
+      (r.userId === me.id || postOwner) ? `deleteReply('${postId}','${cid}','${escapeHTML(r.id)}')` : "")).join("")}</div>` : ""}
+    <div id="reply-box-${key}" class="cm-input" style="display:none">
+      <label class="cm-anon"><input type="checkbox" id="reply-anon-${key}" checked><span>${ico("mask")} Ẩn danh</span></label>
+      <input class="cm-field" id="reply-input-${key}" maxlength="200" placeholder="Viết phản hồi..." onkeydown="if(event.key==='Enter')sendReply('${postId}','${cid}','${ctx}')">
+      <button class="cm-send" onclick="sendReply('${postId}','${cid}','${ctx}')" aria-label="Gửi">${ico("send")}</button>
     </div>
   </div>`;
 }
 
-window.toggleReplyBox = (commentId) => {
+window.toggleReplyBox = (commentId, tag) => {
   const box = $("reply-box-" + commentId);
-  if (box) {
-    box.style.display = box.style.display === "none" ? "flex" : "none";
-    if (box.style.display === "flex") {
-      const input = box.querySelector("input");
-      if (input) input.focus();
-    }
-  }
+  if (!box) return;
+  const input = box.querySelector(".cm-field") || box.querySelector("input:not([type=checkbox])");
+  const prefix = tag ? `@${tag} ` : "";
+  if (box.style.display === "flex" && input.value === prefix) { box.style.display = "none"; return; }
+  box.style.display = "flex";
+  input.value = prefix + input.value.replace(/^@(Ẩn danh|[^\s]+)\s*/, "");
+  input.focus();
 };
 
 window.likeComment = async (postId, commentId, ctx) => {
@@ -2894,11 +2934,12 @@ window.addComment = async (id, ctx = "feed") => {
       likes: [],
       replies: []
     };
-    await updateDoc(doc(db,"posts",id), { comments: arrayUnion(newComment) });
     input.value = "";
+    await updateDoc(doc(db,"posts",id), { comments: arrayUnion(newComment) });
     refreshShared(id);
   } catch (e) {
     console.error(e);
+    const el = $(input.id); if (el && !el.value) el.value = text;
     toast("Bình luận thất bại");
   }
 };
@@ -2906,7 +2947,7 @@ window.addComment = async (id, ctx = "feed") => {
 window.sendReply = async (postId, commentId, ctx) => {
   const box = $("reply-box-" + ctx + "-" + commentId);
   if (!box) return;
-  const input = box.querySelector("input");
+  const input = box.querySelector(".cm-field") || box.querySelector("input:not([type=checkbox])");
   const anonCheckbox = box.querySelector("input[type='checkbox']");
   if (!input) return;
   const text = input.value.trim();
@@ -2932,12 +2973,13 @@ window.sendReply = async (postId, commentId, ctx) => {
       createdAt: Date.now()
     });
 
-    await updateDoc(doc(db, "posts", postId), { comments });
     input.value = "";
+    await updateDoc(doc(db, "posts", postId), { comments });
     toast("Đã gửi phản hồi");
     refreshShared(postId);
   } catch (e) {
     console.error(e);
+    const el = $(input.id); if (el && !el.value) el.value = text;
     toast("Phản hồi thất bại");
   }
 };
@@ -3148,11 +3190,11 @@ window.likePost = async id => {
     refreshShared(id);
   } catch { toast("Lỗi"); }
 };
+let pvScroll = 0;
 window.toggleComments = (id, ctx = "feed") => {
-  const el = $("comments-" + ctx + "-" + id); if (!el) return;
-  const show = el.style.display === "none"; el.style.display = show ? "block" : "none";
-  const k = ctx + ":" + id;
-  show ? openComments.add(k) : openComments.delete(k);
+  if (ctx === "pv") { $("comment-input-pv-" + id)?.focus(); return; }
+  if (currentPage !== "postView") pvScroll = window.scrollY;
+  openPostView(id);
 };
 window.deletePost = async id => {
   if (!confirm("Xóa bài viết này?")) return;
@@ -3826,6 +3868,8 @@ window.sendFriendRequest = async targetId => {
 
 function renderRequests(){
   const box = $("requests");
+  $("requestCount").textContent = incoming.length;
+  if (incoming.length) $("requestBox").open = true;
   if (!incoming.length) { box.innerHTML = `<p class="muted" style="margin-top:10px">Không có lời mời nào</p>`; return; }
   box.innerHTML = incoming.map(r => `<div class="item"><div class="item-left">${avatarHTML({ id: r.from, name: r.fromName })}
     <div><div class="item-name" data-uid="${escapeHTML(r.from)}">${escapeHTML(r.fromName || "Nova")}</div></div></div>
@@ -3843,20 +3887,47 @@ window.acceptRequest = async (reqId, fromId) => {
 };
 window.declineRequest = async reqId => { try { await deleteDoc(doc(db,"friendRequests", reqId)); } catch { toast("Lỗi"); } };
 
+let friendRender = 0;
 async function renderFriendList(){
-  const box = $("friendList");
-  if (!friendships.length) { box.innerHTML = `<p class="muted" style="margin-top:10px">Chưa có bạn bè nào</p>`; return; }
+  const box = $("friendList"), tok = ++friendRender;
+  $("friendCount").textContent = friendships.length;
+  document.querySelector('.fr-chips [data-fr="all"]').textContent = `Tất cả (${friendships.length})`;
+  if (!friendships.length) { box.innerHTML = `<p class="muted">Chưa có bạn bè nào</p>`; return; }
   const items = await Promise.all(friendships.map(async f => {
     const fid = f.members.find(m => m !== me.id);
-    const u = await getUser(fid);
-    const sub = idLine(u);
-    return `<div class="item"><div class="item-left">${avatarHTML(u)}<div><div class="item-name" data-uid="${escapeHTML(fid)}">${escapeHTML(u.name)}</div>
-      ${sub ? `<div class="item-sub">${escapeHTML(sub)}</div>` : ""}</div></div>
-      <div class="btn-row"><button class="primary" onclick="openChatWith('${fid}')">Chat</button>
-      <button class="secondary" onclick="unfriend('${f.id}')">Hủy</button></div></div>`;
+    const u = await chatPeer({ members: [me.id, fid] });
+    const sub = idLine(u), online = isOnline(u);
+    const status = online ? "Đang hoạt động" : u.lastSeen ? "Hoạt động " + ago(u.lastSeen) : "Ngoại tuyến";
+    return `<div class="fr-card" data-q="${escapeHTML(`${u.name || ""} ${sub || ""}`.toLowerCase())}">
+      <span class="chat-face">${avatarHTML({ ...u, id: fid })}${online ? '<i class="on-dot"></i>' : ""}</span>
+      <div class="fr-info"><div class="item-name" data-uid="${escapeHTML(fid)}">${escapeHTML(u.name)}</div>
+        ${sub ? `<div class="item-sub">${escapeHTML(sub)}</div>` : ""}<div class="fr-status ${online ? "on" : ""}">${status}</div></div>
+      <button class="primary fr-msg" onclick="openChatWith('${fid}')">${ico("comment")} Nhắn tin</button>
+      <details class="cm-menu"><summary aria-label="Tùy chọn">•••</summary><button onclick="unfriend('${f.id}')">${ico("x")} Hủy kết bạn</button></details>
+    </div>`;
   }));
+  if (tok !== friendRender) return;
   box.innerHTML = items.join("");
+  filterFriends();
 }
+window.filterFriends = () => {
+  const q = $("friendFilter").value.trim().toLowerCase();
+  document.querySelectorAll("#friendList .fr-card").forEach(el => el.style.display = el.dataset.q.includes(q) ? "" : "none");
+};
+window.setFriendTab = async tab => {
+  document.querySelectorAll(".fr-chips [data-fr]").forEach(b => b.classList.toggle("on", b.dataset.fr === tab));
+  document.querySelectorAll("#friends [data-show]").forEach(el => el.style.display = el.dataset.show.split(" ").includes(tab) ? "" : "none");
+  if (tab === "requests") $("requestBox").open = true;
+  if (tab !== "suggest") return;
+  const box = $("friendSuggest");
+  box.innerHTML = `<p class="muted">Đang tải...</p>`;
+  try {
+    const snap = await getDocs(query(collection(db,"users"), limit(20)));
+    const list = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(u => u.id !== me.id && !isFriend(u.id)).slice(0, 10);
+    box.innerHTML = list.map(u => `<div class="item"><div class="item-left">${avatarHTML(u)}<div><div class="item-name" data-uid="${escapeHTML(u.id)}">${escapeHTML(u.name || "Nova")}</div></div></div>
+      <button class="primary" onclick="sendFriendRequest('${u.id}')">Kết bạn</button></div>`).join("") || `<p class="muted">Không có gợi ý mới.</p>`;
+  } catch (e) { console.error(e); box.innerHTML = `<p class="muted">Không thể tải gợi ý.</p>`; }
+};
 window.unfriend = async id => {
   if (!confirm("Hủy kết bạn với người này?")) return;
   try { await deleteDoc(doc(db,"friendships", id)); toast("Đã hủy kết bạn"); } catch { toast("Lỗi"); }
@@ -3937,10 +4008,11 @@ async function renderGroups(){
           ${isOwner && uid !== me.id ? `<button class="danger-btn" onclick="kickMember('${g.id}','${uid}')">Kick</button>` : ""}</div>`;
       }));
       const addable = friendUsers.filter(u => !g.members.includes(u.id));
+      const noAdd = isOwner && !addable.length ? `<div class="muted">Tất cả bạn bè đã ở trong nhóm. Kết bạn thêm để mời vào.</div>` : "";
       const addRow = (isOwner && addable.length) ? `<div class="search-friend" style="margin-top:10px">
         <select id="addSel-${g.id}" class="input" style="margin-bottom:0">${addable.map(u => `<option value="${u.id}">${escapeHTML(u.name)}</option>`).join("")}</select>
         <button class="primary" onclick="addMember('${g.id}')">+ Thêm</button></div>` : "";
-      manage = `<div class="g-manage">${addRow}${members.join("")}
+      manage = `<div class="g-manage">${noAdd}${addRow}${members.join("")}
         ${isOwner ? `<button class="danger-btn" onclick="deleteGroup('${g.id}')">Giải tán</button>` : `<button class="secondary" onclick="leaveGroup('${g.id}')">Rời nhóm</button>`}</div>`;
     }
     return `<div class="g-item">
@@ -3950,7 +4022,7 @@ async function renderGroups(){
           <div class="muted">${g.members.length} thành viên${unread ? " • Có tin mới" : active ? " • Hoạt động" : ""}</div></div>
         <button class="secondary g-open" onclick="openGroup('${g.id}')">${ico("comment")} Mở chat</button>
         <button class="g-more" onclick="toggleGroupMenu('${g.id}')" aria-label="Quản lý nhóm" aria-expanded="${open}">•••</button>
-      </div>${manage}</div>`;
+      </div>${isOwner && !open ? `<button class="g-add" onclick="toggleGroupMenu('${g.id}')">${ico("user-plus")} Thêm thành viên</button>` : ""}${manage}</div>`;
   }));
   if (tok !== groupRender) return;
   box.innerHTML = `<div class="g-head"><b>Group của bạn</b>${groups.length > 6 ? `<button onclick="toggleGroupAll()">${groupShowAll ? "Thu gọn" : `Xem tất cả (${groups.length})`}</button>` : `<span class="muted">${groups.length} nhóm</span>`}</div>` + rows.join("");
@@ -4844,14 +4916,29 @@ async function refetchPostView(){
   } catch {}
   renderPostView();
 }
-window.closePostView = () => { pvPostId = null; showPage(pvFrom || "home"); };
+window.closePostView = () => {
+  pvPostId = null; $("pvBody").innerHTML = "";
+  showPage(pvFrom || "home");
+  const y = pvScroll; pvScroll = 0;
+  requestAnimationFrame(() => window.scrollTo(0, y));
+};
 function renderPostView(){
   const box = $("pvBody"); if (!box || !pvPostId) return;
   const p = findPost(pvPostId);
   if (!p) { box.innerHTML = `<div class="card empty">Bài viết này đã bị xóa hoặc không còn tồn tại.</div>`; return; }
   if (!canViewPost(p)) { box.innerHTML = `<div class="card empty">Bạn không có quyền xem bài viết này.</div>`; return; }
   openComments.add("pv:" + p.id);
+  const drafts = [...box.querySelectorAll(".cm-field")].map(el => ({ id: el.id, val: el.value,
+    open: el.parentElement.style.display === "flex", focus: el === document.activeElement,
+    anon: el.parentElement.querySelector("[type=checkbox]").checked }));
   box.innerHTML = postHTML(p, true, "pv");
+  drafts.forEach(d => {
+    const el = $(d.id); if (!el) return;
+    el.value = d.val;
+    el.parentElement.querySelector("[type=checkbox]").checked = d.anon;
+    if (d.open) el.parentElement.style.display = "flex";
+    if (d.focus) el.focus({ preventScroll: true });
+  });
 }
 
 window.openUserProfile = async uid => {
