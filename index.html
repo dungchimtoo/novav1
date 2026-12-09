@@ -932,6 +932,55 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
 .qr-row{display:flex;gap:10px;margin-bottom:14px}
 .qr-row button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px;border-radius:12px}
 #scanVideo{width:100%;max-height:50vh;margin-top:12px;border-radius:12px;background:#000;object-fit:cover}
+.lock-more{margin-top:14px;width:100%}
+.lock-more summary{cursor:pointer;text-align:center;color:var(--muted);font-size:13px;list-style:none}
+.lock-more summary::-webkit-details-marker{display:none}
+.lock-more[open] summary{margin-bottom:10px}
+
+/* nova18: bình luận & chia sẻ ở trang cá nhân */
+.pc-card,.sh-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
+.pc-top,.sh-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.pc-top b{color:var(--text)}
+.pc-top .ico{width:14px;height:14px;vertical-align:-2px}
+.pc-top .anon-tag,.pc-top .name-tag,.pc-meta .anon-tag,.pc-meta .name-tag{margin:0;flex-shrink:0}
+.pc-quote{margin-top:10px;padding:10px 12px;border-left:3px solid #a855f7;border-radius:4px 12px 12px 4px;background:var(--input-bg);font-size:14px;word-break:break-word;white-space:pre-wrap}
+.pc-replies{margin:8px 0 0 14px;padding-left:12px;border-left:2px solid var(--border)}
+.pc-reply{padding:8px 0;font-size:13px;word-break:break-word}
+.pc-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:2px}
+.pc-meta b{color:var(--text);display:inline-flex;align-items:center;gap:4px}
+.pc-meta span:last-child{margin-left:auto}
+.pc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px}
+.pc-actions{display:flex;gap:4px}
+.pc-actions button{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:6px 8px;border-radius:10px;color:#c994ff;font-size:12px;font-weight:600}
+.pc-actions button.danger{color:var(--danger)}
+.pc-actions .ico{width:15px;height:15px}
+.sh-label{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.sh-label b{color:var(--text);font-weight:600}
+.sh-label small{font-size:11px;opacity:.75}
+.sh-del{background:none;border:0;color:var(--danger);padding:6px;border-radius:10px;display:inline-flex}
+.sh-body .post-text{margin-top:8px;font-size:14px}
+.sh-body .post-image{border-radius:12px}
+
+/* nova19: gọn hơn */
+.pc-row{padding:14px 2px;border-bottom:1px solid var(--border)}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.pc-top .ico{width:13px;height:13px;vertical-align:-2px}
+.pc-text{margin-top:6px;font-size:15px;word-break:break-word;white-space:pre-wrap}
+.pc-rep{margin-top:8px;font-size:13px}
+.pc-rep summary{cursor:pointer;color:#c994ff;list-style:none;font-weight:600}
+.pc-rep summary::-webkit-details-marker{display:none}
+.pc-rep[open]{padding-left:12px;border-left:2px solid var(--border)}
+.pc-rep[open] summary{margin-bottom:4px}
+.pc-reply{padding:3px 0;word-break:break-word}
+.pc-row .cm-input{margin-top:10px}
+.sh-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--border)}
+.sh-row.clickable{cursor:pointer}
+.sh-thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.sh-main{flex:1;min-width:0}
+.sh-meta{font-size:12px;color:var(--muted)}
+.sh-meta .ico{width:13px;height:13px;vertical-align:-2px}
+.sh-meta b{color:var(--text)}
+.sh-text{margin-top:3px;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 </style>
 </head>
 
@@ -3144,60 +3193,40 @@ function renderMyComments() {
     return;
   }
 
-  box.innerHTML = myCommentList.map(item => `
-    <div class="shared-card" style="margin-bottom: 12px;">
-      <div style="margin-bottom:6px">
-        ${(item.comment.isAnonymous ?? true) ? `<span class="anon-tag" style="margin-left:0">${ico("comment")} Bình luận ẩn danh</span>` : `<span class="name-tag" style="margin-left:0">${ico("comment")} Bình luận hiện tên</span>`}
-        ${(item.post.isAnonymous ?? true) ? `<span class="anon-tag">${ico("file")} Bài ẩn danh</span>` : `<span class="name-tag">${ico("file")} Bài hiện tên</span>`}
+  box.innerHTML = myCommentList.map(item => {
+    const c = item.comment, p = item.post, cid = escapeHTML(c.id), pid = escapeHTML(p.id);
+    const cAnon = c.isAnonymous ?? true;
+    const owner = ((p.isAnonymous ?? true) && p.userId !== me.id) ? "Anonymous" : (p.authorName || "Người dùng");
+    const rs = c.replies || [];
+    const replies = rs.map(r => {
+      const anon = r.isAnonymous ?? true, mine = r.userId === me.id;
+      const who = anon ? `Anonymous${mine ? " (bạn)" : ""}` : escapeHTML(r.authorName || "Người dùng");
+      return `<div class="pc-reply"><b>${who}</b> ${escapeHTML(r.text)} <span class="muted">· ${ago(r.createdAt)}</span></div>`;
+    }).join("");
+    return `<div class="pc-row">
+      <div class="pc-top">
+        <span>${ico(cAnon ? "mask" : "user")} ${cAnon ? "Ẩn danh" : "Hiện tên"} · bài của <b>${escapeHTML(owner)}</b> · ${ago(c.createdAt)}</span>
+        <details class="cm-menu post-menu"><summary aria-label="Tùy chọn">•••</summary><div>
+          <button onclick="this.closest('details').open=false;toggleReplyBox('profile-${cid}')">${ico("undo")} Trả lời</button>
+          <button onclick="openPostView('${pid}')">${ico("file")} Mở bài đăng</button>
+          <button class="danger" onclick="deleteComment('${pid}','${cid}')">${ico("trash")} Gỡ bình luận</button>
+        </div></details>
       </div>
-      <div class="muted" style="font-size:11px; margin-bottom:4px;">Đã bình luận trong bài viết của: <b>${escapeHTML(((item.post.isAnonymous ?? true) && item.post.userId !== me.id) ? "Anonymous" : item.post.authorName)}</b></div>
-      
-      <!-- Nội dung bình luận của bạn -->
-      <div style="font-size:13px; font-weight:500; background:var(--input-bg); padding:8px; border-radius:8px; border:1px solid var(--border)">
-        "${escapeHTML(item.comment.text)}"
+      <div class="pc-text">${escapeHTML(c.text)}</div>
+      ${rs.length ? `<details class="pc-rep"><summary>${rs.length} phản hồi</summary>${replies}</details>` : ""}
+      <div id="reply-box-profile-${cid}" class="cm-input" style="display:none">
+        <label class="cm-anon"><input type="checkbox" checked><span>${ico("mask")} Ẩn danh</span></label>
+        <input class="cm-field" maxlength="200" placeholder="Viết phản hồi..." onkeydown="if(event.key==='Enter')sendReplyProfile('${pid}','${cid}')">
+        <button class="cm-send" onclick="sendReplyProfile('${pid}','${cid}')" aria-label="Gửi">${ico("send")}</button>
       </div>
-
-      <!-- Các phản hồi (replies) nếu có -->
-      ${item.comment.replies && item.comment.replies.length ? `<div class="comment-replies">${item.comment.replies.map(r => {
-        const isRepAnon = r.isAnonymous ?? true;
-        const isRepMine = r.userId === me.id;
-        const repAuthor = isRepAnon ? `${ico("mask")} Anonymous` : escapeHTML(r.authorName || "Người dùng");
-        return `<div class="reply-item">
-          <div style="display:flex;justify-content:space-between">
-            <b>${repAuthor}${isRepMine && isRepAnon ? " (bạn)" : ""}:</b>${isRepMine ? (isRepAnon ? `<span class="anon-tag">[Ẩn danh]</span>` : `<span class="name-tag">[Hiện tên]</span>`) : ""}
-            <span class="muted" style="font-size:10px">${ago(r.createdAt)}</span>
-          </div>
-          <div style="margin-top:2px">${escapeHTML(r.text)}</div>
-        </div>`;
-      }).join("")}</div>` : ""}
-
-      <!-- Nút mở khung trả lời nhanh -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px">
-        <span class="muted" style="font-size:10px;">${ago(item.comment.createdAt)}</span>
-        <span style="display:flex;gap:8px;align-items:center">
-          <span class="muted" style="cursor:pointer;font-size:11px;color:var(--purple);font-weight:bold" onclick="toggleReplyBox('profile-${item.comment.id}')">${ico("undo")} Trả lời</span>
-          <button class="secondary" style="padding:5px 10px;font-size:11px" onclick="openPostView('${item.post.id}')">${ico("file")} Mở bài đăng</button>
-          <button class="danger-btn" style="padding:5px 10px;font-size:11px" onclick="deleteComment('${item.post.id}','${item.comment.id}')">${ico("trash")} Gỡ</button>
-        </span>
-      </div>
-
-      <!-- Ô nhập phản hồi ẩn trong trang cá nhân -->
-      <div id="reply-box-profile-${item.comment.id}" class="comment-input-row" style="display:none;margin-top:8px">
-        <input maxlength="200" placeholder="Viết phản hồi..." onkeydown="if(event.key==='Enter')sendReplyProfile('${item.post.id}','${item.comment.id}')">
-        <label class="comment-anon-toggle">
-          <input type="checkbox" checked> Ẩn danh
-        </label>
-        <button onclick="sendReplyProfile('${item.post.id}','${item.comment.id}')">Gửi</button>
-      </div>
-
-    </div>
-  `).join("");
+    </div>`;
+  }).join("");
 }
 
 window.sendReplyProfile = async (postId, commentId) => {
   const box = $("reply-box-profile-" + commentId);
   if (!box) return;
-  const input = box.querySelector("input");
+  const input = box.querySelector(".cm-field");
   const anonCheckbox = box.querySelector("input[type='checkbox']");
   if (!input) return;
   const text = input.value.trim();
@@ -4685,30 +4714,19 @@ async function renderMessages(stick = false){
   if (tok !== renderToken) return;
 
   if (!isUnlocked) {
-    const isPwUser = !!auth.currentUser?.providerData?.some(p => p.providerId === "password");
-    const hasWrap = !!c.wraps?.[me.id];
-    const pwBlock = isPwUser ? `
-      <div class="chat-locked-form">
-        <input id="unlockPwInput" class="input" type="password" placeholder="${hasWrap ? "Mật khẩu tài khoản NOVA" : "Mật khẩu (sau khi nhập mã 1 lần)"}" style="margin:0;" onkeydown="if(event.key==='Enter')unlockWithPassword()">
-        <button id="unlockPwBtn" class="primary full" onclick="unlockWithPassword()">${ico("key")} Mở khóa bằng mật khẩu</button>
-      </div>
-      <div class="muted" style="font-size:12px;margin:12px 0">── hoặc nhập mã 24 ký tự ──</div>` : "";
     box.innerHTML = `
       <div class="chat-locked-container">
         <div class="chat-locked-icon">${ico("lock", "ico-xl")}</div>
         <div class="chat-locked-title">Cuộc trò chuyện đang được mã hóa</div>
         <div class="chat-locked-desc">
-          ${curKey ? "Mã đã được đổi. Hãy mở khóa lại bằng mật khẩu tài khoản hoặc mã 24 ký tự mới." : "Chỉ thành viên có mật khẩu hoặc mã 24 ký tự mới xem được tin nhắn."}
+          ${curKey ? "Mã đã được đổi. Hãy nhập mã 24 ký tự mới để mở khóa." : "Chỉ thành viên có mã 24 ký tự mới xem được tin nhắn."}
         </div>
-        ${pwBlock}
         <div class="chat-locked-form">
           <input id="unlockKeyInput" class="input" maxlength="24" placeholder="Nhập mã 24 ký tự..." style="text-align:center;letter-spacing:2px;text-transform:uppercase;margin:0;" onkeydown="if(event.key==='Enter')unlockCurrentChat()">
-          <button class="${isPwUser ? "secondary" : "primary"} full" onclick="unlockCurrentChat()">${ico("unlock")} Mở khóa bằng mã</button>
+          <button class="primary full" onclick="unlockCurrentChat()">${ico("unlock")} Mở khóa bằng mã</button>
         </div>
         <div class="muted" style="font-size:12px;margin-top:12px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
           <span style="color:var(--purple);cursor:pointer;text-decoration:underline" onclick="forgetChatKey()">Quên mã khóa?</span>
-          ${isPwUser ? `<span style="color:var(--purple);cursor:pointer;text-decoration:underline" onclick="forgotPassword()">Quên mật khẩu?</span>` : ""}
-          ${isPwUser ? `<span style="color:var(--purple);cursor:pointer;text-decoration:underline" onclick="pasteResetLink()">Dán link từ email</span>` : ""}
         </div>
       </div>
     `;
@@ -5033,11 +5051,15 @@ function shareCardHTML(s, canRemove){
   const imgs = p ? (p.images || (p.image ? [p.image] : [])) : (s.postImages || (s.postImage ? [s.postImage] : []));
   const flagged = p ? isFlagged(p) : !!s.sensitive;
   const open = p ? `onclick="openPostView('${p.id}')"` : "";
-  const body = (text ? (flagged ? `<div class="muted" style="margin-top:6px">${ico("alert")} Nội dung nhạy cảm — bấm để xem</div>` : `<div class="post-text" style="margin-top:6px">${formatPostText(text)}</div>`) : "")
-    + (imgs.length ? (flagged ? `<div class="muted" style="margin-top:6px">${ico("image")} ${imgs.length} ảnh nhạy cảm — bấm để xem</div>` : `<img src="${escapeHTML(imgs[0])}" class="post-image" style="margin-top:8px;max-height:200px">`) : "");
-  return `<div class="shared-card ${p ? "clickable" : ""}" ${open}><div class="row"><div class="muted">${ico("share")} Chia sẻ · ${label}</div>
-    ${canRemove ? `<button class="danger-btn" onclick="event.stopPropagation();unshare('${s.id}')">Gỡ</button>` : ""}</div>
-    ${body}</div>`;
+  const who = p ? ((p.isAnonymous ?? true) ? "Anonymous" : escapeHTML(p.authorName || "Người dùng")) : "";
+  const code = p ? escapeHTML(p.postCode) : (s.postCode ? escapeHTML(s.postCode) : "Bài đã xóa");
+  const thumb = imgs.length && !flagged ? `<img class="sh-thumb" src="${escapeHTML(imgs[0])}" alt="">` : "";
+  const line = flagged ? `${ico("alert")} Nội dung nhạy cảm` : escapeHTML((text || (imgs.length ? "(bài đăng ảnh)" : "")).slice(0, 200));
+  return `<div class="sh-row ${p ? "clickable" : ""}" ${open}>
+    ${thumb}
+    <div class="sh-main"><div class="sh-meta">${ico("share")} ${who ? `<b>${who}</b> · ` : ""}${code}</div>
+      <div class="sh-text">${line}</div></div>
+    ${canRemove ? `<button class="sh-del" title="Gỡ chia sẻ" aria-label="Gỡ chia sẻ" onclick="event.stopPropagation();unshare('${s.id}')">${ico("trash")}</button>` : ""}</div>`;
 }
 function renderMyShares(){
   const box = $("myShares");
