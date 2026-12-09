@@ -929,6 +929,9 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
 .post-menu>div button.danger{color:var(--danger)}
 .post-badge{color:#c994ff}
 .post-meta .post-badge .ico{width:15px;height:15px;vertical-align:-3px}
+.qr-row{display:flex;gap:10px;margin-bottom:14px}
+.qr-row button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px;border-radius:12px}
+#scanVideo{width:100%;max-height:50vh;margin-top:12px;border-radius:12px;background:#000;object-fit:cover}
 </style>
 </head>
 
@@ -1154,7 +1157,10 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
     <button onclick="showPage('groups')"><svg class="ico"><use href="#i-users"/></svg> Nhóm</button>
     <button data-fr="suggest" onclick="setFriendTab('suggest')"><svg class="ico"><use href="#i-sparkles"/></svg> Gợi ý</button>
    </div>
-   <button class="secondary full" data-show="all" style="margin-bottom:14px" onclick="openMyQR()"><svg class="ico"><use href="#i-grid"/></svg> Mã QR của tôi</button>
+   <div class="qr-row" data-show="all">
+    <button class="secondary" onclick="openMyQR()"><svg class="ico"><use href="#i-grid"/></svg> Mã QR của tôi</button>
+    <button class="primary" onclick="openScanQR()"><svg class="ico"><use href="#i-camera"/></svg> Quét QR</button>
+   </div>
    <div class="card" data-show="all">
     <h3>Tìm kiếm &amp; Kết bạn</h3>
     <p class="muted" style="margin:4px 0 12px">Kết bạn nhanh qua @tên, NOVA ID hoặc Gmail chính xác</p>
@@ -1597,6 +1603,17 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
   <button class="primary full" onclick="copyFriendLink()">Copy link kết bạn</button>
   <button class="secondary full" onclick="downloadQR()">Tải ảnh QR</button>
   <button class="secondary full" onclick="document.getElementById('qrModal').classList.remove('show')">Đóng</button>
+ </div>
+</div>
+
+<div id="scanModal" class="modal" onclick="if(event.target===this)closeScanQR()">
+ <div class="modal-box" style="text-align:center">
+  <h3>Quét QR kết bạn</h3>
+  <video id="scanVideo" playsinline muted></video>
+  <p class="muted" id="scanHint" style="margin-top:8px"></p>
+  <button class="primary full" onclick="document.getElementById('scanFile').click()">Chọn ảnh QR từ máy</button>
+  <button class="secondary full" onclick="closeScanQR()">Đóng</button>
+  <input id="scanFile" type="file" accept="image/*" style="display:none" onchange="scanQRImage(this)">
  </div>
 </div>
 
@@ -3926,6 +3943,83 @@ window.downloadQR = () => {
   const a = document.createElement("a");
   a.href = $("qrCanvas").toDataURL("image/png"); a.download = `nova-qr-${me.nid}.png`; a.click();
 };
+/* quét QR bằng camera hoặc từ ảnh */
+const loadScanLib = () => window.jsQR ? Promise.resolve() : new Promise((ok, fail) => {
+  const sc = document.createElement("script");
+  sc.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";
+  sc.onload = ok; sc.onerror = () => { sc.remove(); fail(); };
+  document.head.appendChild(sc);
+});
+let scanStream = null, scanRun = 0;
+const scanCanvas = document.createElement("canvas");
+function readQR(source, w, h){
+  const k = Math.min(1, 1000 / Math.max(w, h));
+  scanCanvas.width = Math.round(w * k); scanCanvas.height = Math.round(h * k);
+  const g = scanCanvas.getContext("2d", { willReadFrequently: true });
+  g.fillStyle = "#fff"; g.fillRect(0, 0, scanCanvas.width, scanCanvas.height);
+  g.drawImage(source, 0, 0, scanCanvas.width, scanCanvas.height);
+  const d = g.getImageData(0, 0, scanCanvas.width, scanCanvas.height);
+  return window.jsQR(d.data, d.width, d.height)?.data || "";
+}
+// chỉ lấy NOVA ID, không bao giờ mở link lạ trong mã QR
+function useQRText(text){
+  let id = text;
+  try { id = new URL(text).searchParams.get("add") || ""; } catch {}
+  id = id.trim().toUpperCase();
+  if (!/^NV-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id)) return false;
+  closeScanQR();
+  setFriendTab("all");
+  $("friendEmail").value = id;
+  findFriend();
+  $("friendResult").scrollIntoView({ block: "center", behavior: "smooth" });
+  return true;
+}
+window.closeScanQR = () => {
+  scanRun++;
+  scanStream?.getTracks().forEach(t => t.stop());
+  scanStream = null;
+  $("scanVideo").srcObject = null;
+  $("scanModal").classList.remove("show");
+};
+window.openScanQR = async () => {
+  closeScanQR();
+  const run = scanRun, video = $("scanVideo"), hint = $("scanHint");
+  video.style.display = "none"; hint.textContent = "Đang mở camera...";
+  $("scanModal").classList.add("show");
+  try { await loadScanLib(); } catch { hint.textContent = "Không tải được thư viện quét, kiểm tra mạng."; return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    if (run !== scanRun) { stream.getTracks().forEach(t => t.stop()); return; }
+    scanStream = stream; video.srcObject = stream; video.style.display = "block";
+    await video.play();
+  } catch (e) {
+    console.warn(e);
+    if (run === scanRun) hint.textContent = "Không mở được camera. Hãy cấp quyền, mở bằng Chrome/Safari, hoặc chọn ảnh QR.";
+    return;
+  }
+  hint.textContent = "Đưa mã QR vào khung hình";
+  const tick = () => {
+    if (run !== scanRun) return;
+    if (video.videoWidth) {
+      const text = readQR(video, video.videoWidth, video.videoHeight);
+      if (text && useQRText(text)) return;
+      if (text) hint.textContent = "Đây không phải mã QR của NOVA";
+    }
+    setTimeout(tick, 250);
+  };
+  tick();
+};
+window.scanQRImage = async input => {
+  const file = input.files?.[0]; input.value = "";
+  if (!file) return;
+  try {
+    await loadScanLib();
+    const img = await createImageBitmap(file);
+    if (!useQRText(readQR(img, img.width, img.height))) toast("Không thấy mã QR NOVA trong ảnh");
+  } catch (e) { console.error(e); toast("Không đọc được ảnh"); }
+};
+document.addEventListener("visibilitychange", () => { if (document.hidden && $("scanModal").classList.contains("show")) closeScanQR(); });
+
 // Mở từ link ?add=NV-... : nhớ mã (kể cả khi phải đăng nhập), rồi hiện tài khoản để gửi lời mời
 (() => {
   const url = new URL(location.href), id = url.searchParams.get("add");
