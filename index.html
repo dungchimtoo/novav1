@@ -983,6 +983,56 @@ body.on-chat .icon-btn{background:none!important;border-color:transparent!import
 .sh-text{margin-top:3px;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 .sh-thumb.ph{display:flex;align-items:center;justify-content:center;background:var(--input-bg);color:var(--muted)}
 .sh-row .post-menu{align-self:center}
+.sh-x{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;border:0;background:#0009;color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.sh-x .ico{width:12px;height:12px}
+.photo-cell .pc-s .ico{width:14px;height:14px;margin-right:3px}
+
+/* nova20: giao diện sáng */
+body.light{
+ --bg:#f6f3ff;--card-bg:#ffffff;--text:#1e1b3a;--muted:#6a6590;--border:rgba(124,58,237,.16);
+ --input-bg:#f1ecfd;--purple:#7c3aed;--bubble-me:#7c3aed;--danger:#e11d48;
+ background:radial-gradient(900px 520px at 92% -8%,rgba(167,139,250,.35),transparent 62%),radial-gradient(800px 480px at -10% 20%,rgba(196,181,253,.4),transparent 60%),linear-gradient(180deg,#f8f5ff,#efe9fe 80%);
+ background-attachment:fixed}
+body.light .card,body.light .set-card,body.light .chat-box,body.light .shared-card{box-shadow:0 6px 22px rgba(109,40,217,.09);border-radius:20px}
+body.light .topbar{background:rgba(255,255,255,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+body.light .bottom-nav{background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 32px rgba(109,40,217,.18)}
+body.light .nav-btn{color:#7c76a3}
+body.light .nav-btn.active{color:#7c3aed;font-weight:600}
+body.light .nav-btn.active svg{filter:none}
+body.light .nav-plus{border-color:#fff;box-shadow:0 8px 22px rgba(124,58,237,.45)}
+body.light .hero{background:linear-gradient(135deg,#7c3aed,#a78bfa);border-color:transparent;box-shadow:0 10px 28px rgba(124,58,237,.28)}
+body.light .hero-t{color:#fff}
+body.light .hero-s{color:#f3e8ff}
+body.light .hero::after{color:#fff}
+body.light .icon-btn{background:#fff;color:var(--text);border-color:var(--border)}
+body.light .mini-word{background:linear-gradient(90deg,#6d28d9,#a78bfa);-webkit-background-clip:text;background-clip:text}
+body.light .feed-tabs button:not(.on){background:#fff}
+body.light .feed-tabs button.on,body.light .fr-chips button.on{color:#fff}
+body.light .chat-tab:not(.active){background:#fff}
+body.light .chat-tab.active{background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-color:#a78bfa;color:#4c1d95;box-shadow:0 4px 14px rgba(124,58,237,.18)}
+body.light .message.other{background:#fff;border:1px solid var(--border);color:var(--text)}
+body.light .chat-input .ci-field,body.light .ci-field{background:#fff}
+body.light .cm-anon input:checked+span,body.light .op-tag,body.light .fr-badge,body.light .anon-tag{background:#ede9fe;border-color:#c4b5fd;color:#6d28d9}
+body.light .cm-at,body.light .post-badge,body.light .pc-rep summary,body.light .g-add,body.light .note-open,body.light .ticks,body.light .post-card .action.saved,body.light .ct-sub .ico{color:#7c3aed}
+body.light .name-tag{background:#dcfce7;border-color:#86efac;color:#15803d}
+body.light .fr-status.on{color:#16a34a}
+body.light .post-menu>div,body.light .cm-menu>button{background:#fff;box-shadow:0 10px 28px rgba(109,40,217,.2)}
+body.light .post-menu>div button{color:var(--text)}
+body.light .post-menu>div button.danger,body.light .cm-menu>button{color:var(--danger)}
+body.light .sh-x{background:rgba(30,27,58,.6)}
+body.light .photo-cell.txt{background:linear-gradient(160deg,#ede9fe,#ddd6fe)}
+body.light .photo-cell .pc-t{color:#3b2a7a}
+body.light .g-tabs button.on{background:#ede9fe;color:#4c1d95}
+body.light .g-logo{background:#ede9fe;color:#6d28d9}
+body.light .cm-input{background:#fff}
+body.light .compose-sheet{background:#fff}
+body.light #composeModal,body.light .modal{background:rgba(60,40,120,.35)}
+body.light .modal-box,body.light .modal>div{background:#fff;color:var(--text)}
+body.light .user{color:#6d28d9}
+body.light .post-text .hashtag{color:#7c3aed}
+body.light .post-text .mention-tag{color:#2563eb}
+body.light .chat-head .ct-name{color:var(--text)}
+body.light .post-meta,body.light .ct-sub{color:#6a6590}
 </style>
 </head>
 
@@ -5037,25 +5087,21 @@ window.removeAvatar = async () => {
 
 function shareCardHTML(s, canRemove){
   const p = findPost(s.postId);
-  const label = p ? `${escapeHTML(p.postCode)} · ${(p.isAnonymous ?? true) ? `${ico("mask")} Anonymous` : escapeHTML(p.authorName || "Người dùng")}` : (s.postCode ? escapeHTML(s.postCode) : "Bài đã xóa");
   const text = p ? p.text : (s.postText || "Bài viết gốc không còn tồn tại");
   const imgs = p ? (p.images || (p.image ? [p.image] : [])) : (s.postImages || (s.postImage ? [s.postImage] : []));
   const flagged = p ? isFlagged(p) : !!s.sensitive;
   const open = p ? `onclick="openPostView('${p.id}')"` : "";
-  const who = p ? ((p.isAnonymous ?? true) ? "Anonymous" : escapeHTML(p.authorName || "Người dùng")) : "";
-  const code = p ? escapeHTML(p.postCode) : (s.postCode ? escapeHTML(s.postCode) : "Bài đã xóa");
-  const thumb = imgs.length && !flagged ? `<img class="sh-thumb" src="${escapeHTML(imgs[0])}" alt="">` : `<div class="sh-thumb ph">${ico(flagged ? "alert" : "file")}</div>`;
-  const line = flagged ? `${ico("alert")} Nội dung nhạy cảm` : escapeHTML((text || (imgs.length ? "(bài đăng ảnh)" : "")).slice(0, 200));
-  return `<div class="sh-row ${p ? "clickable" : ""}" ${open}>
-    ${thumb}
-    <div class="sh-main"><div class="sh-meta">${ico("share")} ${who ? `<b>${who}</b> · ` : ""}${code}</div>
-      <div class="sh-text">${line}</div></div>
-    ${canRemove ? `<details class="cm-menu post-menu" onclick="event.stopPropagation()"><summary aria-label="Tùy chọn">•••</summary><div><button class="danger" onclick="unshare('${s.id}')">${ico("trash")} Gỡ chia sẻ</button></div></details>` : ""}</div>`;
+  const del = canRemove ? `<button class="sh-x" title="Gỡ chia sẻ" aria-label="Gỡ chia sẻ" onclick="event.stopPropagation();if(confirm('Gỡ bài chia sẻ này?'))unshare('${s.id}')">${ico("x")}</button>` : "";
+  const mark = `<span class="pc-s">${ico("share")}${flagged ? ico("alert") : ""}</span>`;
+  if (imgs.length && !flagged) return `<div class="photo-cell" ${open}><img loading="lazy" src="${escapeHTML(imgs[0])}" alt="">${mark}${del}</div>`;
+  const t = flagged ? "Nội dung nhạy cảm" : (text || "(bài đăng ảnh)").slice(0, 90) + ((text || "").length > 90 ? "…" : "");
+  return `<div class="photo-cell txt" ${open}><div class="pc-t">${escapeHTML(t)}</div>${mark}${del}</div>`;
 }
+const shareGrid = list => `<div class="photo-grid">${list.join("")}</div>`;
 function renderMyShares(){
   const box = $("myShares");
   if (!myShares.length) { box.innerHTML = `<p class="muted" style="margin-top:10px">Bạn chưa chia sẻ bài viết nào.</p>`; return; }
-  box.innerHTML = myShares.map(s => shareCardHTML(s, true)).join("");
+  box.innerHTML = shareGrid(myShares.map(s => shareCardHTML(s, true)));
 }
 window.unshare = async id => {
   try { await deleteDoc(doc(db,"shares",id)); toast("Đã gỡ bài chia sẻ"); } catch { toast("Không gỡ được"); }
@@ -5241,7 +5287,7 @@ async function renderUserShares(uid){
       try { const sn = await getDoc(doc(db,"posts",id)); if (sn.exists()) extraPosts.set(sn.id, { id: sn.id, ...sn.data() }); } catch {}
     }));
     if (viewingUid !== uid) return;
-    box.innerHTML = list.length ? list.map(x => shareCardHTML(x, false)).join("") : `<p class="muted" style="margin-top:10px">Chưa chia sẻ bài nào.</p>`;
+    box.innerHTML = list.length ? shareGrid(list.map(x => shareCardHTML(x, false))) : `<p class="muted" style="margin-top:10px">Chưa chia sẻ bài nào.</p>`;
   } catch { box.innerHTML = `<p class="muted" style="margin-top:10px">Không tải được</p>`; }
 }
 
@@ -5728,7 +5774,6 @@ function renderKeyPanel(c, key, ok, isOwner){
       h += b("forgetChatKey()", "help", "Quên mã khóa?");
       if (auth.currentUser?.providerData?.some(p => p.providerId === "password")) h += b("forgotPassword()", "key", "Quên mật khẩu?");
     }
-    if (Object.keys(hiddenMsgs).some(k => k.startsWith(c.id + ":"))) h += b("unhideAllMessages()", "eye", "Hiện lại tin đã ẩn");
     h += b("clearChatMessages()", "trash", "Xóa tin nhắn");
   }
   $("keyActions").innerHTML = h;
@@ -5940,14 +5985,6 @@ window.clearChatMessages = async () => {
   const typed = prompt("Để tránh xóa nhầm, hãy gõ XOA rồi bấm OK để xác nhận xóa tất cả tin nhắn:");
   if ((typed || "").trim().toUpperCase() !== "XOA") { toast("Đã hủy — không có tin nhắn nào bị xóa"); return; }
   await wipeMessages(c, all);
-};
-window.unhideAllMessages = async () => {
-  const c = chats.find(x => x.id === currentChat); if (!c) return;
-  Object.keys(hiddenMsgs).forEach(k => { if (k.startsWith(c.id + ":")) delete hiddenMsgs[k]; });
-  persistHidden();
-  if (activeFloatChatId === c.id) renderFloat(false);
-  await renderMessages(true); await syncChatHeader();
-  toast("Đã hiện lại các tin nhắn từng bị ẩn trên máy này");
 };
 </script>
 </body>
