@@ -1104,6 +1104,15 @@ body.light .fr-info .item-sub .on{color:#16a34a}
 .qr-seg button.on{background:var(--purple);color:#fff}
 .qr-acts{display:flex;gap:8px;margin-top:10px}.qr-acts button{flex:1}
 @media(max-width:640px){#qrModal,#scanModal{align-items:flex-end;padding:0}#qrModal .modal-box,#scanModal .modal-box{width:100%;max-width:none;border-radius:26px 26px 0 0;padding-bottom:96px}}
+
+/* nova24: cài đặt gọn */
+#settings .set-title{margin:14px 4px 6px}
+#settings .set-card{padding:0 14px}
+#settings .set-row,#settings details.set-acc summary{padding:11px 0;font-size:14px}
+#settings .set-sub{font-size:11.5px}
+#settings .acc-body{padding-bottom:12px}
+#settings .set-field{padding:0}
+#settings .set-row>button{white-space:nowrap;padding:8px 12px;font-size:13px;flex-shrink:0}
 </style>
 </head>
 
@@ -1484,23 +1493,30 @@ body.light .fr-info .item-sub .on{color:#16a34a}
 
    <div class="set-title">Hồ sơ</div>
    <div class="set-card">
-    <div class="set-field">
-     <div class="set-label"><svg class="ico"><use href="#i-edit"/></svg> Tên hiển thị</div>
+    <details class="set-acc">
+     <summary><span><svg class="ico"><use href="#i-edit"/></svg> Tên hiển thị</span></summary>
+     <div class="acc-body">
      <div class="search-friend">
       <input id="newName" class="input" maxlength="30" placeholder="Tên mới">
       <button class="primary" onclick="changeName()">Lưu</button>
      </div>
-    </div>
-    <div class="set-field">
-     <div class="set-label"><svg class="ico"><use href="#i-at"/></svg> Tên định danh</div>
+
+     </div>
+    </details>
+    <details class="set-acc">
+     <summary><span><svg class="ico"><use href="#i-at"/></svg> Tên định danh</span></summary>
+     <div class="acc-body">
      <div class="search-friend">
       <input id="newHandle" class="input" maxlength="20" placeholder="vd: dung_nova">
       <button class="primary" onclick="changeHandle()">Lưu</button>
      </div>
      <div class="set-sub" id="myNidLine"></div>
-    </div>
-    <div class="set-field">
-     <div class="set-label"><svg class="ico"><use href="#i-cake"/></svg> Sinh nhật</div>
+
+     </div>
+    </details>
+    <details class="set-acc">
+     <summary><span><svg class="ico"><use href="#i-cake"/></svg> Sinh nhật</span></summary>
+     <div class="acc-body">
      <div class="bday-form">
       <select id="bdD" class="input"></select>
       <select id="bdM" class="input"></select>
@@ -1512,27 +1528,21 @@ body.light .fr-info .item-sub .on{color:#16a34a}
       </select>
      </div>
      <div class="btn-row" style="margin-top:8px"><button class="primary" onclick="saveBirthday()">Lưu</button><button class="secondary" onclick="clearBirthday()">Xóa</button></div>
-     <div class="set-sub">Gồm ngày, tháng và năm sinh (năm có thể để trống). Đến ngày sinh nhật, NOVA sẽ gửi lời chúc cho bạn 🎉 Bạn bè (nếu bạn cho phép) sẽ thấy nhắc sinh nhật.</div>
-    </div>
+     <div class="set-sub">Gồm ngày, tháng và năm sinh (năm có thể để trống). Đến ngày sinh nhật, NOVA sẽ gửi lời chúc cho bạn 🎉 Bạn bè (nếu bạn cho phép) sẽ thấy nhắc sinh nhật.
+     </div>
+    </details>
+   </div>
 
-   <div class="set-title">Thông báo</div>
+   <div class="set-title">Tùy chỉnh</div>
    <div class="set-card">
     <div class="set-row">
      <div><div class="set-label"><svg class="ico"><use href="#i-smartphone"/></svg> Rung khi có thông báo mới</div><div class="set-sub">Rung điện thoại + chuông báo lắc khi đang mở NOVA (chỉ Android/Chrome hỗ trợ rung)</div></div>
      <button class="secondary" onclick="toggleVibrate()" id="vibBtn">Đang bật</button>
     </div>
-   </div>
-
-   <div class="set-title">Giao diện</div>
-   <div class="set-card">
     <div class="set-row">
      <div><div class="set-label"><svg class="ico"><use href="#i-moon"/></svg> Chế độ màu</div><div class="set-sub">Chuyển qua lại giữa nền tối và nền sáng</div></div>
      <button class="secondary" onclick="toggleTheme()" id="themeBtn">Chuyển Sáng</button>
     </div>
-   </div>
-
-   <div class="set-title">Trợ năng</div>
-   <div class="set-card">
     <div class="set-row" style="cursor:pointer" onclick="showPage('a11y')">
      <div><div class="set-label"><svg class="ico"><use href="#i-access"/></svg> Trợ năng & tiện ích</div><div class="set-sub">Cỡ chữ, tương phản, lọc màu, đọc to, nút trợ năng nổi, khóa PIN...</div></div>
      <svg class="ico" style="color:var(--muted)"><use href="#i-chevron-right"/></svg>
@@ -1551,21 +1561,8 @@ body.light .fr-info .item-sub .on{color:#16a34a}
       <button class="primary full" id="pwBtn" onclick="changePassword()">Đổi mật khẩu</button>
      </div>
     </details>
-    <details class="set-acc">
-     <summary><span><svg class="ico"><use href="#i-unlock"/></svg> Mở khóa chat bằng mật khẩu</span></summary>
-     <div class="acc-body">
-      <p class="muted" style="font-size:12px;margin-bottom:10px">Khóa chat được chia sẻ an toàn cho các thành viên. Khi bị khóa hoặc đổi máy, chỉ cần nhập mật khẩu tài khoản là xem lại được toàn bộ tin nhắn cũ. Tự bật khi bạn đăng nhập bằng mật khẩu; bấm ở đây nếu bạn đang đăng nhập sẵn.</p>
-      <input id="kwPw" class="input" type="password" placeholder="Mật khẩu hiện tại" autocomplete="current-password" onkeydown="if(event.key==='Enter')activateKeySync()">
-      <button class="primary full" onclick="activateKeySync()">Kích hoạt</button>
-     </div>
-    </details>
     <div class="set-row">
-     <div><div class="set-label"><svg class="ico"><use href="#i-lock"/></svg> Mã hóa tin nhắn</div><div class="set-sub">Tin nhắn được mã hóa trước khi gửi</div></div>
-     <span class="set-badge">AES-GCM</span>
-    </div>
-    <div class="set-row">
-     <div><div class="set-label"><svg class="ico"><use href="#i-shield"/></svg> Băm mật khẩu</div><div class="set-sub">Mật khẩu được băm, không lưu dạng thô</div></div>
-     <span class="set-badge">PBKDF2-SHA256</span>
+     <div><div class="set-label"><svg class="ico"><use href="#i-shield"/></svg> Bảo vệ dữ liệu</div><div class="set-sub">Tin nhắn mã hóa AES-GCM · mật khẩu được băm, không lưu dạng thô</div></div>
     </div>
    </div>
 
@@ -4884,27 +4881,6 @@ window.unlockWithPassword = async () => {
     if (btn) btn.disabled = false;
   }
 };
-window.activateKeySync = async () => {
-  const pw = $("kwPw")?.value || "";
-  if (!pw) { toast("Nhập mật khẩu tài khoản"); return; }
-  const user = auth.currentUser;
-  if (!user || !user.providerData.some(p => p.providerId === "password")) {
-    toast("Tính năng này chỉ dùng cho tài khoản đăng nhập bằng mật khẩu");
-    return;
-  }
-  try {
-    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, pw));
-    if (await ensureKeypair(pw)) {
-      $("kwPw").value = "";
-      await renderChatTabs();
-      if (currentChat) await renderMessages(true);
-      toast("Đã kích hoạt! Từ giờ mở khóa chat bằng mật khẩu được rồi");
-    }
-  } catch (e) {
-    toast((e.code === "auth/invalid-credential" || e.code === "auth/wrong-password") ? "Sai mật khẩu" : "Lỗi kích hoạt");
-  }
-};
-
 async function renderMessages(stick = false){
   const tok = ++renderToken;
   const box = $("messages"), win = $("chatWindow");
