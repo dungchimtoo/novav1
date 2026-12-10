@@ -1176,6 +1176,10 @@ body.light .fr-info .item-sub .on{color:#16a34a}
 .lg-box{background:var(--card,#150c2b);color:var(--text);border:1px solid var(--border);border-radius:16px;max-width:560px;width:100%;padding:16px}
 .lg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .lg-head button{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+.fr-card .post-menu>div,.chat-head .post-menu>div{min-width:150px}
+.chat-head .post-menu>div{right:0}
+.chat-head .post-menu>div button,.fr-card .post-menu>div button,#upActions .post-menu>div button{flex-wrap:nowrap;white-space:nowrap}
+.chat-head .post-menu summary{padding:6px 8px}
 </style>
 </head>
 
@@ -1419,11 +1423,12 @@ body.light .fr-info .item-sub .on{color:#16a34a}
    <div class="chat-box">
     <div class="chat-head">
      <div class="chat-title" id="chatTitle">Chưa chọn cuộc trò chuyện</div>
-     <div style="display:flex;gap:6px;">
+     <div style="display:flex;gap:6px;align-items:center">
       <button class="secondary" style="padding:6px 10px;font-size:13px" onclick="toggleKeyPanel()" title="Mã cuộc trò chuyện"><svg class="ico"><use href="#i-key"/></svg><span class="lbl"> Mã</span></button>
       <button class="secondary" style="padding:6px 10px;font-size:13px" onclick="openBgModal()" title="Đổi nền cuộc trò chuyện"><svg class="ico"><use href="#i-palette"/></svg><span class="lbl"> Nền</span></button>
       <button id="lockBtn" class="secondary" style="padding:6px 10px;font-size:13px;color:var(--danger);border-color:var(--danger);" title="Khóa / Mở khóa cuộc trò chuyện"><svg class="ico"><use href="#i-lock"/></svg><span class="lbl"> Khóa lại</span></button>
       <button class="secondary" style="padding:6px 10px;font-size:13px" onclick="clearChatMessages()" title="Xóa tất cả tin nhắn (giữ bạn bè)"><svg class="ico"><use href="#i-trash"/></svg><span class="lbl"> Xóa</span></button>
+      <details class="cm-menu post-menu" id="chatMore" style="display:none"><summary aria-label="Thêm">•••</summary><div><button class="danger" onclick="blockChatPeer()"><svg class="ico"><use href="#i-x"/></svg> Chặn người này</button></div></details>
      </div>
     </div>
     <div id="keyPanel" class="chat-key">
@@ -4671,7 +4676,7 @@ async function renderFriendList(){
       <div class="fr-info"><div class="item-name" data-uid="${escapeHTML(fid)}">${escapeHTML(u.name)}</div>
         <div class="item-sub">${u.handle ? "@" + escapeHTML(u.handle) + " · " : ""}<span class="${online ? "on" : ""}">${status}</span></div></div>
       <button class="fr-ic" title="Nhắn tin" aria-label="Nhắn tin" onclick="openChatWith('${sid(fid)}')">${ico("comment")}</button>
-      <details class="cm-menu"><summary aria-label="Tùy chọn">•••</summary><button onclick="unfriend('${sid(f.id)}')">${ico("x")} Hủy kết bạn</button><button class="danger" onclick="blockUser('${sid(fid)}')">${ico("x")} Chặn</button></details>
+      <details class="cm-menu post-menu"><summary aria-label="Tùy chọn">•••</summary><div><button onclick="unfriend('${sid(f.id)}')">${ico("users")} Hủy kết bạn</button><button class="danger" onclick="blockUser('${sid(fid)}')">${ico("x")} Chặn</button></div></details>
     </div>` };
   }));
   if (tok !== friendRender) return;
@@ -4898,7 +4903,12 @@ async function syncChatHeader(){
   $("messageInput").disabled = !c || !ok;
   $("messageInput").placeholder = !c ? "Chọn cuộc trò chuyện..." : (!ok ? "Cuộc trò chuyện đang khóa..." : "Nhập tin nhắn...");
   applyChatBg($("chatWindow"), c);
+  const more = $("chatMore"); if (more) { more.style.display = c && c.type === "private" ? "" : "none"; }
 }
+window.blockChatPeer = () => {
+  const c = chats.find(x => x.id === currentChat); if (!c || c.type !== "private") return;
+  const peer = (c.members || []).find(m => m !== me.id); if (peer) blockUser(peer);
+};
 
 /* ---- NỀN CUỘC TRÒ CHUYỆN ---- */
 const BG_PRESETS = [
@@ -4976,7 +4986,7 @@ async function renderChatTabs(){
   const box = $("chatTabs");
   if (!vis.length) {
     box.innerHTML = `<div class="muted">Chưa có cuộc trò chuyện — vào Bạn bè và bấm Chat nhé</div>`;
-    $("chatTitle").textContent = "Chưa có cuộc trò chuyện";
+    currentChat = null; $("chatTitle").textContent = "Chưa có cuộc trò chuyện";
     $("messages").innerHTML = `<div class="empty">Chưa có tin nhắn</div>`;
     await syncChatHeader();
     return;
@@ -5744,7 +5754,7 @@ function renderUPActions(uid){
       : `<button class="primary" onclick="sendFriendRequest('${sid(uid)}')">${ico("user-plus")} Kết bạn</button>`;
   }
   if (uid !== me.id) {
-    const menu = `<details class="cm-menu"><summary aria-label="Tùy chọn">•••</summary>${isBlocked(uid) ? `<button onclick="unblockUser('${sid(uid)}')">${ico("check")} Bỏ chặn</button>` : `<button class="danger" onclick="blockUser('${sid(uid)}')">${ico("x")} Chặn người này</button>`}</details>`;
+    const menu = `<details class="cm-menu post-menu"><summary aria-label="Tùy chọn">•••</summary><div>${isBlocked(uid) ? `<button onclick="unblockUser('${sid(uid)}')">${ico("check")} Bỏ chặn</button>` : `<button class="danger" onclick="blockUser('${sid(uid)}')">${ico("x")} Chặn người này</button>`}</div></details>`;
     if (isBlocked(uid)) main = `<button class="secondary" style="flex:1;width:auto" disabled>Đã chặn</button>`;
     box.innerHTML = main + copyBtn + menu; return;
   }
