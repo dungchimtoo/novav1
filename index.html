@@ -2937,13 +2937,13 @@ const tgtLang = () => {
   return LANGS[b] ? b : "vi";
 };
 const STOP = {
-  en: "the and is are you that this with for not have was but what all can will just from they been would your".split(" "),
-  es: "el la los las que de y en un una por con para es no se del pero como muy".split(" "),
-  fr: "le la les des est une que pour pas dans qui et je vous nous avec sur mais".split(" "),
-  de: "der die das und ist nicht ein eine ich mit auf für den zu dem".split(" "),
-  pt: "o os as que de e um uma não para com por mais mas está".split(" "),
-  id: "yang dan di ini itu dengan untuk tidak dari saya kamu akan ada".split(" "),
-  vi: "toi la cua va khong nhung duoc nay cho voi mot cac co ban minh".split(" ")
+  en: "the and is are you that this with for not have was but what all can will just from they been would your i im me my to a an of in it its he she we do does did so on at be as if or need want take really like get got go going how who why when there their about out up yes dont cant know think love hate good bad very too more much some now here one time day today fucking shit fuck please thanks thank hello hey".split(" "),
+  es: "el la los las que de y en un una por con para es no se del pero como muy mi lo su al si ya mas esto hola gracias quiero necesito tengo estoy soy".split(" "),
+  fr: "le la les des est une que pour pas dans qui et je vous nous avec sur mais ce cette suis tu il elle bonjour merci".split(" "),
+  de: "der die das und ist nicht ein eine ich mit auf für den zu dem du wir sie es hallo danke bin habe".split(" "),
+  pt: "o os as que de e um uma não para com por mais mas está eu você olá obrigado tenho estou".split(" "),
+  id: "yang dan di ini itu dengan untuk tidak dari saya kamu akan ada aku mau tidak halo terima kasih sudah bisa".split(" "),
+  vi: "toi la cua va khong nhung duoc nay cho voi mot cac co ban minh anh em oi roi dang se rat qua gi sao the nao".split(" ")
 };
 function detectLang(text){
   const t = String(text || "").replace(/https?:\/\/\S+|[#@][\p{L}\p{N}_]+/gu, " ");
@@ -2966,7 +2966,7 @@ function detectLang(text){
   const words = t.toLowerCase().match(/[\p{L}]+/gu) || [], score = {};
   for (const [lg, list] of Object.entries(STOP)) score[lg] = words.filter(w => list.includes(w)).length;
   const ranked = Object.entries(score).sort((a, b) => b[1] - a[1]);
-  if (ranked[0][1] >= 2 && ranked[0][1] > ranked[1][1]) return ranked[0][0];
+  if (ranked[0][1] > ranked[1][1] && (ranked[0][1] >= 2 || (ranked[0][1] >= 1 && ranked[1][1] === 0 && words.length <= 12))) return ranked[0][0];
   return null;
 }
 const trState = new Map(), trCache = new Map();
