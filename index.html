@@ -1154,6 +1154,17 @@ body.light .fr-info .item-sub .on{color:#16a34a}
 #moodBoxHome,#bdayBoxHome,#notesBoxHome{position:relative}
 .w-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--input-bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;z-index:2;cursor:pointer}
 .w-x .ico{width:16px;height:16px}
+
+/* nova28: pháp lý + dịch bài viết */
+.legal-body{max-height:55vh;overflow:auto;font-size:13px;line-height:1.55;padding-right:4px}
+.legal-body h4{margin:12px 0 4px;font-size:13.5px}
+.legal-body p{margin:0 0 6px}
+.legal-body ul{margin:0 0 6px;padding-left:18px}
+.tr-bar{margin-top:6px;font-size:12.5px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tr-bar button{background:none;border:0;padding:2px 0;color:var(--purple);font-size:12.5px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.tr-out{width:100%;padding:9px 12px;border-radius:12px;background:#9b4dff14;border:1px solid var(--border);font-size:14px;line-height:1.5;word-break:break-word}
+.tr-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tr-err{color:var(--danger);font-size:12px}
 </style>
 </head>
 
@@ -1584,6 +1595,10 @@ body.light .fr-info .item-sub .on{color:#16a34a}
      <div><div class="set-label"><svg class="ico"><use href="#i-moon"/></svg> Chế độ màu</div><div class="set-sub">Chuyển qua lại giữa nền tối và nền sáng</div></div>
      <button class="secondary" onclick="toggleTheme()" id="themeBtn">Chuyển Sáng</button>
     </div>
+    <div class="set-row">
+     <div><div class="set-label"><svg class="ico"><use href="#i-globe"/></svg> Ngôn ngữ dịch bài viết</div><div class="set-sub">Bài viết khác ngôn ngữ này sẽ có nút Dịch</div></div>
+     <select id="trLang" class="input" style="width:auto;max-width:150px;margin:0" onchange="setTrLang(this.value)"></select>
+    </div>
     <div class="set-row" style="cursor:pointer" onclick="showPage('a11y')">
      <div><div class="set-label"><svg class="ico"><use href="#i-access"/></svg> Trợ năng & tiện ích</div><div class="set-sub">Cỡ chữ, tương phản, lọc màu, đọc to, nút trợ năng nổi, khóa PIN...</div></div>
      <svg class="ico" style="color:var(--muted)"><use href="#i-chevron-right"/></svg>
@@ -1605,6 +1620,67 @@ body.light .fr-info .item-sub .on{color:#16a34a}
     <div class="set-row">
      <div><div class="set-label"><svg class="ico"><use href="#i-shield"/></svg> Bảo vệ dữ liệu</div><div class="set-sub">Tin nhắn mã hóa AES-GCM · mật khẩu được băm, không lưu dạng thô</div></div>
     </div>
+   </div>
+
+   <div class="set-title">Pháp lý</div>
+   <div class="set-card">
+    <details class="set-acc">
+     <summary><span><svg class="ico"><use href="#i-file"/></svg> Điều khoản sử dụng</span></summary>
+     <div class="acc-body legal-body">
+      <p class="muted">Có hiệu lực từ 10/12/2026. Khi tạo tài khoản hoặc sử dụng NOVA, bạn đồng ý với các điều khoản dưới đây.</p>
+      <h4>1. Điều kiện sử dụng</h4>
+      <p>Bạn phải từ 16 tuổi trở lên. Người dưới 16 tuổi chỉ được dùng NOVA khi có sự đồng ý của cha mẹ hoặc người giám hộ. Thông tin đăng ký phải đúng và bạn chịu trách nhiệm giữ bí mật mật khẩu cũng như mã khóa chat của mình.</p>
+      <h4>2. Nội dung của bạn</h4>
+      <p>Bạn sở hữu nội dung mình đăng (bài viết, ảnh, bình luận, tin nhắn). Bạn cho NOVA quyền lưu trữ và hiển thị nội dung đó cho những người được bạn chọn xem, chỉ nhằm vận hành dịch vụ. Bạn cam kết có quyền đối với nội dung mình đăng và chịu trách nhiệm về nội dung đó.</p>
+      <h4>3. Hành vi bị cấm</h4>
+      <ul>
+       <li>Đăng nội dung trái pháp luật Việt Nam, kích động bạo lực, thù ghét, khiêu dâm, hoặc gây hại cho trẻ em.</li>
+       <li>Quấy rối, đe dọa, bôi nhọ, lừa đảo hoặc giả mạo người khác.</li>
+       <li>Công khai thông tin cá nhân của người khác khi chưa được phép.</li>
+       <li>Spam, phát tán mã độc, hoặc tìm cách truy cập trái phép vào dữ liệu của người khác.</li>
+      </ul>
+      <h4>4. Ẩn danh</h4>
+      <p>Chế độ ẩn danh chỉ che danh tính của bạn với người dùng khác. Nó không phải lá chắn pháp lý: hệ thống vẫn liên kết bài viết ẩn danh với tài khoản của bạn để xử lý vi phạm, đáp ứng yêu cầu hợp pháp của cơ quan có thẩm quyền và hỗ trợ bạn xóa dữ liệu.</p>
+      <h4>5. Kiểm duyệt</h4>
+      <p>Người dùng có thể báo cáo nội dung nhạy cảm. Nội dung bị báo cáo có thể bị làm mờ, gỡ bỏ, và tài khoản vi phạm có thể bị khóa mà không cần báo trước trong trường hợp nghiêm trọng.</p>
+      <h4>6. Giới hạn trách nhiệm</h4>
+      <p>NOVA được cung cấp "như hiện có". Người vận hành không bảo đảm dịch vụ luôn hoạt động liên tục hoặc không có lỗi, và không chịu trách nhiệm về nội dung do người dùng đăng hay thiệt hại phát sinh khi bạn làm mất mật khẩu hoặc mã khóa chat. Tin nhắn đã mã hóa không thể khôi phục nếu mất mã.</p>
+      <h4>7. Chấm dứt và thay đổi</h4>
+      <p>Bạn có thể xóa tài khoản bất kỳ lúc nào trong Cài đặt. Chúng tôi có thể cập nhật điều khoản này và sẽ thông báo trong ứng dụng; tiếp tục sử dụng nghĩa là bạn chấp nhận bản mới. Điều khoản này được điều chỉnh bởi pháp luật Việt Nam.</p>
+     </div>
+    </details>
+    <details class="set-acc">
+     <summary><span><svg class="ico"><use href="#i-shield"/></svg> Chính sách quyền riêng tư</span></summary>
+     <div class="acc-body legal-body">
+      <p class="muted">Có hiệu lực từ 10/12/2026. Chính sách này giải thích NOVA thu thập, dùng và bảo vệ dữ liệu cá nhân của bạn theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</p>
+      <h4>1. Dữ liệu chúng tôi thu thập</h4>
+      <ul>
+       <li><b>Tài khoản:</b> email, tên hiển thị, tên định danh, NOVA ID, ảnh đại diện.</li>
+       <li><b>Bạn cung cấp:</b> ngày sinh (không bắt buộc, năm có thể để trống), tâm trạng, bài viết, ảnh, bình luận, lượt thích, danh sách bạn bè và lời mời kết bạn.</li>
+       <li><b>Tin nhắn:</b> nội dung được mã hóa trên thiết bị của bạn trước khi gửi; chúng tôi vẫn thấy thông tin về cuộc trò chuyện như ai nhắn với ai và thời điểm.</li>
+       <li><b>Hoạt động:</b> thời điểm bạn hoạt động lần cuối và các thông báo gửi cho bạn.</li>
+       <li><b>Trên thiết bị của bạn:</b> khóa chat, mã PIN (đã băm), danh sách tìm kiếm gần đây và các tùy chọn giao diện.</li>
+      </ul>
+      <h4>2. Mục đích sử dụng</h4>
+      <p>Để tạo và bảo vệ tài khoản, hiển thị nội dung cho đúng người, gửi thông báo, kết nối bạn bè, xử lý báo cáo vi phạm và cải thiện dịch vụ. NOVA không bán dữ liệu cá nhân của bạn.</p>
+      <h4>3. Nơi lưu trữ và bên thứ ba</h4>
+      <ul>
+       <li><b>Google Firebase</b> (Authentication, Firestore) lưu tài khoản và dữ liệu ứng dụng. Mật khẩu do Firebase quản lý, chúng tôi không đọc được.</li>
+       <li><b>EmailJS</b> được dùng để gửi email khi bạn chọn gửi mã khóa chat qua email.</li>
+       <li><b>Dịch ngôn ngữ:</b> khi bạn bấm "Dịch", văn bản bài viết được xử lý ngay trên trình duyệt nếu thiết bị hỗ trợ, nếu không sẽ được gửi tới dịch vụ dịch bên thứ ba (MyMemory) để lấy bản dịch.</li>
+      </ul>
+      <h4>4. Quyền xem và ẩn danh</h4>
+      <p>Các lựa chọn Công khai, Bạn bè, Chỉ mình tôi, tâm trạng và ngày sinh quyết định người dùng nào thấy nội dung của bạn trong ứng dụng. Bài ẩn danh không hiện tên bạn với người khác nhưng vẫn gắn với tài khoản của bạn trong dữ liệu hệ thống. Người có quyền truy cập kỹ thuật vào cơ sở dữ liệu có thể xem được các liên kết này.</p>
+      <h4>5. Thời gian lưu giữ</h4>
+      <p>Dữ liệu được giữ đến khi bạn xóa nội dung hoặc xóa tài khoản. Sau khi xóa tài khoản, dữ liệu cá nhân của bạn sẽ bị xóa khỏi hệ thống, trừ phần chúng tôi buộc phải giữ theo quy định pháp luật.</p>
+      <h4>6. Quyền của bạn</h4>
+      <p>Bạn có quyền biết, xem, chỉnh sửa, xóa dữ liệu, rút lại sự đồng ý, hạn chế xử lý và khiếu nại. Bạn có thể tự sửa hồ sơ trong Cài đặt, xóa từng bài viết, hoặc chọn "Xóa tài khoản vĩnh viễn". Với các yêu cầu khác, hãy liên hệ người vận hành NOVA qua nút Báo cáo hoặc nhắn trực tiếp cho họ.</p>
+      <h4>7. Bảo mật và trẻ em</h4>
+      <p>Chúng tôi dùng mã hóa AES-GCM cho tin nhắn và các biện pháp bảo mật của Google Firebase. Tuy nhiên không hệ thống nào an toàn tuyệt đối; hãy giữ kín mật khẩu và mã khóa chat. NOVA không dành cho người dưới 16 tuổi nếu không có sự đồng ý của cha mẹ hoặc người giám hộ.</p>
+      <h4>8. Thay đổi chính sách</h4>
+      <p>Khi có thay đổi quan trọng, chúng tôi sẽ thông báo trong ứng dụng. Việc tiếp tục sử dụng NOVA sau đó nghĩa là bạn đồng ý với chính sách mới.</p>
+     </div>
+    </details>
    </div>
 
    <div class="set-title">Tài khoản</div>
@@ -2754,7 +2830,7 @@ window.showPage = page => {
   if (me) updateChatDot();
   document.body.classList.toggle("on-profile", page === "profile" || page === "userProfile");
   if (page === "a11y") renderA11y();
-  if (page === "settings") { renderVibBtn(); initBdayForm(); $("newName").value = me?.name || ""; $("newHandle").value = me?.handle || ""; $("myNidLine").textContent = me?.nid ? "NOVA ID của bạn: " + me.nid + " (cố định)" : ""; }
+  if (page === "settings") { renderVibBtn(); initTrLang(); initBdayForm(); $("newName").value = me?.name || ""; $("newHandle").value = me?.handle || ""; $("myNidLine").textContent = me?.nid ? "NOVA ID của bạn: " + me.nid + " (cố định)" : ""; }
   if (page === "search") searchEverything();
   if (changed) window.scrollTo(0,0);
 };
@@ -2850,6 +2926,114 @@ function mentionedIds(text){
     if ((n && low.includes("@" + n)) || (h && low.includes("@" + h))) out.add(u.id);
   });
   return [...out];
+}
+
+
+/* ---- Phát hiện & dịch ngôn ngữ bài viết ---- */
+const LANGS = { vi: "Tiếng Việt", en: "Tiếng Anh", ja: "Tiếng Nhật", ko: "Tiếng Hàn", zh: "Tiếng Trung", fr: "Tiếng Pháp", es: "Tiếng Tây Ban Nha", de: "Tiếng Đức", pt: "Tiếng Bồ Đào Nha", ru: "Tiếng Nga", id: "Tiếng Indonesia", th: "Tiếng Thái", ar: "Tiếng Ả Rập" };
+const tgtLang = () => { const v = lsGet("nova_tr_lang"); return LANGS[v] ? v : "vi"; };
+const STOP = {
+  en: "the and is are you that this with for not have was but what all can will just from they been would your".split(" "),
+  es: "el la los las que de y en un una por con para es no se del pero como muy".split(" "),
+  fr: "le la les des est une que pour pas dans qui et je vous nous avec sur mais".split(" "),
+  de: "der die das und ist nicht ein eine ich mit auf für den zu dem".split(" "),
+  pt: "o os as que de e um uma não para com por mais mas está".split(" "),
+  id: "yang dan di ini itu dengan untuk tidak dari saya kamu akan ada".split(" "),
+  vi: "toi la cua va khong nhung duoc nay cho voi mot cac co ban minh".split(" ")
+};
+function detectLang(text){
+  const t = String(text || "").replace(/https?:\/\/\S+|[#@][\p{L}\p{N}_]+/gu, " ");
+  const letters = (t.match(/\p{L}/gu) || []).length;
+  if (letters < 6) return null;
+  const cnt = re => (t.match(re) || []).length;
+  const kana = cnt(/[぀-ヿ]/g), han = cnt(/[一-鿿]/g), hangul = cnt(/[가-힯]/g),
+    cyr = cnt(/[Ѐ-ӿ]/g), thai = cnt(/[฀-๿]/g), arab = cnt(/[؀-ۿ]/g);
+  const top = Math.max(kana + han, hangul, cyr, thai, arab);
+  if (top / letters > 0.4) {
+    if (kana && kana >= han * 0.1 && kana + han >= top) return "ja";
+    if (hangul === top) return "ko";
+    if (cyr === top) return "ru";
+    if (thai === top) return "th";
+    if (arab === top) return "ar";
+    return "zh";
+  }
+  const viMarks = cnt(/[ăâđêôơưạảãấầẩẫậắằẳẵặẹẻẽếềểễệỉĩịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/gi);
+  if (viMarks >= 2 || viMarks / letters > 0.03) return "vi";
+  const words = t.toLowerCase().match(/[\p{L}]+/gu) || [], score = {};
+  for (const [lg, list] of Object.entries(STOP)) score[lg] = words.filter(w => list.includes(w)).length;
+  const ranked = Object.entries(score).sort((a, b) => b[1] - a[1]);
+  if (ranked[0][1] >= 2 && ranked[0][1] > ranked[1][1]) return ranked[0][0];
+  return null;
+}
+const trState = new Map(), trCache = new Map();
+const trId = id => String(id ?? "").replace(/[^\w-]/g, "");
+function trInner(p){
+  const to = tgtLang(), from = detectLang(p.text);
+  const st = trState.get(p.id + ":" + to) || {};
+  const lc = n => n ? n.charAt(0).toLowerCase() + n.slice(1) : "ngôn ngữ gốc";
+  const label = `Dịch ${lc(LANGS[from])} sang ${lc(LANGS[to])}`;
+  if (st.status === "loading") return `<span class="muted">Đang dịch...</span>`;
+  if (st.status === "done") return `<div class="tr-foot"><span class="muted">Đã dịch từ ${lc(LANGS[from])}</span><button onclick="hideTranslation('${trId(p.id)}')">Xem bản gốc</button></div>`;
+  return `<button onclick="translatePost('${trId(p.id)}')">${label}</button>${st.status === "error" ? `<span class="tr-err">${escapeHTML(st.msg || "Không dịch được")}</span>` : ""}`;
+}
+function trBar(p){
+  if (!p?.text || (isFlagged(p) && !revealed.has(p.id))) return "";
+  const d = detectLang(p.text);
+  if (!d || d === tgtLang()) return "";
+  return `<div class="tr-bar" data-trp="${escapeHTML(trId(p.id))}">${trInner(p)}</div>`;
+}
+function trTextHTML(p){
+  const st = trState.get(p.id + ":" + tgtLang());
+  return st?.status === "done" ? formatPostText(st.text) : formatPostText(p.text);
+}
+function trRefresh(p){
+  document.querySelectorAll(`[data-trp="${trId(p.id)}"]`).forEach(el => el.innerHTML = trInner(p));
+  document.querySelectorAll(`[data-trt="${trId(p.id)}"]`).forEach(el => el.innerHTML = trTextHTML(p));
+}
+async function translateChunk(q, from, to){
+  const code = c => c === "zh" ? "zh-CN" : c;
+  const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${from ? code(from) : "Autodetect"}|${code(to)}`);
+  const j = await r.json();
+  if (Number(j.responseStatus) !== 200 || !j.responseData?.translatedText) throw new Error(String(j.responseDetails || "Dịch vụ dịch đang bận"));
+  const ta = document.createElement("textarea"); ta.innerHTML = j.responseData.translatedText; return ta.value;
+}
+async function translateText(text, from, to){
+  if (from && "Translator" in window) {
+    try {
+      if ((await Translator.availability({ sourceLanguage: from, targetLanguage: to })) !== "unavailable") {
+        const tr = await Translator.create({ sourceLanguage: from, targetLanguage: to });
+        return await tr.translate(text);
+      }
+    } catch {}
+  }
+  const parts = []; let cur = "";
+  (text.match(/[^.!?。！？\n]+[.!?。！？\n]*/g) || [text]).forEach(sn => {
+    while (sn.length > 450) { if (cur) { parts.push(cur); cur = ""; } parts.push(sn.slice(0, 450)); sn = sn.slice(450); }
+    if ((cur + sn).length > 450) { parts.push(cur); cur = sn; } else cur += sn;
+  });
+  if (cur) parts.push(cur);
+  const out = []; for (const c of parts) out.push(c.trim() ? await translateChunk(c, from, to) : c);
+  return out.join(" ").replace(/ +\n/g, "\n");
+}
+window.translatePost = async id => {
+  const p = findPost(id); if (!p) return;
+  const to = tgtLang(), key = p.id + ":" + to;
+  if (trCache.has(key)) { trState.set(key, { status: "done", text: trCache.get(key) }); trRefresh(p); return; }
+  trState.set(key, { status: "loading" }); trRefresh(p);
+  try {
+    const text = await translateText(p.text, detectLang(p.text), to);
+    trCache.set(key, text); trState.set(key, { status: "done", text });
+  } catch (e) {
+    trState.set(key, { status: "error", msg: "Không dịch được lúc này, thử lại sau" });
+  }
+  trRefresh(p);
+};
+window.hideTranslation = id => { const p = findPost(id); if (!p) return; trState.delete(p.id + ":" + tgtLang()); trRefresh(p); };
+window.setTrLang = v => { if (!LANGS[v]) return; lsSet("nova_tr_lang", v); if (currentPage === "home") renderFeed(); toast("Đã đổi ngôn ngữ dịch"); };
+function initTrLang(){
+  const el = $("trLang"); if (!el) return;
+  if (!el.options.length) el.innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  el.value = tgtLang();
 }
 
 window.createPost = async () => {
@@ -3017,7 +3201,7 @@ function postHTML(p, withActions = true, ctx = "feed"){
           : `<button onclick="reportPost('${p.id}')">${ico("flag")} Báo cáo nhạy cảm</button>`) : ""}
       </div></details>
     </div>
-    ${p.text ? sensWrap(p, `<div class="post-text">${formatPostText(p.text)}</div>`, "txt") : ""}`;
+    ${p.text ? sensWrap(p, `<div class="post-text" data-trt="${escapeHTML(trId(p.id))}">${trTextHTML(p)}</div>`, "txt") : ""}${trBar(p)}`;
 
   const imgs = p.images || (p.image ? [p.image] : []);
   if (imgs.length > 0) {
@@ -3463,7 +3647,11 @@ window.saveSearchTerm = () => {
   setHist([q, ...getHist().filter(x => x.toLowerCase() !== q.toLowerCase())]);
 };
 window.submitSearch = () => { saveSearchTerm(); searchEverything(); $("searchInput").blur(); };
-window.leaveSearch = () => showPage(searchPrev && searchPrev !== "search" ? searchPrev : "home");
+window.leaveSearch = () => {
+  const inp = $("searchInput");
+  if (inp && inp.value.trim()) { inp.value = ""; renderSearchHome(); window.scrollTo(0, 0); return; }
+  showPage(searchPrev && searchPrev !== "search" ? searchPrev : "home");
+};
 window.runSearchTerm = t => {
   $("searchInput").value = decodeURIComponent(t);
   $("searchInput").focus();
