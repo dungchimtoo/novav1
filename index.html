@@ -1596,7 +1596,7 @@ body.light .fr-info .item-sub .on{color:#16a34a}
      <button class="secondary" onclick="toggleTheme()" id="themeBtn">Chuyển Sáng</button>
     </div>
     <div class="set-row">
-     <div><div class="set-label"><svg class="ico"><use href="#i-globe"/></svg> Ngôn ngữ dịch bài viết</div><div class="set-sub">Bài viết khác ngôn ngữ này sẽ có nút Dịch</div></div>
+     <div><div class="set-label"><svg class="ico"><use href="#i-globe"/></svg> Ngôn ngữ của bạn</div><div class="set-sub">Bài viết bằng ngôn ngữ khác sẽ có nút Dịch sang ngôn ngữ này. Mặc định theo trình duyệt.</div></div>
      <select id="trLang" class="input" style="width:auto;max-width:150px;margin:0" onchange="setTrLang(this.value)"></select>
     </div>
     <div class="set-row" style="cursor:pointer" onclick="showPage('a11y')">
@@ -2931,7 +2931,11 @@ function mentionedIds(text){
 
 /* ---- Phát hiện & dịch ngôn ngữ bài viết ---- */
 const LANGS = { vi: "Tiếng Việt", en: "Tiếng Anh", ja: "Tiếng Nhật", ko: "Tiếng Hàn", zh: "Tiếng Trung", fr: "Tiếng Pháp", es: "Tiếng Tây Ban Nha", de: "Tiếng Đức", pt: "Tiếng Bồ Đào Nha", ru: "Tiếng Nga", id: "Tiếng Indonesia", th: "Tiếng Thái", ar: "Tiếng Ả Rập" };
-const tgtLang = () => { const v = lsGet("nova_tr_lang"); return LANGS[v] ? v : "vi"; };
+const tgtLang = () => {
+  const v = lsGet("nova_tr_lang"); if (LANGS[v]) return v;
+  const b = String(navigator.language || "vi").slice(0, 2).toLowerCase();
+  return LANGS[b] ? b : "vi";
+};
 const STOP = {
   en: "the and is are you that this with for not have was but what all can will just from they been would your".split(" "),
   es: "el la los las que de y en un una por con para es no se del pero como muy".split(" "),
@@ -3029,7 +3033,7 @@ window.translatePost = async id => {
   trRefresh(p);
 };
 window.hideTranslation = id => { const p = findPost(id); if (!p) return; trState.delete(p.id + ":" + tgtLang()); trRefresh(p); };
-window.setTrLang = v => { if (!LANGS[v]) return; lsSet("nova_tr_lang", v); if (currentPage === "home") renderFeed(); toast("Đã đổi ngôn ngữ dịch"); };
+window.setTrLang = v => { if (!LANGS[v]) return; lsSet("nova_tr_lang", v); if (currentPage === "home") renderFeed(); toast("Đã đổi ngôn ngữ của bạn"); };
 function initTrLang(){
   const el = $("trLang"); if (!el) return;
   if (!el.options.length) el.innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
