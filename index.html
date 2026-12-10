@@ -2119,7 +2119,9 @@ function setMessageLocked(chatId, msgId, locked){
   if (locked) localMessageLocks[id] = true; else delete localMessageLocks[id];
   localStorage.setItem("nova_msg_locks_" + me.id, JSON.stringify(localMessageLocks));
 }
-const isBlocked = uid => !!uid && !!me && (me.blocked || []).includes(uid);
+let blocksIn = new Set();
+const iBlocked = uid => !!uid && !!me && (me.blocked || []).includes(uid);
+const isBlocked = uid => iBlocked(uid) || (!!uid && blocksIn.has(uid));
 function sid(v){ return String(v ?? "").replace(/[^\w-]/g, ""); }
 async function makeKeyCheck(key){ return await encrypt(KEY_CHECK_TEXT, key); }
 
@@ -2553,7 +2555,7 @@ function listen(q, cb){
 function stopListeners(){
   unsubs.forEach(u => u()); unsubs = [];
   if (msgUnsub) { msgUnsub(); msgUnsub = null; }
-  notifsReady = false; posts = []; incoming = []; outgoing = []; friendships = []; chats = []; notifs = []; myShares = [];
+  blocksIn = new Set(); notifsReady = false; posts = []; incoming = []; outgoing = []; friendships = []; chats = []; notifs = []; myShares = [];
 }
 function startListeners(){
   listen(query(collection(db,"posts"), orderBy("createdAt","desc"), limit(100)), s => {
@@ -2594,6 +2596,11 @@ function startListeners(){
     myShares.sort((a,b) => sortKey(b.createdAt) - sortKey(a.createdAt));
     renderMyShares(); updateProfileView(); syncMyCounts();
     if (currentPage === "profile") renderMyShares();
+  });
+  (me.blocked || []).forEach(u => setDoc(doc(db, "blocks", me.id + "_" + u), { blocker: me.id, blocked: u }, { merge: true }).catch(() => {}));
+  listen(query(collection(db,"blocks"), where("blocked","==",me.id)), s => {
+    blocksIn = new Set(s.docs.map(d => d.data().blocker).filter(Boolean));
+    renderFeed(); renderRequests(); renderFriendList(); renderSidebars(); renderChatTabs();
   });
   listen(query(collection(db,"notifications"), where("to","==",me.id)), s => {
     const prevIds = new Set(notifs.map(n => n.id)), firstLoad = !notifsReady; notifsReady = true;
@@ -4621,7 +4628,7 @@ window.findFriend = async () => {
 };
 
 window.sendFriendRequest = async targetId => {
-  if (isBlocked(targetId)) { toast("Bạn đã chặn người này — bỏ chặn để kết bạn"); return; }
+  if (isBlocked(targetId)) { toast(iBlocked(targetId) ? "Bạn đã chặn người này — bỏ chặn để kết bạn" : "Không thể gửi lời mời cho người này"); return; }
   if (isFriend(targetId)) { toast("Đã là bạn bè"); return; }
   if (outgoing.some(r => r.to === targetId)) { toast("Đã gửi lời mời trước đó"); return; }
   if (incoming.some(r => r.from === targetId)) { toast("Người này đã gửi lời mời cho bạn — hãy chấp nhận ở mục Lời mời"); return; }
@@ -4719,6 +4726,7 @@ window.blockUser = async uid => {
   if (!confirm("Chặn người này?\n\nBài viết, bình luận và lời mời của họ sẽ bị ẩn với bạn, và hai bạn sẽ không còn là bạn bè. Bạn có thể bỏ chặn trong Cài đặt.")) return;
   try {
     await updateDoc(doc(db, "users", me.id), { blocked: arrayUnion(uid) });
+    await setDoc(doc(db, "blocks", me.id + "_" + uid), { blocker: me.id, blocked: uid, createdAt: serverTimestamp() }, { merge: true }).catch(() => {});
     me.blocked = [...new Set([...(me.blocked || []), uid])];
     for (const f of friendships.filter(f => (f.members || []).includes(uid))) await deleteDoc(doc(db, "friendships", f.id)).catch(() => {});
     toast("Đã chặn");
@@ -4729,6 +4737,7 @@ window.blockUser = async uid => {
 window.unblockUser = async uid => {
   try {
     await updateDoc(doc(db, "users", me.id), { blocked: arrayRemove(uid) });
+    await deleteDoc(doc(db, "blocks", me.id + "_" + uid)).catch(() => {});
     me.blocked = (me.blocked || []).filter(x => x !== uid);
     toast("Đã bỏ chặn");
     renderFeed(); renderRequests(); renderChatTabs(); renderBlocked();
@@ -5754,8 +5763,8 @@ function renderUPActions(uid){
       : `<button class="primary" onclick="sendFriendRequest('${sid(uid)}')">${ico("user-plus")} Kết bạn</button>`;
   }
   if (uid !== me.id) {
-    const menu = `<details class="cm-menu post-menu"><summary aria-label="Tùy chọn">•••</summary><div>${isBlocked(uid) ? `<button onclick="unblockUser('${sid(uid)}')">${ico("check")} Bỏ chặn</button>` : `<button class="danger" onclick="blockUser('${sid(uid)}')">${ico("x")} Chặn người này</button>`}</div></details>`;
-    if (isBlocked(uid)) main = `<button class="secondary" style="flex:1;width:auto" disabled>Đã chặn</button>`;
+    const menu = !isBlocked(uid) || iBlocked(uid) ? `<details class="cm-menu post-menu"><summary aria-label="Tùy chọn">•••</summary><div>${iBlocked(uid) ? `<button onclick="unblockUser('${sid(uid)}')">${ico("check")} Bỏ chặn</button>` : `<button class="danger" onclick="blockUser('${sid(uid)}')">${ico("x")} Chặn người này</button>`}</div></details>` : "";
+    if (isBlocked(uid)) main = `<button class="secondary" style="flex:1;width:auto" disabled>${iBlocked(uid) ? "Đã chặn" : "Không khả dụng"}</button>`;
     box.innerHTML = main + copyBtn + menu; return;
   }
   box.innerHTML = main + copyBtn;
