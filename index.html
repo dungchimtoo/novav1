@@ -1165,6 +1165,17 @@ body.light .fr-info .item-sub .on{color:#16a34a}
 .tr-out{width:100%;padding:9px 12px;border-radius:12px;background:#9b4dff14;border:1px solid var(--border);font-size:14px;line-height:1.5;word-break:break-word}
 .tr-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .tr-err{color:var(--danger);font-size:12px}
+.tr-bar.tr-hold{display:none}
+/* nova29 */
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.45;margin:4px 0 8px;color:var(--muted);text-align:left}
+.consent input{margin-top:2px;flex:none}
+.consent a,.legal-note a{color:var(--purple);cursor:pointer;text-decoration:underline}
+.legal-note{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0;line-height:1.45}
+#legalModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99999;padding:16px}
+#legalModal.show{display:flex}
+.lg-box{background:var(--card,#150c2b);color:var(--text);border:1px solid var(--border);border-radius:16px;max-width:560px;width:100%;padding:16px}
+.lg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lg-head button{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
 </style>
 </head>
 
@@ -1301,6 +1312,7 @@ body.light .fr-info .item-sub .on{color:#16a34a}
   <div id="loginErr" class="err"></div>
   <button class="primary full" onclick="login()">Đăng nhập</button>
   <button class="secondary full" style="margin-top:10px" onclick="googleLogin()"><svg class="ico"><use href="#i-globe"/></svg> Tiếp tục với Google</button>
+  <div class="legal-note">Tiếp tục nghĩa là bạn đồng ý với <a onclick="showLegal('terms')">Điều khoản</a> và <a onclick="showLegal('priv')">Chính sách quyền riêng tư</a>.</div>
   <div class="switch"><span onclick="resetPassword()">Quên mật khẩu?</span></div>
   <div class="switch" style="margin-top:8px">Chưa có tài khoản? <span onclick="showRegister()">Đăng ký</span></div>
  </div>
@@ -1309,6 +1321,7 @@ body.light .fr-info .item-sub .on{color:#16a34a}
   <input id="registerName" class="input" placeholder="Tên hiển thị" maxlength="30">
   <input id="registerEmail" class="input" type="email" placeholder="Gmail" autocomplete="email">
   <input id="registerPassword" class="input" type="password" placeholder="Mật khẩu (tối thiểu 6 ký tự)" autocomplete="new-password">
+  <label class="consent"><input type="checkbox" id="registerAgree"><span>Tôi từ 16 tuổi trở lên, đã đọc và đồng ý với <a onclick="showLegal('terms')">Điều khoản sử dụng</a> và <a onclick="showLegal('priv')">Chính sách quyền riêng tư</a>.</span></label>
   <div id="registerErr" class="err"></div>
   <button class="primary full" onclick="register()">Tạo tài khoản</button>
   <div class="switch">Đã có tài khoản? <span onclick="showLogin()">Đăng nhập</span></div>
@@ -1622,11 +1635,19 @@ body.light .fr-info .item-sub .on{color:#16a34a}
     </div>
    </div>
 
+   <div class="set-title">Quyền riêng tư</div>
+   <div class="set-card">
+    <details class="set-acc">
+     <summary><span><svg class="ico"><use href="#i-x"/></svg> Người đã chặn <span id="blockedCount" class="muted"></span></span></summary>
+     <div id="blockedList" style="padding:4px 2px 8px"></div>
+    </details>
+   </div>
+
    <div class="set-title">Pháp lý</div>
    <div class="set-card">
     <details class="set-acc">
      <summary><span><svg class="ico"><use href="#i-file"/></svg> Điều khoản sử dụng</span></summary>
-     <div class="acc-body legal-body">
+     <div class="acc-body legal-body" id="legalTermsBody">
       <p class="muted">Có hiệu lực từ 10/12/2026. Khi tạo tài khoản hoặc sử dụng NOVA, bạn đồng ý với các điều khoản dưới đây.</p>
       <h4>1. Điều kiện sử dụng</h4>
       <p>Bạn phải từ 16 tuổi trở lên. Người dưới 16 tuổi chỉ được dùng NOVA khi có sự đồng ý của cha mẹ hoặc người giám hộ. Thông tin đăng ký phải đúng và bạn chịu trách nhiệm giữ bí mật mật khẩu cũng như mã khóa chat của mình.</p>
@@ -1651,7 +1672,7 @@ body.light .fr-info .item-sub .on{color:#16a34a}
     </details>
     <details class="set-acc">
      <summary><span><svg class="ico"><use href="#i-shield"/></svg> Chính sách quyền riêng tư</span></summary>
-     <div class="acc-body legal-body">
+     <div class="acc-body legal-body" id="legalPrivBody">
       <p class="muted">Có hiệu lực từ 10/12/2026. Chính sách này giải thích NOVA thu thập, dùng và bảo vệ dữ liệu cá nhân của bạn theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.</p>
       <h4>1. Dữ liệu chúng tôi thu thập</h4>
       <ul>
@@ -1820,6 +1841,7 @@ body.light .fr-info .item-sub .on{color:#16a34a}
  <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><svg class="ico"><use href="#i-user"/></svg>Me</button>
 </nav>
 
+<div id="legalModal" onclick="if(event.target===this)closeLegal()"><div class="lg-box"><div class="lg-head"><b id="legalTitle"></b><button onclick="closeLegal()" aria-label="Đóng">✕</button></div><div id="legalBody" class="legal-body"></div></div></div>
 <div id="composeModal" onclick="if(event.target===this)closeCompose()">
  <div class="compose-sheet" role="dialog" aria-modal="true" aria-label="Tạo bài viết">
   <div class="compose-head"><b>Tạo bài viết</b><button type="button" onclick="closeCompose()" aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button></div>
@@ -2021,7 +2043,7 @@ function fmtMsg(t){
 function fillEmojiPanels(){
   ["Main","Float"].forEach(k => {
     const el = $("emojiPanel" + k);
-    if (el) el.innerHTML = EMOJI_LIST.map(e => `<span onclick="insertEmoji('${k}','${e}')">${e}</span>`).join("");
+    if (el) el.innerHTML = EMOJI_LIST.map(e => `<span onclick="insertEmoji('${sid(k)}','${e}')">${e}</span>`).join("");
   });
 }
 window.toggleEmoji = k => $("emojiPanel" + k).classList.toggle("show");
@@ -2092,13 +2114,34 @@ function setMessageLocked(chatId, msgId, locked){
   if (locked) localMessageLocks[id] = true; else delete localMessageLocks[id];
   localStorage.setItem("nova_msg_locks_" + me.id, JSON.stringify(localMessageLocks));
 }
+const isBlocked = uid => !!uid && !!me && (me.blocked || []).includes(uid);
+function sid(v){ return String(v ?? "").replace(/[^\w-]/g, ""); }
 async function makeKeyCheck(key){ return await encrypt(KEY_CHECK_TEXT, key); }
 
 function getAllKeys(c){
   if (!c) return [];
   const cur = getKey(c);
   if (!cur && lsGet("nova_manual_lock_" + c.id)) return [];
-  return [...new Set([cur, ...vaultGet(c.id), ...(Array.isArray(c.oldKeys) ? c.oldKeys : [])].filter(Boolean))];
+  return [...new Set([cur, ...vaultGet(c.id), ...(oldKeysCache[c.id]?.keys || [])].filter(Boolean))];
+}
+const oldKeysCache = {};
+async function ensureOldKeys(c){
+  if (!c) return;
+  const cur = getKey(c) || vaultGet(c.id)[0] || "";
+  const sig = (c.oldKeysEnc?.cipher || "") + "|" + (Array.isArray(c.oldKeys) ? c.oldKeys.length : 0) + "|" + cur;
+  if (oldKeysCache[c.id]?.sig === sig) return;
+  const list = Array.isArray(c.oldKeys) ? [...c.oldKeys] : [];
+  if (c.oldKeysEnc?.cipher && c.oldKeysEnc?.iv) {
+    for (const k of [...new Set([cur, ...vaultGet(c.id)].filter(Boolean))]) {
+      try { const arr = JSON.parse(await decryptKeyCheck(c.oldKeysEnc, k)); if (Array.isArray(arr)) { list.push(...arr); break; } } catch {}
+    }
+  }
+  oldKeysCache[c.id] = { sig, keys: [...new Set(list.filter(k => typeof k === "string" && k.length === 24))] };
+}
+async function oldKeysPatch(c, extra, newKey){
+  await ensureOldKeys(c);
+  const all = [...new Set([...(oldKeysCache[c.id]?.keys || []), ...vaultGet(c.id), ...extra].filter(k => k && k !== newKey))];
+  return { oldKeysEnc: await encrypt(JSON.stringify(all), newKey), oldKeys: deleteField() };
 }
 
 async function verifyKey(c, key){
@@ -2183,6 +2226,7 @@ document.addEventListener("click", e => {
     e.stopPropagation(); e.preventDefault();
     const id = w.dataset.reveal; revealed.add(id);
     document.querySelectorAll("[data-reveal]").forEach(x => { if (x.dataset.reveal === id) x.classList.add("revealed"); });
+    document.querySelectorAll(`[data-trp="${trId(id)}"]`).forEach(x => x.classList.remove("tr-hold"));
     return;
   }
   const img = e.target.closest("img[data-zoom]");
@@ -2217,12 +2261,20 @@ window.toggleTheme = () => {
 window.showRegister = () => { $("loginForm").style.display="none"; $("registerForm").style.display="block"; };
 window.showLogin = () => { $("loginForm").style.display="block"; $("registerForm").style.display="none"; };
 
+window.showLegal = k => {
+  const src = $(k === "priv" ? "legalPrivBody" : "legalTermsBody"); if (!src) return;
+  $("legalTitle").textContent = k === "priv" ? "Chính sách quyền riêng tư" : "Điều khoản sử dụng";
+  $("legalBody").innerHTML = src.innerHTML;
+  $("legalModal").classList.add("show");
+};
+window.closeLegal = () => $("legalModal").classList.remove("show");
 window.register = async () => {
   const name = $("registerName").value.trim();
   const email = $("registerEmail").value.trim().toLowerCase();
   const password = $("registerPassword").value;
   $("registerErr").textContent = "";
   if (!name || !email || !password) { $("registerErr").textContent = "Nhập đầy đủ thông tin"; return; }
+  if (!$("registerAgree")?.checked) { $("registerErr").textContent = "Hãy tick đồng ý Điều khoản và Chính sách quyền riêng tư"; return; }
   try {
     pendingPw = password;
     const res = await createUserWithEmailAndPassword(auth, email, password);
@@ -2451,7 +2503,7 @@ onAuthStateChanged(auth, async user => {
     try {
       const data = await ensureUserDoc(user);
       Object.assign(data, await ensureIds(user.uid, data));
-      me = { id: user.uid, name: data.name, email: (user.email || data.email || "").toLowerCase(), avatar: data.avatar || "", handle: data.handle || "", nid: data.nid || "", mood: data.mood || null, birthday: data.birthday || null };
+      me = { id: user.uid, name: data.name, email: (user.email || data.email || "").toLowerCase(), avatar: data.avatar || "", handle: data.handle || "", nid: data.nid || "", mood: data.mood || null, birthday: data.birthday || null, blocked: Array.isArray(data.blocked) ? data.blocked : [] };
       userCache.set(me.id, { id: me.id, ...data });
       loadKeys();
       if (pendingPw) { const pw = pendingPw; pendingPw = null; ensureKeypair(pw); }
@@ -2557,7 +2609,7 @@ async function renderSidebars() {
   if (rightFriendBox) {
     try {
       const snap = await getDocs(query(collection(db,"users"), limit(6)));
-      const suggestions = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(u => u.id !== me.id && !isFriend(u.id));
+      const suggestions = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(u => u.id !== me.id && !isFriend(u.id) && !isBlocked(u.id));
       if (!suggestions.length) {
         rightFriendBox.innerHTML = `<p class="muted" style="font-size:12px">Không có gợi ý mới.</p>`;
       } else {
@@ -2567,7 +2619,7 @@ async function renderSidebars() {
               ${avatarHTML(u, "mini-avatar sm")}
               <span style="font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(u.name)}</span>
             </div>
-            <button class="primary" style="padding:3px 8px;font-size:11px" onclick="sendFriendRequest('${u.id}')">Kết bạn</button>
+            <button class="primary" style="padding:3px 8px;font-size:11px" onclick="sendFriendRequest('${sid(u.id)}')">Kết bạn</button>
           </div>
         `).join("");
       }
@@ -2583,7 +2635,7 @@ async function renderSidebars() {
       rightGroupBox.innerHTML = `<p class="muted" style="font-size:12px">Chưa có nhóm nào.</p>`;
     } else {
       rightGroupBox.innerHTML = myGroups.map(g => `
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;cursor:pointer" onclick="openGroup('${g.id}')">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;cursor:pointer" onclick="openGroup('${sid(g.id)}')">
           <div style="display:flex;align-items:center;gap:8px;overflow:hidden">
             <div class="mini-avatar sm" style="font-size:11px">${escapeHTML(initial(g.name))}</div>
             <span style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(g.name)}</span>
@@ -2615,7 +2667,7 @@ async function renderSidebars() {
         onlineBox.innerHTML = `<p class="muted" style="font-size:12px">Không có bạn bè trực tuyến.</p>`;
       } else {
         onlineBox.innerHTML = onlineFriends.map(u => `
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:4px 0;cursor:pointer" onclick="openFloatingChat('${u.id}')">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:4px 0;cursor:pointer" onclick="openFloatingChat('${sid(u.id)}')">
             <div style="display:flex;align-items:center;gap:8px;overflow:hidden">
               ${avatarHTML(u, "mini-avatar sm")}
               <span style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHTML(u.name)}</span>
@@ -2749,16 +2801,16 @@ function renderFloat(stick){
       ? `<img src="${escapeHTML(t)}" alt="Ảnh" data-zoom="1" style="max-width:100%;border-radius:8px;display:block;cursor:pointer">`
       : fmtMsg(t);
     const rx = m.reactions || {}, counts = {};
-    Object.values(rx).forEach(e => counts[e] = (counts[e] || 0) + 1);
+    Object.values(rx).filter(e => EMOJIS.includes(e)).forEach(e => counts[e] = (counts[e] || 0) + 1);
     const chips = Object.entries(counts).map(([e, n]) =>
-      `<span class="chip ${rx[me.id] === e ? "mine" : ""}" onclick="reactFloat('${m.id}','${e}')">${e}${n > 1 ? " " + n : ""}</span>`).join("");
+      `<span class="chip ${rx[me.id] === e ? "mine" : ""}" onclick="reactFloat('${sid(m.id)}','${e}')">${e}${n > 1 ? " " + n : ""}</span>`).join("");
     return `<div style="display:flex;flex-direction:column;align-items:${mine ? "flex-end" : "flex-start"};margin-bottom:6px">
       <div style="display:flex;align-items:center;gap:4px;flex-direction:${mine ? "row-reverse" : "row"};max-width:100%">
         <div style="background:${mine ? "var(--bubble-me)" : "var(--input-bg)"};color:${mine ? "#fff" : "var(--text)"};padding:7px 10px;border-radius:12px;font-size:13px;max-width:85%;word-break:break-word">${body}</div>
-        ${m.isRecalled ? "" : `<button class="tool-btn" onclick="toggleFloatPicker('${m.id}')">${ico("smile")}</button>`}
-        <button class="tool-btn" title="Xóa tin nhắn này (chỉ phía tôi)" onclick="deleteMessageForMe('${m.id}', true)">${ico("trash")}</button>
+        ${m.isRecalled ? "" : `<button class="tool-btn" onclick="toggleFloatPicker('${sid(m.id)}')">${ico("smile")}</button>`}
+        <button class="tool-btn" title="Xóa tin nhắn này (chỉ phía tôi)" onclick="deleteMessageForMe('${sid(m.id)}', true)">${ico("trash")}</button>
       </div>
-      ${floatOpen.has(m.id) ? `<div class="reaction-picker" style="display:flex;margin-top:3px">${EMOJIS.map(e => `<span onclick="reactFloat('${m.id}','${e}')">${e}</span>`).join("")}</div>` : ""}
+      ${floatOpen.has(m.id) ? `<div class="reaction-picker" style="display:flex;margin-top:3px">${EMOJIS.map(e => `<span onclick="reactFloat('${sid(m.id)}','${e}')">${e}</span>`).join("")}</div>` : ""}
       ${chips ? `<div class="reactions">${chips}</div>` : ""}
     </div>`;
   }).join("");
@@ -2830,7 +2882,7 @@ window.showPage = page => {
   if (me) updateChatDot();
   document.body.classList.toggle("on-profile", page === "profile" || page === "userProfile");
   if (page === "a11y") renderA11y();
-  if (page === "settings") { renderVibBtn(); initTrLang(); initBdayForm(); $("newName").value = me?.name || ""; $("newHandle").value = me?.handle || ""; $("myNidLine").textContent = me?.nid ? "NOVA ID của bạn: " + me.nid + " (cố định)" : ""; }
+  if (page === "settings") { renderVibBtn(); initTrLang(); renderBlocked(); initBdayForm(); $("newName").value = me?.name || ""; $("newHandle").value = me?.handle || ""; $("myNidLine").textContent = me?.nid ? "NOVA ID của bạn: " + me.nid + " (cố định)" : ""; }
   if (page === "search") searchEverything();
   if (changed) window.scrollTo(0,0);
 };
@@ -2981,10 +3033,10 @@ function trInner(p){
   return `<button onclick="translatePost('${trId(p.id)}')">${label}</button>${st.status === "error" ? `<span class="tr-err">${escapeHTML(st.msg || "Không dịch được")}</span>` : ""}`;
 }
 function trBar(p){
-  if (!p?.text || (isFlagged(p) && !revealed.has(p.id))) return "";
+  if (!p?.text) return "";
   const d = detectLang(p.text);
   if (!d || d === tgtLang()) return "";
-  return `<div class="tr-bar" data-trp="${escapeHTML(trId(p.id))}">${trInner(p)}</div>`;
+  return `<div class="tr-bar${isFlagged(p) && !revealed.has(p.id) ? " tr-hold" : ""}" data-trp="${escapeHTML(trId(p.id))}">${trInner(p)}</div>`;
 }
 function trTextHTML(p){
   const st = trState.get(p.id + ":" + tgtLang());
@@ -3074,7 +3126,7 @@ window.createPost = async () => {
     const who = isAnonymous ? "Một người ẩn danh" : me.name;
     mentionedIds(text).forEach(id => pushNotif(id, `${who} đã nhắc đến bạn trong một bài viết`, postRef.id));
 
-    $("postText").value = ""; $("postSensitive").checked = false;
+    $("postText").value = ""; try { localStorage.removeItem(draftKey()); } catch {} $("postSensitive").checked = false;
     currentPostImages = [];
     renderPostImagePreviews();
     $("mentionDropdown").classList.remove("show");
@@ -3201,8 +3253,8 @@ function postHTML(p, withActions = true, ctx = "feed"){
       </div>
       <details class="cm-menu post-menu"><summary aria-label="Tùy chọn bài viết">•••</summary><div>
         <button data-code="${escapeHTML(p.postCode)}" onclick="copyPostCode(this)">${ico("clipboard")} Copy Post ID<small>${escapeHTML(p.postCode)}</small></button>
-        ${withActions ? (mine ? `<button class="danger" onclick="deletePost('${p.id}')">${ico("trash")} Xóa bài</button>`
-          : `<button onclick="reportPost('${p.id}')">${ico("flag")} Báo cáo nhạy cảm</button>`) : ""}
+        ${withActions ? (mine ? `<button class="danger" onclick="deletePost('${sid(p.id)}')">${ico("trash")} Xóa bài</button>`
+          : `<button onclick="reportPost('${sid(p.id)}')">${ico("flag")} Báo cáo nhạy cảm</button>`) : ""}
       </div></details>
     </div>
     ${p.text ? sensWrap(p, `<div class="post-text" data-trt="${escapeHTML(trId(p.id))}">${trTextHTML(p)}</div>`, "txt") : ""}${trBar(p)}`;
@@ -3225,10 +3277,10 @@ function postHTML(p, withActions = true, ctx = "feed"){
 
   if (withActions) {
     html += `<div class="actions">
-      <button class="action ${liked ? "liked" : ""}" onclick="likePost('${p.id}')">${ico("heart")} ${likes.length}</button>
-      <button class="action" onclick="toggleComments('${p.id}','${ctx}')">${ico("comment")} ${comments.length}</button>
-      <button class="action save-btn ${isSaved(p.id) ? "saved" : ""}" data-save="${escapeHTML(p.id)}" aria-pressed="${isSaved(p.id)}" title="Thêm vào ghi chú" onclick="toggleSavePost('${p.id}')">${ico("bookmark")}</button>
-      <button class="action" onclick="openShare('${p.id}')">${ico("share")}</button>
+      <button class="action ${liked ? "liked" : ""}" onclick="likePost('${sid(p.id)}')">${ico("heart")} ${likes.length}</button>
+      <button class="action" onclick="toggleComments('${sid(p.id)}','${sid(ctx)}')">${ico("comment")} ${comments.length}</button>
+      <button class="action save-btn ${isSaved(p.id) ? "saved" : ""}" data-save="${escapeHTML(p.id)}" aria-pressed="${isSaved(p.id)}" title="Thêm vào ghi chú" onclick="toggleSavePost('${sid(p.id)}')">${ico("bookmark")}</button>
+      <button class="action" onclick="openShare('${sid(p.id)}')">${ico("share")}</button>
     </div>
     
     <div id="comments-${ctx}-${p.id}" class="comments" style="display:${openComments.has(cKey) ? "block" : "none"}">
@@ -3239,7 +3291,7 @@ function postHTML(p, withActions = true, ctx = "feed"){
       <div class="cm-input">
         <label class="cm-anon" title="Bật để bình luận ẩn danh"><input type="checkbox" id="comment-anon-${ctx}-${p.id}" checked><span>${ico("mask")} Ẩn danh</span></label>
         <input class="cm-field" id="comment-input-${ctx}-${p.id}" maxlength="300" placeholder="Viết bình luận..." onkeydown="if(event.key==='Enter')addComment('${p.id}','${ctx}')">
-        <button class="cm-send" onclick="addComment('${p.id}','${ctx}')" aria-label="Gửi">${ico("send")}</button>
+        <button class="cm-send" onclick="addComment('${sid(p.id)}','${sid(ctx)}')" aria-label="Gửi">${ico("send")}</button>
       </div>
     </div>`;
   }
@@ -3283,11 +3335,12 @@ function commentRow(x, postId, extra, menu){
     <div class="cm-foot">${extra}</div></div></div>`;
 }
 function renderCommentItem(c, postId, ctx) {
-  const likes = c.likes || [], replies = c.replies || [];
+  if (isBlocked(c.userId)) return "";
+  const likes = c.likes || [], replies = (c.replies || []).filter(r => !isBlocked(r.userId));
   const postOwner = findPost(postId)?.userId === me.id;
   const key = escapeHTML(`${ctx}-${c.id}`), cid = escapeHTML(c.id);
   const replyBtn = x => `<button data-tag="${escapeHTML(commentPerson(x, postId).tag)}" data-box="${key}" onclick="toggleReplyBox(this.dataset.box, this.dataset.tag)">Trả lời</button>`;
-  const like = `<button class="${likes.includes(me.id) ? "liked" : ""}" onclick="likeComment('${postId}','${cid}','${ctx}')">${ico("heart")} ${likes.length || ""}</button>`;
+  const like = `<button class="${likes.includes(me.id) ? "liked" : ""}" onclick="likeComment('${sid(postId)}','${sid(cid)}','${sid(ctx)}')">${ico("heart")} ${likes.length || ""}</button>`;
 
   return `<div class="cm-thread">
     ${commentRow(c, postId, replyBtn(c) + like, (c.userId === me.id || postOwner) ? `deleteComment('${postId}','${cid}')` : "")}
@@ -3296,7 +3349,7 @@ function renderCommentItem(c, postId, ctx) {
     <div id="reply-box-${key}" class="cm-input" style="display:none">
       <label class="cm-anon"><input type="checkbox" id="reply-anon-${key}" checked><span>${ico("mask")} Ẩn danh</span></label>
       <input class="cm-field" id="reply-input-${key}" maxlength="200" placeholder="Viết phản hồi..." onkeydown="if(event.key==='Enter')sendReply('${postId}','${cid}','${ctx}')">
-      <button class="cm-send" onclick="sendReply('${postId}','${cid}','${ctx}')" aria-label="Gửi">${ico("send")}</button>
+      <button class="cm-send" onclick="sendReply('${sid(postId)}','${sid(cid)}','${sid(ctx)}')" aria-label="Gửi">${ico("send")}</button>
     </div>
   </div>`;
 }
@@ -3445,6 +3498,7 @@ window.sendReply = async (postId, commentId, ctx) => {
 function canViewPost(p){
   if (!me) return false;
   if (p.userId === me.id) return true;
+  if (isBlocked(p.userId)) return false;
   const privacy = p.privacy || "PUBLIC";
   if (privacy === "ONLY_ME") return false;
   if (privacy === "FRIENDS") return isFriend(p.userId);
@@ -3461,6 +3515,7 @@ function updatePostSummary(){
 }
 document.addEventListener("click", () => setTimeout(updatePostSummary, 60));
 document.addEventListener("change", updatePostSummary);
+document.addEventListener("input", e => { if (e.target?.id === "postText" && me) { try { const v = e.target.value; if (v.trim()) localStorage.setItem(draftKey(), v); else localStorage.removeItem(draftKey()); } catch {} } });
 setTimeout(updatePostSummary, 500);
 let feedMode = "foryou";
 window.setFeedMode = m => {
@@ -3468,8 +3523,10 @@ window.setFeedMode = m => {
   document.querySelectorAll("#feedTabs button").forEach(b => b.classList.toggle("on", b.dataset.f === m));
   renderFeed();
 };
+const draftKey = () => "nova_draft_" + (me?.id || "");
 window.composeNow = () => {
   $("composeModal").classList.add("show");
+  try { if (!$("postText").value) { const d = localStorage.getItem(draftKey()); if (d) { $("postText").value = d; toast("Đã khôi phục bản nháp"); } } } catch {}
   $("postText").focus();
 };
 window.closeCompose = () => {
@@ -3504,7 +3561,7 @@ function renderMyPhotos(){
     imgs.forEach((src, i) => items.push({ p, src, i, n: imgs.length }));
   });
   if (!items.length) { box.innerHTML = `<p class="muted">Bạn chưa đăng ảnh nào.</p>`; return; }
-  box.innerHTML = `<div class="photo-grid">` + items.map(({ p, src, i, n }) => `<div class="photo-cell" onclick="openPostView('${p.id}')">
+  box.innerHTML = `<div class="photo-grid">` + items.map(({ p, src, i, n }) => `<div class="photo-cell" onclick="openPostView('${sid(p.id)}')">
     <img loading="lazy" src="${escapeHTML(src)}" alt="">${n > 1 ? `<span class="pc-n">${i + 1}/${n}</span>` : ""}
     <span class="pc-l">${ico("heart")} ${(p.likes || []).length}</span>${p.sensitive ? `<span class="pc-s">${ico("alert")}</span>` : ""}</div>`).join("") + `</div>`;
 }
@@ -3526,9 +3583,9 @@ function renderMyPosts(){
     const likes = `<span class="pc-l">${ico("heart")} ${(p.likes || []).length}</span>`;
     const lock = (p.privacy === "ONLY_ME" ? ico("lock") : p.privacy === "FRIENDS" ? ico("users") : "") + (p.sensitive ? ico("alert") : "");
     const flag = lock ? `<span class="pc-s">${lock}</span>` : "";
-    if (imgs.length) return `<div class="photo-cell" onclick="openPostView('${p.id}')"><img loading="lazy" src="${escapeHTML(imgs[0])}" alt="">${imgs.length > 1 ? `<span class="pc-n">1/${imgs.length}</span>` : ""}${likes}${flag}</div>`;
+    if (imgs.length) return `<div class="photo-cell" onclick="openPostView('${sid(p.id)}')"><img loading="lazy" src="${escapeHTML(imgs[0])}" alt="">${imgs.length > 1 ? `<span class="pc-n">1/${imgs.length}</span>` : ""}${likes}${flag}</div>`;
     const t = (p.text || "").slice(0, 90);
-    return `<div class="photo-cell txt" onclick="openPostView('${p.id}')"><div class="pc-t">${escapeHTML(t)}${(p.text || "").length > 90 ? "…" : ""}</div>${likes}${flag}</div>`;
+    return `<div class="photo-cell txt" onclick="openPostView('${sid(p.id)}')"><div class="pc-t">${escapeHTML(t)}${(p.text || "").length > 90 ? "…" : ""}</div>${likes}${flag}</div>`;
   }).join("") + `</div><p class="muted" style="text-align:center;font-size:13px;margin:18px 0 6px">Không còn kết quả nào khác</p>`;
 }
 
@@ -3566,9 +3623,9 @@ function renderMyComments() {
       <div class="pc-top">
         <span>${ico(cAnon ? "mask" : "user")} ${cAnon ? "Ẩn danh" : "Hiện tên"} · bài của <b>${escapeHTML(owner)}</b> · ${ago(c.createdAt)}</span>
         <details class="cm-menu post-menu"><summary aria-label="Tùy chọn">•••</summary><div>
-          <button onclick="this.closest('details').open=false;toggleReplyBox('profile-${cid}')">${ico("undo")} Trả lời</button>
-          <button onclick="openPostView('${pid}')">${ico("file")} Mở bài đăng</button>
-          <button class="danger" onclick="deleteComment('${pid}','${cid}')">${ico("trash")} Gỡ bình luận</button>
+          <button onclick="this.closest('details').open=false;toggleReplyBox('profile-${sid(cid)}')">${ico("undo")} Trả lời</button>
+          <button onclick="openPostView('${sid(pid)}')">${ico("file")} Mở bài đăng</button>
+          <button class="danger" onclick="deleteComment('${sid(pid)}','${sid(cid)}')">${ico("trash")} Gỡ bình luận</button>
         </div></details>
       </div>
       <div class="pc-text">${escapeHTML(c.text)}</div>
@@ -3576,7 +3633,7 @@ function renderMyComments() {
       <div id="reply-box-profile-${cid}" class="cm-input" style="display:none">
         <label class="cm-anon"><input type="checkbox" checked><span>${ico("mask")} Ẩn danh</span></label>
         <input class="cm-field" maxlength="200" placeholder="Viết phản hồi..." onkeydown="if(event.key==='Enter')sendReplyProfile('${pid}','${cid}')">
-        <button class="cm-send" onclick="sendReplyProfile('${pid}','${cid}')" aria-label="Gửi">${ico("send")}</button>
+        <button class="cm-send" onclick="sendReplyProfile('${sid(pid)}','${sid(cid)}')" aria-label="Gửi">${ico("send")}</button>
       </div>
     </div>`;
   }).join("");
@@ -3694,7 +3751,7 @@ function renderSearchHome(){
         const anon = p.isAnonymous ?? true;
         const who = anon ? `${ico("mask")} Anonymous` : escapeHTML(p.authorName || "Người dùng NOVA");
         const txt = p.text.length > 100 ? p.text.slice(0, 100) + "…" : p.text;
-        return `<div class="shared-card clickable" onclick="openPostView('${p.id}')">
+        return `<div class="shared-card clickable" onclick="openPostView('${sid(p.id)}')">
           <div class="muted">${who} · ${ago(p.createdAt)}</div>
           <div style="margin-top:6px;line-height:1.5">${escapeHTML(txt)}</div>
           <div class="muted" style="margin-top:8px">${ico("heart")} ${(p.likes || []).length} · ${ico("comment")} ${(p.comments || []).length}</div></div>`;
@@ -3739,7 +3796,7 @@ function moodHTML(k){
       <div class="btn-row"><button class="tool-btn" title="Sửa" onclick="editMood()">${ico("edit")}</button>
       <button class="tool-btn" title="Xóa" onclick="deleteMood()">${ico("x")}</button></div></div>`;
   }
-  const aud = Object.entries(MOOD_AUD).map(([k, [ic, nm]]) => `<button class="${moodDraft.audience === k ? "on" : ""}" onclick="setMoodAud('${k}')">${ico(ic)} ${nm}</button>`).join("");
+  const aud = Object.entries(MOOD_AUD).map(([k, [ic, nm]]) => `<button class="${moodDraft.audience === k ? "on" : ""}" onclick="setMoodAud('${sid(k)}')">${ico(ic)} ${nm}</button>`).join("");
   const pick = moodDraft.audience === "SOME"
     ? `<div class="mood-pick">${friendUsers.length ? friendUsers.map(u => `<label><input type="checkbox" ${moodDraft.allowed.includes(u.id) ? "checked" : ""} onchange="toggleMoodAllowed('${escapeHTML(u.id)}',this.checked)">${avatarHTML(u, "mini-avatar")}<span>${escapeHTML(u.name || "Bạn bè")}</span></label>`).join("") : `<p class="muted" style="font-size:12px;margin:8px 0">Bạn chưa có bạn bè nào để chọn.</p>`}</div>`
     : "";
@@ -4160,7 +4217,7 @@ function bdayFormHTML(k){
     <select id="wbdD${k}" class="input">${days}</select><select id="wbdM${k}" class="input">${months}</select>
     <input id="wbdY${k}" class="input" type="number" inputmode="numeric" placeholder="Năm sinh" min="1900" max="2100" value="${b.y || ""}" style="flex:1;min-width:90px;margin:0">
     <select id="wbdVis${k}" class="input"><option value="public"${sel("public", vis)}>Công khai</option><option value="friends"${sel("friends", vis)}>Chỉ bạn bè</option><option value="private"${sel("private", vis)}>Ẩn (chỉ mình tôi)</option></select></div>
-    <div class="btn-row" style="margin-top:8px"><button class="primary" onclick="saveBdayWidget('${k}')">Lưu</button>${has ? `<button class="secondary" onclick="setBdayEdit(false)">Hủy</button><button class="secondary" onclick="clearBirthday()">Xóa</button>` : ""}</div>
+    <div class="btn-row" style="margin-top:8px"><button class="primary" onclick="saveBdayWidget('${sid(k)}')">Lưu</button>${has ? `<button class="secondary" onclick="setBdayEdit(false)">Hủy</button><button class="secondary" onclick="clearBirthday()">Xóa</button>` : ""}</div>
     <div class="muted" style="font-size:11px;margin-top:6px">Năm sinh có thể để trống.</div>`;
 }
 window.setBdayEdit = v => { bdayEdit = v; renderBdays(); };
@@ -4267,7 +4324,7 @@ function notesHTML(k){
       ${noteImgData ? `<div class="note-prev"><img src="${escapeHTML(noteImgData)}" alt=""><button onclick="clearNoteImg()" title="Bỏ ảnh">${ico("x")}</button></div>` : ""}
       <div class="btn-row">
         <button class="secondary" onclick="document.getElementById('noteFile').click()">${ico("camera")} Ảnh</button>
-        <button class="primary" style="flex:1" onclick="addNote('${k}')">Lưu</button>
+        <button class="primary" style="flex:1" onclick="addNote('${sid(k)}')">Lưu</button>
       </div>
     </div>
     <div>${list.length ? list.map(n => `<div class="note-item ${n.pin ? "pin" : ""}">
@@ -4275,8 +4332,8 @@ function notesHTML(k){
       ${n.img ? `<img class="note-img" src="${escapeHTML(n.img)}" alt="" data-zoom="1">` : ""}
       ${n.postId ? `<button class="note-open" data-id="${escapeHTML(n.postId)}" onclick="openPostView(this.dataset.id)">${ico("file")} Mở bài đăng</button>` : ""}
       <div class="note-foot"><span class="muted">${ago(n.at)}</span>
-        <div><button onclick="pinNote('${n.id}')" title="${n.pin ? "Bỏ ghim" : "Ghim lên đầu"}">${ico("pin")}</button>
-        <button onclick="delNote('${n.id}')" title="Xóa">${ico("trash")}</button></div></div></div>`).join("")
+        <div><button onclick="pinNote('${sid(n.id)}')" title="${n.pin ? "Bỏ ghim" : "Ghim lên đầu"}">${ico("pin")}</button>
+        <button onclick="delNote('${sid(n.id)}')" title="Xóa">${ico("trash")}</button></div></div></div>`).join("")
       : `<p class="muted" style="font-size:12px;margin-top:10px">Chưa có ghi chú nào.</p>`}</div>`;
 }
 const isSaved = id => notes.some(n => n.postId === id);
@@ -4377,10 +4434,10 @@ async function searchEverything(){
   if (!isHashtagSearch) {
     let users = [];
     const byId = await findUserByAny(raw);
-    if (byId && byId.id !== me.id) users.push({ id: byId.id, ...byId.data() });
+    if (byId && byId.id !== me.id && !isBlocked(byId.id)) users.push({ id: byId.id, ...byId.data() });
     const term = raw.replace(/^@/,"").toLowerCase();
     const s = await getDocs(query(collection(db,"users"), where("nameLower",">=",term), where("nameLower","<=",term+"\uf8ff"), limit(15)));
-    s.forEach(d => { if (d.id !== me.id && !users.some(u => u.id === d.id)) users.push({ id: d.id, ...d.data() }); });
+    s.forEach(d => { if (d.id !== me.id && !isBlocked(d.id) && !users.some(u => u.id === d.id)) users.push({ id: d.id, ...d.data() }); });
 
     if (users.length) {
       html += `<h4 style="margin-top:15px;color:var(--purple)">${ico("users")} Tài khoản phù hợp</h4>`;
@@ -4388,7 +4445,7 @@ async function searchEverything(){
         const sub = idLine(u);
         return `<div class="item"><div class="item-left">${avatarHTML(u)}<div><div class="item-name" data-uid="${escapeHTML(u.id)}">${escapeHTML(u.name || "Nova")}</div>
           ${sub ? `<div class="item-sub">${escapeHTML(sub)}</div>` : ""}</div></div>
-          <div class="btn-row">${isFriend(u.id) ? `<button class="secondary" onclick="openChatWith('${u.id}')">Nhắn tin</button>` : `<button class="primary" onclick="sendFriendRequest('${u.id}')">Kết bạn</button>`}</div></div>`;
+          <div class="btn-row">${isFriend(u.id) ? `<button class="secondary" onclick="openChatWith('${sid(u.id)}')">Nhắn tin</button>` : `<button class="primary" onclick="sendFriendRequest('${sid(u.id)}')">Kết bạn</button>`}</div></div>`;
       }).join("");
     }
   }
@@ -4555,10 +4612,11 @@ window.findFriend = async () => {
   const sub = idLine(u);
   box.innerHTML = `<div class="item"><div class="item-left">${avatarHTML({ id: found.id, ...u })}<div><div class="item-name" data-uid="${escapeHTML(found.id)}">${escapeHTML(u.name || "Nova")}</div>
     ${sub ? `<div class="item-sub">${escapeHTML(sub)}</div>` : ""}</div></div>
-    ${isFriend(found.id) ? `<button class="secondary" onclick="openChatWith('${found.id}')">Nhắn tin</button>` : `<button class="primary" onclick="sendFriendRequest('${found.id}')">Gửi lời mời</button>`}</div>`;
+    ${isFriend(found.id) ? `<button class="secondary" onclick="openChatWith('${sid(found.id)}')">Nhắn tin</button>` : `<button class="primary" onclick="sendFriendRequest('${sid(found.id)}')">Gửi lời mời</button>`}</div>`;
 };
 
 window.sendFriendRequest = async targetId => {
+  if (isBlocked(targetId)) { toast("Bạn đã chặn người này — bỏ chặn để kết bạn"); return; }
   if (isFriend(targetId)) { toast("Đã là bạn bè"); return; }
   if (outgoing.some(r => r.to === targetId)) { toast("Đã gửi lời mời trước đó"); return; }
   if (incoming.some(r => r.from === targetId)) { toast("Người này đã gửi lời mời cho bạn — hãy chấp nhận ở mục Lời mời"); return; }
@@ -4577,13 +4635,14 @@ function applyFriendVisibility(){
   if (frTab === "all" && !incoming.length && $("requestBox")) $("requestBox").style.display = "none";
 }
 function renderRequests(){
+  const reqs = incoming.filter(r => !isBlocked(r.from));
   const box = $("requests"), b = $("reqBadge");
-  b.textContent = incoming.length; b.style.display = incoming.length ? "" : "none";
-  if (!incoming.length) { box.innerHTML = `<p class="muted" style="margin:14px 0">Không có lời mời nào</p>`; applyFriendVisibility(); return; }
-  box.innerHTML = `<div class="fr-inv"><div class="fr-inv-h">LỜI MỜI KẾT BẠN · ${incoming.length}</div>` + incoming.map(r => `<div class="item"><div class="item-left">${avatarHTML({ id: r.from, name: r.fromName })}
+  b.textContent = reqs.length; b.style.display = reqs.length ? "" : "none";
+  if (!reqs.length) { box.innerHTML = `<p class="muted" style="margin:14px 0">Không có lời mời nào</p>`; applyFriendVisibility(); return; }
+  box.innerHTML = `<div class="fr-inv"><div class="fr-inv-h">LỜI MỜI KẾT BẠN · ${reqs.length}</div>` + reqs.map(r => `<div class="item"><div class="item-left">${avatarHTML({ id: r.from, name: r.fromName })}
     <div><div class="item-name" data-uid="${escapeHTML(r.from)}">${escapeHTML(r.fromName || "Nova")}</div></div></div>
-    <div class="btn-row"><button class="primary" onclick="acceptRequest('${r.id}','${r.from}')">Chấp nhận</button>
-    <button class="secondary" onclick="declineRequest('${r.id}')">Từ chối</button></div></div>`).join("") + `</div>`;
+    <div class="btn-row"><button class="primary" onclick="acceptRequest('${sid(r.id)}','${sid(r.from)}')">Chấp nhận</button>
+    <button class="secondary" onclick="declineRequest('${sid(r.id)}')">Từ chối</button></div></div>`).join("") + `</div>`;
   applyFriendVisibility();
 }
 
@@ -4611,8 +4670,8 @@ async function renderFriendList(){
       <span class="chat-face">${avatarHTML({ ...u, id: fid })}${online ? '<i class="on-dot"></i>' : ""}</span>
       <div class="fr-info"><div class="item-name" data-uid="${escapeHTML(fid)}">${escapeHTML(u.name)}</div>
         <div class="item-sub">${u.handle ? "@" + escapeHTML(u.handle) + " · " : ""}<span class="${online ? "on" : ""}">${status}</span></div></div>
-      <button class="fr-ic" title="Nhắn tin" aria-label="Nhắn tin" onclick="openChatWith('${fid}')">${ico("comment")}</button>
-      <details class="cm-menu"><summary aria-label="Tùy chọn">•••</summary><button onclick="unfriend('${f.id}')">${ico("x")} Hủy kết bạn</button></details>
+      <button class="fr-ic" title="Nhắn tin" aria-label="Nhắn tin" onclick="openChatWith('${sid(fid)}')">${ico("comment")}</button>
+      <details class="cm-menu"><summary aria-label="Tùy chọn">•••</summary><button onclick="unfriend('${sid(f.id)}')">${ico("x")} Hủy kết bạn</button><button class="danger" onclick="blockUser('${sid(fid)}')">${ico("x")} Chặn</button></details>
     </div>` };
   }));
   if (tok !== friendRender) return;
@@ -4645,11 +4704,40 @@ window.setFriendTab = async tab => {
   box.innerHTML = `<p class="muted">Đang tải...</p>`;
   try {
     const snap = await getDocs(query(collection(db,"users"), limit(20)));
-    const list = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(u => u.id !== me.id && !isFriend(u.id)).slice(0, 10);
+    const list = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(u => u.id !== me.id && !isFriend(u.id) && !isBlocked(u.id)).slice(0, 10);
     box.innerHTML = list.map(u => `<div class="item"><div class="item-left">${avatarHTML(u)}<div><div class="item-name" data-uid="${escapeHTML(u.id)}">${escapeHTML(u.name || "Nova")}</div></div></div>
-      <button class="primary" onclick="sendFriendRequest('${u.id}')">Kết bạn</button></div>`).join("") || `<p class="muted">Không có gợi ý mới.</p>`;
+      <button class="primary" onclick="sendFriendRequest('${sid(u.id)}')">Kết bạn</button></div>`).join("") || `<p class="muted">Không có gợi ý mới.</p>`;
   } catch (e) { console.error(e); box.innerHTML = `<p class="muted">Không thể tải gợi ý.</p>`; }
 };
+window.blockUser = async uid => {
+  if (!uid || uid === me.id) return;
+  if (!confirm("Chặn người này?\n\nBài viết, bình luận và lời mời của họ sẽ bị ẩn với bạn, và hai bạn sẽ không còn là bạn bè. Bạn có thể bỏ chặn trong Cài đặt.")) return;
+  try {
+    await updateDoc(doc(db, "users", me.id), { blocked: arrayUnion(uid) });
+    me.blocked = [...new Set([...(me.blocked || []), uid])];
+    for (const f of friendships.filter(f => (f.members || []).includes(uid))) await deleteDoc(doc(db, "friendships", f.id)).catch(() => {});
+    toast("Đã chặn");
+    renderFeed(); renderRequests(); renderFriendList(); renderSidebars(); renderChatTabs(); renderBlocked();
+    if (currentPage === "userProfile") showPage("home");
+  } catch (e) { console.error(e); toast("Không chặn được"); }
+};
+window.unblockUser = async uid => {
+  try {
+    await updateDoc(doc(db, "users", me.id), { blocked: arrayRemove(uid) });
+    me.blocked = (me.blocked || []).filter(x => x !== uid);
+    toast("Đã bỏ chặn");
+    renderFeed(); renderRequests(); renderChatTabs(); renderBlocked();
+    if (currentPage === "userProfile" && typeof renderUPActions === "function") renderUPActions(uid);
+  } catch (e) { console.error(e); toast("Không bỏ chặn được"); }
+};
+async function renderBlocked(){
+  const box = $("blockedList"), cnt = $("blockedCount"); if (!box) return;
+  const ids = me?.blocked || [];
+  if (cnt) cnt.textContent = ids.length ? "· " + ids.length : "";
+  if (!ids.length) { box.innerHTML = `<p class="muted" style="margin:8px 0">Bạn chưa chặn ai.</p>`; return; }
+  const us = await Promise.all(ids.map(id => getUser(id)));
+  box.innerHTML = us.map((u, i) => `<div class="item" style="margin-top:8px"><div class="item-left">${avatarHTML({ ...u, id: ids[i] })}<div><div class="item-name">${escapeHTML(u.name || "Người dùng")}</div></div></div><button class="secondary" onclick="unblockUser('${sid(ids[i])}')">Bỏ chặn</button></div>`).join("");
+}
 window.unfriend = async id => {
   if (!confirm("Hủy kết bạn với người này?")) return;
   try { await deleteDoc(doc(db,"friendships", id)); toast("Đã hủy kết bạn"); } catch { toast("Lỗi"); }
@@ -4727,24 +4815,24 @@ async function renderGroups(){
       const members = await Promise.all(g.members.map(async uid => {
         const u = await getUser(uid);
         return `<div class="item"><div class="item-left">${avatarHTML(u)}<div><div class="item-name" data-uid="${escapeHTML(uid)}">${escapeHTML(u.name)} ${uid === g.owner ? "· Chủ nhóm" : ""}</div></div></div>
-          ${isOwner && uid !== me.id ? `<button class="danger-btn" onclick="kickMember('${g.id}','${uid}')">Kick</button>` : ""}</div>`;
+          ${isOwner && uid !== me.id ? `<button class="danger-btn" onclick="kickMember('${sid(g.id)}','${sid(uid)}')">Kick</button>` : ""}</div>`;
       }));
       const addable = friendUsers.filter(u => !g.members.includes(u.id));
       const noAdd = isOwner && !addable.length ? `<div class="muted">Tất cả bạn bè đã ở trong nhóm. Kết bạn thêm để mời vào.</div>` : "";
       const addRow = (isOwner && addable.length) ? `<div class="search-friend" style="margin-top:10px">
         <select id="addSel-${g.id}" class="input" style="margin-bottom:0">${addable.map(u => `<option value="${u.id}">${escapeHTML(u.name)}</option>`).join("")}</select>
-        <button class="primary" onclick="addMember('${g.id}')">+ Thêm</button></div>` : "";
+        <button class="primary" onclick="addMember('${sid(g.id)}')">+ Thêm</button></div>` : "";
       manage = `<div class="g-manage">${noAdd}${addRow}${members.join("")}
-        ${isOwner ? `<button class="danger-btn" onclick="deleteGroup('${g.id}')">Giải tán</button>` : `<button class="secondary" onclick="leaveGroup('${g.id}')">Rời nhóm</button>`}</div>`;
+        ${isOwner ? `<button class="danger-btn" onclick="deleteGroup('${sid(g.id)}')">Giải tán</button>` : `<button class="secondary" onclick="leaveGroup('${sid(g.id)}')">Rời nhóm</button>`}</div>`;
     }
     return `<div class="g-item">
       <div class="g-line">
         <div class="g-logo">${escapeHTML(initial(g.name))}${isOwner ? `<i title="Bạn là chủ nhóm">${ico("check")}</i>` : ""}</div>
         <div class="g-info"><div class="g-name">${escapeHTML(g.name)}</div>
           <div class="muted">${g.members.length} thành viên${unread ? " • Có tin mới" : active ? " • Hoạt động" : ""}</div></div>
-        <button class="secondary g-open" onclick="openGroup('${g.id}')">${ico("comment")} Mở chat</button>
-        <button class="g-more" onclick="toggleGroupMenu('${g.id}')" aria-label="Quản lý nhóm" aria-expanded="${open}">•••</button>
-      </div>${isOwner && !open ? `<button class="g-add" onclick="toggleGroupMenu('${g.id}')">${ico("user-plus")} Thêm thành viên</button>` : ""}${manage}</div>`;
+        <button class="secondary g-open" onclick="openGroup('${sid(g.id)}')">${ico("comment")} Mở chat</button>
+        <button class="g-more" onclick="toggleGroupMenu('${sid(g.id)}')" aria-label="Quản lý nhóm" aria-expanded="${open}">•••</button>
+      </div>${isOwner && !open ? `<button class="g-add" onclick="toggleGroupMenu('${sid(g.id)}')">${ico("user-plus")} Thêm thành viên</button>` : ""}${manage}</div>`;
   }));
   if (tok !== groupRender) return;
   box.innerHTML = `<div class="g-head"><b>Group của bạn</b>${groups.length > 6 ? `<button onclick="toggleGroupAll()">${groupShowAll ? "Thu gọn" : `Xem tất cả (${groups.length})`}</button>` : `<span class="muted">${groups.length} nhóm</span>`}</div>` + rows.join("");
@@ -4783,6 +4871,7 @@ async function decrypt(msg, c){
   if (msg.isRecalled) return "Tin nhắn đã bị thu hồi";
   const chatId = c?.id;
   if (chatId && isMessageLocked(chatId, msg.id)) return "Tin nhắn đã bị khóa";
+  await ensureOldKeys(c);
   const keys = getAllKeys(c);
   if (!keys.length) return "Tin nhắn đang bị khóa — nhập mã cuộc trò chuyện để xem";
   for (const k of keys) {
@@ -4845,7 +4934,7 @@ function renderBgModal(){
   const c = chats.find(x => x.id === currentChat);
   const cur = c?.bg || "none";
   $("bgSwatches").innerHTML = BG_PRESETS.map(p =>
-    `<div class="bg-sw ${cur === p.id ? "on" : ""}" style="${p.css ? "background:" + p.css : "color:var(--muted)"}" onclick="setChatBgPreset('${p.id}')">${p.name}</div>`
+    `<div class="bg-sw ${cur === p.id ? "on" : ""}" style="${p.css ? "background:" + p.css : "color:var(--muted)"}" onclick="setChatBgPreset('${sid(p.id)}')">${p.name}</div>`
   ).join("");
   $("bgRemoveBtn").style.display = cur === "none" ? "none" : "block";
 }
@@ -4883,23 +4972,24 @@ async function chatName(c){
 }
 
 async function renderChatTabs(){
+  const vis = chats.filter(c => !(c.type === "private" && (c.members || []).some(m => m !== me.id && isBlocked(m))));
   const box = $("chatTabs");
-  if (!chats.length) {
+  if (!vis.length) {
     box.innerHTML = `<div class="muted">Chưa có cuộc trò chuyện — vào Bạn bè và bấm Chat nhé</div>`;
     $("chatTitle").textContent = "Chưa có cuộc trò chuyện";
     $("messages").innerHTML = `<div class="empty">Chưa có tin nhắn</div>`;
     await syncChatHeader();
     return;
   }
-  if (!currentChat || !chats.find(c => c.id === currentChat)) {
-    currentChat = chats[0].id; attachMessages();
+  if (!currentChat || !vis.find(c => c.id === currentChat)) {
+    currentChat = vis[0].id; attachMessages();
   }
-  const tabs = await Promise.all(chats.map(async c => {
+  const tabs = await Promise.all(vis.map(async c => {
     const name = await chatName(c);
     const k = getKey(c);
     const unlocked = !!(k && await keyMatches(c, k));
     const peer = await chatPeer(c);
-    return `<button class="chat-tab ${c.id === currentChat ? "active" : ""}" onclick="selectChat('${c.id}')">${chatFace(c, name, peer)}<span>${escapeHTML(name)}</span>${unlocked ? "" : ico("lock")}</button>`;
+    return `<button class="chat-tab ${c.id === currentChat ? "active" : ""}" onclick="selectChat('${sid(c.id)}')">${chatFace(c, name, peer)}<span>${escapeHTML(name)}</span>${unlocked ? "" : ico("lock")}</button>`;
   }));
   box.innerHTML = tabs.join("") + `<button class="chat-tab new" onclick="showPage('friends')">${ico("user-plus")} Tạo chat</button>`;
   const cur = chats.find(c => c.id === currentChat);
@@ -5125,12 +5215,15 @@ async function autoUnlockAll(){
   for (const c of chats) {
     const cur = getKey(c);
     if (cur && await verifyKey(c, cur)) {
+      if (Array.isArray(c.oldKeys) && c.oldKeys.length && !(keyFresh["mig" + c.id] > Date.now())) {
+        keyFresh["mig" + c.id] = Date.now() + 60000;
+        oldKeysPatch(c, c.oldKeys, cur).then(p => updateDoc(doc(db, "chats", c.id), p)).catch(() => {});
+      }
       if (await wrapsStale(c)) await kwSave(c.id, cur);
       continue;
     }
     if (cur && !(keyFresh[c.id] > Date.now())) {
       vaultAdd(c.id, cur);
-      updateDoc(doc(db, "chats", c.id), { oldKeys: arrayUnion(cur) }).catch(() => {});
       delete localKeys[c.id];
       localStorage.removeItem("nova_key_permanent_" + c.id);
       dirty = true;
@@ -5256,19 +5349,19 @@ async function renderMessages(stick = false){
     const isImg = !m.isRecalled && !locked && text.startsWith("data:image/");
     const cls = m.isRecalled ? "recalled" : locked ? "locked" : "";
     const rx = m.reactions || {}; const counts = {};
-    Object.values(rx).forEach(e => counts[e] = (counts[e] || 0) + 1);
+    Object.values(rx).filter(e => EMOJIS.includes(e)).forEach(e => counts[e] = (counts[e] || 0) + 1);
     const chips = Object.entries(counts).map(([e,n]) =>
-      `<span class="chip ${rx[me.id] === e ? "mine" : ""}" onclick="reactMessage('${m.id}','${e}')">${e}${n > 1 ? " " + n : ""}</span>`).join("");
+      `<span class="chip ${rx[me.id] === e ? "mine" : ""}" onclick="reactMessage('${sid(m.id)}','${e}')">${e}${n > 1 ? " " + n : ""}</span>`).join("");
     const tools = `${m.isRecalled ? "" : `<button class="tool-btn" onclick="togglePicker(this)">${ico("smile")}</button>`}
-      ${mine && !m.isRecalled ? `<button class="tool-btn" title="Thu hồi" onclick="recallMessage('${m.id}')">${ico("undo")}</button>` : ""}
-      <button class="tool-btn" title="Xóa tin nhắn này (chỉ phía tôi)" onclick="deleteMessageForMe('${m.id}')">${ico("trash")}</button>`;
+      ${mine && !m.isRecalled ? `<button class="tool-btn" title="Thu hồi" onclick="recallMessage('${sid(m.id)}')">${ico("undo")}</button>` : ""}
+      <button class="tool-btn" title="Xóa tin nhắn này (chỉ phía tôi)" onclick="deleteMessageForMe('${sid(m.id)}')">${ico("trash")}</button>`;
     const body = isImg ? `<img src="${escapeHTML(text)}" alt="Ảnh" data-zoom="1" style="max-width:100%;max-height:260px;border-radius:10px;display:block;cursor:pointer">` : fmtMsg(text);
     const bubbleStyle = isImg ? "padding:4px" : "";
     return `${sep}<div class="message-wrapper ${mine ? "me" : "other"}">
       ${sender ? `<div class="sender-name">${escapeHTML(sender)}</div>` : ""}
       <div class="msg-line"><div class="bubble-wrap"><div class="message ${mine ? "me" : "other"} ${cls}" style="${bubbleStyle}">${body}</div></div>
       <div class="msg-tools">${tools}</div></div>
-      <div class="reaction-picker">${EMOJIS.map(e => `<span onclick="reactMessage('${m.id}','${e}')">${e}</span>`).join("")}</div>
+      <div class="reaction-picker">${EMOJIS.map(e => `<span onclick="reactMessage('${sid(m.id)}','${e}')">${e}</span>`).join("")}</div>
       ${chips ? `<div class="reactions">${chips}</div>` : ""}
       <div class="msg-time">${hhmm(m.createdAt)}${mine && !m.isRecalled ? ` <span class="ticks" title="${isSeen(c, m) ? "Đã xem" : "Đã gửi"}">${ico(isSeen(c, m) ? "checks" : "check")}</span>` : ""}</div>
       ${mine ? "" : avatarHTML(c.type === "group" ? senders.get(m.sender) : peer, "mini-avatar msg-face")}</div>`;
@@ -5394,7 +5487,7 @@ window.newChatKey = async () => {
   const key = generateChatKey();
   try {
     const patch = { keyCheck: await makeKeyCheck(key), keyRotatedAt: serverTimestamp() };
-    if (oldKey) patch.oldKeys = arrayUnion(oldKey);
+    Object.assign(patch, await oldKeysPatch(c, oldKey ? [oldKey] : [], key));
     await updateDoc(doc(db,"chats",currentChat), patch);
     saveKey(currentChat, key);
     await kwSave(currentChat, key);
@@ -5411,7 +5504,7 @@ window.newChatKey = async () => {
 function renderNotifications(){
   const box = $("notificationList");
   if (!notifs.length) { box.innerHTML = `<div class="card empty">Chưa có thông báo</div>`; return; }
-  box.innerHTML = notifs.map(n => `<div class="card ${n.read ? "" : "unread"}" style="${n.read ? "" : "border-color:#8b45ed"}" onclick="readNotif('${n.id}'${n.postId ? `,'${String(n.postId).replace(/[^\w-]/g, "")}'` : ""})">
+  box.innerHTML = notifs.filter(n => !isBlocked(n.from)).map(n => `<div class="card ${n.read ? "" : "unread"}" style="${n.read ? "" : "border-color:#8b45ed"}" onclick="readNotif('${sid(n.id)}'${n.postId ? `,'${String(n.postId).replace(/[^\w-]/g, "")}'` : ""})">
     <div style="${n.type === "birthday" ? "font-size:15px;line-height:1.5" : ""}">${escapeHTML(n.text)}</div><div class="muted" style="margin-top:5px">${ago(n.createdAt)}</div></div>`).join("");
 }
 window.readNotif = async (id, postId) => {
@@ -5514,8 +5607,8 @@ function shareCardHTML(s, canRemove){
   const text = p ? p.text : (s.postText || "Bài viết gốc không còn tồn tại");
   const imgs = p ? (p.images || (p.image ? [p.image] : [])) : (s.postImages || (s.postImage ? [s.postImage] : []));
   const flagged = p ? isFlagged(p) : !!s.sensitive;
-  const open = p ? `onclick="openPostView('${p.id}')"` : "";
-  const del = canRemove ? `<button class="sh-x" title="Gỡ chia sẻ" aria-label="Gỡ chia sẻ" onclick="event.stopPropagation();if(confirm('Gỡ bài chia sẻ này?'))unshare('${s.id}')">${ico("x")}</button>` : "";
+  const open = p ? `onclick="openPostView('${sid(p.id)}')"` : "";
+  const del = canRemove ? `<button class="sh-x" title="Gỡ chia sẻ" aria-label="Gỡ chia sẻ" onclick="event.stopPropagation();if(confirm('Gỡ bài chia sẻ này?'))unshare('${sid(s.id)}')">${ico("x")}</button>` : "";
   const mark = `<span class="pc-s">${ico("share")}${flagged ? ico("alert") : ""}</span>`;
   if (imgs.length && !flagged) return `<div class="photo-cell" ${open}><img loading="lazy" src="${escapeHTML(imgs[0])}" alt="">${mark}${del}</div>`;
   const t = flagged ? "Nội dung nhạy cảm" : (text || "(bài đăng ảnh)").slice(0, 90) + ((text || "").length > 90 ? "…" : "");
@@ -5638,17 +5731,22 @@ window.openUserProfile = async uid => {
 window.goBack = () => { viewingUid = null; showPage(prevPage || "home"); };
 function renderUPActions(uid){
   const box = $("upActions"); if (!box) return;
-  const copyBtn = `<button class="secondary" onclick="copyUserNid('${uid}')" title="Copy NOVA ID">${ico("clipboard")}</button>`;
+  const copyBtn = `<button class="secondary" onclick="copyUserNid('${sid(uid)}')" title="Copy NOVA ID">${ico("clipboard")}</button>`;
   let main;
   if (isFriend(uid)) {
-    main = `<button class="primary" onclick="openChatWith('${uid}')">${ico("comment")} Nhắn tin</button>`;
+    main = `<button class="primary" onclick="openChatWith('${sid(uid)}')">${ico("comment")} Nhắn tin</button>`;
   } else if (outgoing.some(r => r.to === uid)) {
     main = `<button class="secondary" style="flex:1;width:auto" disabled>Đã gửi lời mời</button>`;
   } else {
     const inc = incoming.find(r => r.from === uid);
     main = inc
-      ? `<button class="primary" onclick="acceptRequest('${inc.id}','${uid}')">Chấp nhận kết bạn</button>`
-      : `<button class="primary" onclick="sendFriendRequest('${uid}')">${ico("user-plus")} Kết bạn</button>`;
+      ? `<button class="primary" onclick="acceptRequest('${sid(inc.id)}','${sid(uid)}')">Chấp nhận kết bạn</button>`
+      : `<button class="primary" onclick="sendFriendRequest('${sid(uid)}')">${ico("user-plus")} Kết bạn</button>`;
+  }
+  if (uid !== me.id) {
+    const menu = `<details class="cm-menu"><summary aria-label="Tùy chọn">•••</summary>${isBlocked(uid) ? `<button onclick="unblockUser('${sid(uid)}')">${ico("check")} Bỏ chặn</button>` : `<button class="danger" onclick="blockUser('${sid(uid)}')">${ico("x")} Chặn người này</button>`}</details>`;
+    if (isBlocked(uid)) main = `<button class="secondary" style="flex:1;width:auto" disabled>Đã chặn</button>`;
+    box.innerHTML = main + copyBtn + menu; return;
   }
   box.innerHTML = main + copyBtn;
 }
@@ -5663,9 +5761,9 @@ function postCell(p){
   const likes = `<span class="pc-l">${ico("heart")} ${(p.likes || []).length}</span>`;
   const lock = (p.privacy === "FRIENDS" ? ico("users") : "") + (p.sensitive ? ico("alert") : "");
   const flag = lock ? `<span class="pc-s">${lock}</span>` : "";
-  if (imgs.length) return `<div class="photo-cell" onclick="openPostView('${p.id}')"><img loading="lazy" src="${escapeHTML(imgs[0])}" alt="" ${isFlagged(p) ? 'style="filter:blur(14px)"' : ""}>${imgs.length > 1 ? `<span class="pc-n">1/${imgs.length}</span>` : ""}${likes}${flag}</div>`;
+  if (imgs.length) return `<div class="photo-cell" onclick="openPostView('${sid(p.id)}')"><img loading="lazy" src="${escapeHTML(imgs[0])}" alt="" ${isFlagged(p) ? 'style="filter:blur(14px)"' : ""}>${imgs.length > 1 ? `<span class="pc-n">1/${imgs.length}</span>` : ""}${likes}${flag}</div>`;
   const t = (p.text || "").slice(0, 90);
-  return `<div class="photo-cell txt" onclick="openPostView('${p.id}')"><div class="pc-t">${isFlagged(p) ? "Nội dung nhạy cảm" : escapeHTML(t) + ((p.text || "").length > 90 ? "…" : "")}</div>${likes}${flag}</div>`;
+  return `<div class="photo-cell txt" onclick="openPostView('${sid(p.id)}')"><div class="pc-t">${isFlagged(p) ? "Nội dung nhạy cảm" : escapeHTML(t) + ((p.text || "").length > 90 ? "…" : "")}</div>${likes}${flag}</div>`;
 }
 function updateUPStats(uid){
   const list = userPostList(uid);
@@ -5704,7 +5802,7 @@ function renderUserPhotos(uid){
   const items = [];
   userPostList(uid).forEach(p => { const imgs = p.images || (p.image ? [p.image] : []); imgs.forEach((src, i) => items.push({ p, src, i, n: imgs.length })); });
   if (!items.length) { box.innerHTML = `<p class="muted">Chưa có ảnh nào.</p>`; return; }
-  box.innerHTML = `<div class="photo-grid">` + items.map(({ p, src, i, n }) => `<div class="photo-cell" onclick="openPostView('${p.id}')"><img loading="lazy" src="${escapeHTML(src)}" alt="" ${isFlagged(p) ? 'style="filter:blur(14px)"' : ""}>${n > 1 ? `<span class="pc-n">${i + 1}/${n}</span>` : ""}<span class="pc-l">${ico("heart")} ${(p.likes || []).length}</span></div>`).join("") + `</div>`;
+  box.innerHTML = `<div class="photo-grid">` + items.map(({ p, src, i, n }) => `<div class="photo-cell" onclick="openPostView('${sid(p.id)}')"><img loading="lazy" src="${escapeHTML(src)}" alt="" ${isFlagged(p) ? 'style="filter:blur(14px)"' : ""}>${n > 1 ? `<span class="pc-n">${i + 1}/${n}</span>` : ""}<span class="pc-l">${ico("heart")} ${(p.likes || []).length}</span></div>`).join("") + `</div>`;
 }
 function renderUserPosts(uid) {
   const box = $("upPosts");
@@ -5802,8 +5900,8 @@ function renderGameLobby(){
     <h3 style="margin:6px 0 4px">${g.name}</h3>
     <div class="muted" style="font-size:13px;min-height:36px">${g.desc}</div>
     <div class="muted" style="font-size:12px;margin:8px 0 12px">Kỷ lục của bạn: <b>${getBest(g.id)}</b></div>
-    <div class="btn-row"><button class="primary" style="flex:1" onclick="openGame('${g.id}')">Chơi</button>
-    <button class="secondary" onclick="showLeaderboard('${g.id}')" title="Bảng xếp hạng">${ico("trophy")}</button></div>
+    <div class="btn-row"><button class="primary" style="flex:1" onclick="openGame('${sid(g.id)}')">Chơi</button>
+    <button class="secondary" onclick="showLeaderboard('${sid(g.id)}')" title="Bảng xếp hạng">${ico("trophy")}</button></div>
   </div>`).join("");
 }
 window.openGame = id => {
@@ -6276,7 +6374,7 @@ async function doResetChatKey(c, emailTo){
     } catch (e) { console.error(e); toast("Không gửi được email (kiểm tra cấu hình EmailJS) — mã khóa chưa bị đổi: " + (e.message || ""), 9000); return; }
   }
   try {
-    await updateDoc(doc(db, "chats", c.id), { keyCheck: await makeKeyCheck(key), keyRotatedAt: serverTimestamp(), wraps: deleteField(), ...(olds.length ? { oldKeys: arrayUnion(...olds) } : {}) });
+    await updateDoc(doc(db, "chats", c.id), { keyCheck: await makeKeyCheck(key), keyRotatedAt: serverTimestamp(), wraps: deleteField(), ...(await oldKeysPatch(c, olds, key)) });
     c.wraps = {};
     if (emailTo) {
       // Mã mới chỉ nằm trong Gmail: khóa chat lại, phải nhập mã từ email mới mở được
