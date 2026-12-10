@@ -1141,6 +1141,19 @@ body.light .fr-info .item-sub .on{color:#16a34a}
 .photo-grid{gap:5px}
 .photo-cell{border-radius:10px}
 #userProfile .up-back{margin-bottom:4px!important;padding:6px 12px;font-size:13px}
+
+/* nova26: trang tìm kiếm */
+.sr-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sr-head h2{margin:0;font-size:19px}
+.sr-back{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+.sr-bar{display:flex;gap:8px;margin-bottom:6px}
+.sr-bar .input{flex:1;min-width:0;margin:0}
+.sr-bar .primary{flex-shrink:0;padding:0 16px;border-radius:14px;font-size:14px;white-space:nowrap}
+
+/* nova27: nút đóng thẻ tiện ích */
+#moodBoxHome,#bdayBoxHome,#notesBoxHome{position:relative}
+.w-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--input-bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;z-index:2;cursor:pointer}
+.w-x .ico{width:16px;height:16px}
 </style>
 </head>
 
@@ -1356,8 +1369,8 @@ body.light .fr-info .item-sub .on{color:#16a34a}
 
   <section id="search" class="page">
    <div class="card">
-    <h2><svg class="ico"><use href="#i-search"/></svg> Tìm kiếm tài khoản & bài viết</h2>
-    <input id="searchInput" class="input" style="margin-top:15px" placeholder="Tên, @tên, NOVA ID, #hashtag hoặc nội dung..." oninput="searchEverything()" onchange="saveSearchTerm()" onkeydown="if(event.key==='Enter')saveSearchTerm()">
+    <div class="sr-head"><button class="sr-back" onclick="leaveSearch()" title="Thoát" aria-label="Thoát tìm kiếm"><svg class="ico"><use href="#i-chevron-left"/></svg></button><h2><svg class="ico"><use href="#i-search"/></svg> Tìm kiếm</h2></div>
+    <div class="sr-bar"><input id="searchInput" class="input" placeholder="Tên, @tên, ID, #hashtag..." oninput="if(!this.value.trim())searchEverything()" onkeydown="if(event.key==='Enter')submitSearch()" autocomplete="off"><button class="primary" onclick="submitSearch()">Tìm kiếm</button></div>
     <div id="searchResults"></div>
    </div>
   </section>
@@ -1885,7 +1898,7 @@ let posts = [], incoming = [], outgoing = [], friendships = [], chats = [], noti
 let currentChat = null, msgDocs = [], msgUnsub = null, renderToken = 0;
 let currentTheme = localStorage.getItem("nova_theme") || "dark";
 let currentPage = "home";
-let viewingUid = null, prevPage = "home", shareTarget = null;
+let viewingUid = null, prevPage = "home", shareTarget = null, searchPrev = "home";
 
 let currentPostImages = []; 
 
@@ -2725,6 +2738,7 @@ window.sendFloatImage = async input => {
 
 window.showPage = page => {
   const changed = currentPage !== page;
+  if (page === "search" && currentPage !== "search") searchPrev = currentPage;
   currentPage = page;
   if (page === "games") closeGame(true); else if (curGame) closeGame();
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
@@ -2824,6 +2838,20 @@ function formatPostText(text) {
   return formatted;
 }
 
+/* Gửi thông báo cho người khác (nhắc @, bình luận, phản hồi). Không báo cho chính mình, lỗi thì bỏ qua. */
+function pushNotif(toId, text, postId){
+  if (!toId || toId === me?.id) return;
+  addDoc(collection(db, "notifications"), { to: toId, from: me.id, text, postId: postId || null, read: false, createdAt: serverTimestamp() }).catch(() => {});
+}
+function mentionedIds(text){
+  const out = new Set(), low = String(text).toLowerCase();
+  friendUsers.forEach(u => {
+    const n = (u.name || "").toLowerCase(), h = (u.handle || "").toLowerCase();
+    if ((n && low.includes("@" + n)) || (h && low.includes("@" + h))) out.add(u.id);
+  });
+  return [...out];
+}
+
 window.createPost = async () => {
   if (posting) return;
   const text = $("postText").value.trim();
@@ -2854,7 +2882,9 @@ window.createPost = async () => {
     };
     if (currentPostImages.length > 0) postData.images = currentPostImages;
 
-    await addDoc(collection(db,"posts"), postData);
+    const postRef = await addDoc(collection(db,"posts"), postData);
+    const who = isAnonymous ? "Một người ẩn danh" : me.name;
+    mentionedIds(text).forEach(id => pushNotif(id, `${who} đã nhắc đến bạn trong một bài viết`, postRef.id));
 
     $("postText").value = ""; $("postSensitive").checked = false;
     currentPostImages = [];
@@ -3168,6 +3198,11 @@ window.addComment = async (id, ctx = "feed") => {
     };
     input.value = "";
     await updateDoc(doc(db,"posts",id), { comments: arrayUnion(newComment) });
+    const post = findPost(id), who = isAnonymous ? "Một người ẩn danh" : me.name;
+    if (post) {
+      pushNotif(post.userId, `${who} đã bình luận bài viết của bạn`, id);
+      mentionedIds(text).filter(u => u !== post.userId).forEach(u => pushNotif(u, `${who} đã nhắc đến bạn trong một bình luận`, id));
+    }
     refreshShared(id);
   } catch (e) {
     console.error(e);
@@ -3207,6 +3242,9 @@ window.sendReply = async (postId, commentId, ctx) => {
 
     input.value = "";
     await updateDoc(doc(db, "posts", postId), { comments });
+    const who = isAnonymous ? "Một người ẩn danh" : me.name;
+    pushNotif(targetCmt.userId, `${who} đã trả lời bình luận của bạn`, postId);
+    if (p.userId !== targetCmt.userId) pushNotif(p.userId, `${who} đã bình luận bài viết của bạn`, postId);
     toast("Đã gửi phản hồi");
     refreshShared(postId);
   } catch (e) {
@@ -3424,6 +3462,8 @@ window.saveSearchTerm = () => {
   if (q.length < 2) return;
   setHist([q, ...getHist().filter(x => x.toLowerCase() !== q.toLowerCase())]);
 };
+window.submitSearch = () => { saveSearchTerm(); searchEverything(); $("searchInput").blur(); };
+window.leaveSearch = () => showPage(searchPrev && searchPrev !== "search" ? searchPrev : "home");
 window.runSearchTerm = t => {
   $("searchInput").value = decodeURIComponent(t);
   $("searchInput").focus();
@@ -3917,15 +3957,34 @@ function bdayBadge(u){
   const tag = left === 0 ? " · Hôm nay!" : (left <= 7 ? ` · còn ${left} ngày` : "");
   return `<span class="name-tag" style="margin-left:0;font-size:13px">${ico("cake")} Sinh nhật ${fmtBday(u.birthday)}${tag}</span>`;
 }
-function bdayHTML(){
+let bdayEdit = false;
+function bdayFormHTML(k){
+  const b = me?.birthday || {}, has = !!b.d;
+  const sel = (n, v) => v === n ? " selected" : "";
+  const days = `<option value="">Ngày</option>` + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}"${sel(i + 1, b.d)}>Ngày ${i + 1}</option>`).join("");
+  const months = `<option value="">Tháng</option>` + Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}"${sel(i + 1, b.m)}>Tháng ${i + 1}</option>`).join("");
+  const vis = b.vis || "public";
+  return `<div class="bday-form" style="margin-top:10px">
+    <select id="wbdD${k}" class="input">${days}</select><select id="wbdM${k}" class="input">${months}</select>
+    <input id="wbdY${k}" class="input" type="number" inputmode="numeric" placeholder="Năm sinh" min="1900" max="2100" value="${b.y || ""}" style="flex:1;min-width:90px;margin:0">
+    <select id="wbdVis${k}" class="input"><option value="public"${sel("public", vis)}>Công khai</option><option value="friends"${sel("friends", vis)}>Chỉ bạn bè</option><option value="private"${sel("private", vis)}>Ẩn (chỉ mình tôi)</option></select></div>
+    <div class="btn-row" style="margin-top:8px"><button class="primary" onclick="saveBdayWidget('${k}')">Lưu</button>${has ? `<button class="secondary" onclick="setBdayEdit(false)">Hủy</button><button class="secondary" onclick="clearBirthday()">Xóa</button>` : ""}</div>
+    <div class="muted" style="font-size:11px;margin-top:6px">Năm sinh có thể để trống.</div>`;
+}
+window.setBdayEdit = v => { bdayEdit = v; renderBdays(); };
+window.saveBdayWidget = k => {
+  const g = id => $(id + k)?.value;
+  doSaveBirthday(Number(g("wbdD")), Number(g("wbdM")), Number(g("wbdY")), g("wbdVis") || "public");
+};
+function bdayHTML(k = "Home"){
   const visLabel = { public: "công khai", friends: "bạn bè", private: "ẩn" };
   let html = `<h3>${ico("cake")} Sinh nhật</h3>`;
-  if (me?.birthday?.d) {
+  if (bdayEdit || !me?.birthday?.d) {
+    html += (me?.birthday?.d ? "" : `<div class="muted" style="font-size:12px;margin-top:8px">Chưa đặt ngày sinh. Chọn ngày bên dưới để lưu ngay tại đây.</div>`) + bdayFormHTML(k);
+  } else if (me?.birthday?.d) {
     const left = daysToBday(me.birthday.d, me.birthday.m);
     const s = left === 0 ? "Hôm nay là sinh nhật bạn! 🎉" : `Còn <b>${left} ngày</b> nữa là đến sinh nhật bạn`;
-    html += `<div class="bday-mine"><div>${ico("party")} <b>${fmtBday(me.birthday)}</b> <span class="muted">(${visLabel[me.birthday.vis || "public"]})</span></div><div class="muted" style="font-size:12px;margin-top:2px">${s}</div></div>`;
-  } else {
-    html += `<div class="muted" style="font-size:12px;margin-top:8px">Chưa đặt ngày sinh · <span style="color:#c084fc;cursor:pointer" onclick="showPage('settings')">Thiết lập</span></div>`;
+    html += `<div class="bday-mine"><div>${ico("party")} <b>${fmtBday(me.birthday)}</b> <span class="muted">(${visLabel[me.birthday.vis || "public"]})</span> <span style="color:#c084fc;cursor:pointer;font-size:12px;margin-left:6px" onclick="setBdayEdit(true)">Sửa</span></div><div class="muted" style="font-size:12px;margin-top:2px">${s}</div></div>`;
   }
   const list = friendUsers.filter(u => u.birthday?.d && (u.birthday.vis || "public") !== "private")
     .map(u => ({ u, left: daysToBday(u.birthday.d, u.birthday.m) }))
@@ -3941,8 +4000,9 @@ function bdayHTML(){
 }
 function renderBdays(){
   if (!me) return;
-  ["bdayBoxSide", "bdayBoxHome"].forEach(id => { const el = $(id); if (el) el.innerHTML = bdayHTML(); });
+  ["bdayBoxSide", "bdayBoxHome"].forEach(id => { const el = $(id); if (el) el.innerHTML = bdayHTML(id.slice(7)); });
 }
+window.renderBdays = renderBdays;
 function initBdayForm(){
   const d = $("bdD"), m = $("bdM"); if (!d || !m) return;
   if (!d.options.length) {
@@ -3954,8 +4014,8 @@ function initBdayForm(){
   if ($("bdY")) $("bdY").value = b?.y || "";
   if ($("bdVis")) $("bdVis").value = b?.vis || "public";
 }
-window.saveBirthday = async () => {
-  const d = Number($("bdD")?.value), m = Number($("bdM")?.value), y = Number($("bdY")?.value), vis = $("bdVis")?.value || "public";
+window.saveBirthday = () => doSaveBirthday(Number($("bdD")?.value), Number($("bdM")?.value), Number($("bdY")?.value), $("bdVis")?.value || "public");
+async function doSaveBirthday(d, m, y, vis){
   if (!d || !m) { toast("Chọn đủ ngày và tháng sinh"); return; }
   const chk = new Date(2000, m - 1, d);
   if (chk.getMonth() !== m - 1) { toast("Ngày tháng không hợp lệ"); return; }
@@ -3965,16 +4025,16 @@ window.saveBirthday = async () => {
     await updateDoc(doc(db, "users", me.id), { birthday });
     me.birthday = birthday;
     userCache.set(me.id, { ...(userCache.get(me.id) || {}), id: me.id, birthday });
-    renderBdays(); updateProfileView(); toast("Đã lưu ngày sinh nhật");
+    bdayEdit = false; initBdayForm(); renderBdays(); updateProfileView(); toast("Đã lưu ngày sinh nhật");
     maybeBirthdayGreeting();
   } catch (e) { console.error(e); toast("Lưu thất bại"); }
-};
+}
 window.clearBirthday = async () => {
   try {
     await updateDoc(doc(db, "users", me.id), { birthday: deleteField() });
     me.birthday = null;
     userCache.set(me.id, { ...(userCache.get(me.id) || {}), id: me.id, birthday: null });
-    initBdayForm(); renderBdays(); updateProfileView(); toast("Đã xóa ngày sinh nhật");
+    bdayEdit = false; initBdayForm(); renderBdays(); updateProfileView(); toast("Đã xóa ngày sinh nhật");
   } catch (e) { console.error(e); toast("Xóa thất bại"); }
 };
 function maybeBirthdayGreeting(){
@@ -4086,6 +4146,23 @@ window.toggleWidget = btn => {
   $("mobChips").classList.remove("show"); $("heroMore").setAttribute("aria-expanded", "false");
   $("heroMore").classList.toggle("has", open);
 };
+window.closeWidgets = () => {
+  ["moodBoxHome", "bdayBoxHome", "notesBoxHome"].forEach(x => $(x)?.classList.remove("open"));
+  document.querySelectorAll("#mobChips button").forEach(b => b.classList.remove("on"));
+  $("heroMore")?.classList.remove("has");
+};
+/* nút X đóng cho các thẻ Tâm trạng / Sinh nhật / Memory (tự gắn lại mỗi khi nội dung thẻ được vẽ lại) */
+["moodBoxHome", "bdayBoxHome", "notesBoxHome"].forEach(id => {
+  const el = $(id); if (!el) return;
+  const add = () => {
+    if (el.querySelector(":scope > .w-x")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "w-x"; b.title = "Đóng"; b.setAttribute("aria-label", "Đóng");
+    b.innerHTML = ico("x"); b.onclick = closeWidgets;
+    el.prepend(b);
+  };
+  add(); new MutationObserver(add).observe(el, { childList: true });
+});
 window.toggleHeroMenu = () => {
   const m = $("mobChips"), show = !m.classList.contains("show");
   m.classList.toggle("show", show); $("heroMore").setAttribute("aria-expanded", show);
@@ -5142,10 +5219,13 @@ window.newChatKey = async () => {
 function renderNotifications(){
   const box = $("notificationList");
   if (!notifs.length) { box.innerHTML = `<div class="card empty">Chưa có thông báo</div>`; return; }
-  box.innerHTML = notifs.map(n => `<div class="card ${n.read ? "" : "unread"}" style="${n.read ? "" : "border-color:#8b45ed"}" onclick="readNotif('${n.id}')">
+  box.innerHTML = notifs.map(n => `<div class="card ${n.read ? "" : "unread"}" style="${n.read ? "" : "border-color:#8b45ed"}" onclick="readNotif('${n.id}'${n.postId ? `,'${String(n.postId).replace(/[^\w-]/g, "")}'` : ""})">
     <div style="${n.type === "birthday" ? "font-size:15px;line-height:1.5" : ""}">${escapeHTML(n.text)}</div><div class="muted" style="margin-top:5px">${ago(n.createdAt)}</div></div>`).join("");
 }
-window.readNotif = async id => { try { await updateDoc(doc(db,"notifications",id), { read: true }); } catch {} };
+window.readNotif = async (id, postId) => {
+  try { await updateDoc(doc(db,"notifications",id), { read: true }); } catch {}
+  if (postId && findPost(postId)) openPostView(postId);
+};
 window.markAllRead = async () => {
   try {
     const batch = writeBatch(db);
