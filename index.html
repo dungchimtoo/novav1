@@ -1269,6 +1269,16 @@ body.light .post-text .mention-tag,body.light .post-text .hashtag{color:#2563eb}
 .msg-more>div button .ico{width:15px;height:15px}
 .reaction-picker span{font-size:22px}
 .message-wrapper:has(.msg-more[open]) .msg-tools{display:flex}
+
+/* nova34: ẩn lại nội dung nhạy cảm */
+.sens-hide{display:none;align-items:center;gap:5px;border:1px solid var(--border);background:rgba(20,10,40,.72);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.sens-hide .ico{width:14px;height:14px}
+.sens-wrap.revealed .sens-hide{display:inline-flex}
+.sens-wrap:not(.txt) .sens-hide{position:absolute;top:8px;right:8px;z-index:3}
+.sens-wrap.txt .sens-hide{margin-top:8px;background:var(--input-bg);color:var(--muted)}
+.pm-thumb .sens-hide span{display:none}
+.pm-thumb .sens-hide{padding:5px 7px;top:5px;right:5px}
+body.light .sens-wrap:not(.txt) .sens-hide{background:rgba(255,255,255,.85);color:#4c1d95}
 </style>
 </head>
 
@@ -1355,6 +1365,7 @@ body.light .post-text .mention-tag,body.light .post-text .hashtag{color:#2563eb}
   <!-- Row 6 -->
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
   <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M4 9h16"/><path d="M12 9v6"/><path d="M9 21l3-6 3 6"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.9 17.9A10.1 10.1 0 0112 20c-7 0-11-8-11-8a18.5 18.5 0 015.1-5.9M9.9 4.2A9.1 9.1 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.2 3.2M14.1 14.1a3 3 0 11-4.2-4.2M1 1l22 22"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><path d="M3 9v6M21 9v6"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
@@ -2344,6 +2355,15 @@ window.viewImage = src => { if (!src) return; $("lightboxImg").src = src; $("lig
 window.closeImage = () => { $("lightbox").classList.remove("show"); $("lightboxImg").src = ""; };
 
 document.addEventListener("click", e => {
+  const hb = e.target.closest(".sens-hide");
+  if (hb) {
+    e.stopPropagation(); e.preventDefault();
+    const id = hb.closest("[data-reveal]")?.dataset.reveal; if (!id) return;
+    revealed.delete(id);
+    document.querySelectorAll("[data-reveal]").forEach(x => { if (x.dataset.reveal === id) x.classList.remove("revealed"); });
+    document.querySelectorAll(`[data-trp="${trId(id)}"]`).forEach(x => x.classList.add("tr-hold"));
+    return;
+  }
   const w = e.target.closest("[data-reveal]");
   if (w && !w.classList.contains("revealed")) {
     e.stopPropagation(); e.preventDefault();
@@ -3358,7 +3378,7 @@ function sensWrap(p, inner, cls = ""){
   const note = cls === "txt"
     ? `<div class="sens-note">${ico("alert", "ico-lg")}<div class="sn-t"><b>Nội dung nhạy cảm</b><span>Đã làm mờ để bảo vệ trải nghiệm của bạn</span></div><span class="sn-btn">${ico("eye")} Xem nội dung</span></div>`
     : `<div class="sens-note">${ico("alert", "ico-lg")}<div>Nội dung nhạy cảm</div><div style="font-size:12px;font-weight:normal">Bấm để xem</div></div>`;
-  return `<div class="sens-wrap ${cls} ${revealed.has(p.id) ? "revealed" : ""}" data-reveal="${escapeHTML(p.id)}">${inner}${note}</div>`;
+  return `<div class="sens-wrap ${cls} ${revealed.has(p.id) ? "revealed" : ""}" data-reveal="${escapeHTML(p.id)}">${inner}${note}<button type="button" class="sens-hide" title="Ẩn nội dung nhạy cảm" aria-label="Ẩn nội dung nhạy cảm">${ico("eye-off")}<span> Ẩn lại</span></button></div>`;
 }
 window.reportPost = async id => {
   const p = findPost(id); if (!p) return;
