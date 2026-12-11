@@ -1254,6 +1254,21 @@ body.light .sens-wrap.txt .sens-note{color:#b45309}
 body.light .post-text .mention-tag,body.light .post-text .hashtag{color:#2563eb}
 .hero-t,body.light .hero-t{padding-right:32px}
 .hero-s,body.light .hero-s{font-size:12.5px}
+
+/* nova33: gọn menu chat */
+.chat-head .post-menu>div{min-width:230px}
+.chat-head .post-menu>div .lbl{display:inline}
+.chat-head .post-menu>div button .ico{width:17px;height:17px}
+.chat-head .post-menu summary{font-size:20px;padding:4px 10px;color:var(--text)}
+.msg-line{align-items:center}
+.msg-tools{align-items:center}
+.msg-more summary{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:50%;background:var(--card-bg);border:1px solid var(--border);font-size:12px;letter-spacing:0}
+.msg-more>div{min-width:190px;z-index:30}
+.message-wrapper.me .msg-more>div{right:0;left:auto}
+.message-wrapper.other .msg-more>div{left:0;right:auto}
+.msg-more>div button .ico{width:15px;height:15px}
+.reaction-picker span{font-size:22px}
+.message-wrapper:has(.msg-more[open]) .msg-tools{display:flex}
 </style>
 </head>
 
@@ -1506,11 +1521,13 @@ body.light .post-text .mention-tag,body.light .post-text .hashtag{color:#2563eb}
     <div class="chat-head">
      <div class="chat-title" id="chatTitle">Chưa chọn cuộc trò chuyện</div>
      <div style="display:flex;gap:6px;align-items:center">
-      <button class="secondary" style="padding:6px 10px;font-size:13px" onclick="toggleKeyPanel()" title="Mã cuộc trò chuyện"><svg class="ico"><use href="#i-key"/></svg><span class="lbl"> Mã</span></button>
-      <button class="secondary" style="padding:6px 10px;font-size:13px" onclick="openBgModal()" title="Đổi nền cuộc trò chuyện"><svg class="ico"><use href="#i-palette"/></svg><span class="lbl"> Nền</span></button>
-      <button id="lockBtn" class="secondary" style="padding:6px 10px;font-size:13px;color:var(--danger);border-color:var(--danger);" title="Khóa / Mở khóa cuộc trò chuyện"><svg class="ico"><use href="#i-lock"/></svg><span class="lbl"> Khóa lại</span></button>
-      <button class="secondary" style="padding:6px 10px;font-size:13px" onclick="clearChatMessages()" title="Xóa tất cả tin nhắn (giữ bạn bè)"><svg class="ico"><use href="#i-trash"/></svg><span class="lbl"> Xóa</span></button>
-      <details class="cm-menu post-menu" id="chatMore" style="display:none"><summary aria-label="Thêm">•••</summary><div><button class="danger" onclick="blockChatPeer()"><svg class="ico"><use href="#i-x"/></svg> Chặn người này</button></div></details>
+      <details class="cm-menu post-menu" id="chatMenu"><summary aria-label="Tùy chọn chat">•••</summary><div>
+       <button onclick="toggleKeyPanel()"><svg class="ico"><use href="#i-key"/></svg> Mã cuộc trò chuyện</button>
+       <button onclick="openBgModal()"><svg class="ico"><use href="#i-palette"/></svg> Đổi nền</button>
+       <button id="lockBtn" title="Khóa / Mở khóa cuộc trò chuyện"><svg class="ico"><use href="#i-lock"/></svg><span class="lbl"> Khóa lại</span></button>
+       <button class="danger" onclick="clearChatMessages()"><svg class="ico"><use href="#i-trash"/></svg> Xóa tất cả tin nhắn</button>
+       <button class="danger" id="chatMore" style="display:none" onclick="blockChatPeer()"><svg class="ico"><use href="#i-x"/></svg> Chặn người này</button>
+      </div></details>
      </div>
     </div>
     <div id="keyPanel" class="chat-key">
@@ -2113,8 +2130,8 @@ const floatOpen = new Set();
 const userCache = new Map();
 const decCache = new Map();
 const openComments = new Set();
-const EMOJIS = ["😂","👍","😡","❤️","😢"];
-const EMOJI_LABEL = { "😂": "Vui", "👍": "Like", "😡": "Phẫn nộ", "❤️": "Tim", "😢": "Buồn" };
+const EMOJIS = ["😂","👍","😡","❤️","😢","😮"];
+const EMOJI_LABEL = { "😂": "Vui", "👍": "Like", "😡": "Phẫn nộ", "❤️": "Tim", "😢": "Buồn", "😮": "Wow" };
 const REACT_OK = [...EMOJIS, "🔥", "🎉"];
 
 /* ---- Bài chia sẻ: lưu bản sao bài gốc (kể cả bài cũ ngoài 100 bài mới nhất) ---- */
@@ -5579,9 +5596,8 @@ async function renderMessages(stick = false){
       `<span class="chip ${rx[me.id] === e ? "mine" : ""}" onclick="reactMessage('${sid(m.id)}','${e}')">${e}${n > 1 ? " " + n : ""}</span>`).join("");
     const orig = m.replyTo ? rowCache.get(m.replyTo) : null;
     const quote = m.replyTo && !m.isRecalled ? `<div class="reply-quote" onclick="jumpToMsg('${sid(m.replyTo)}')"><b>${escapeHTML(orig ? (orig.mine ? "Bạn" : orig.name || "Người dùng") : "Tin nhắn gốc")}</b><span>${escapeHTML(orig ? msgSnippet(orig.text, orig.m) : "Không còn trong khung chat")}</span></div>` : "";
-    const tools = `${m.isRecalled ? "" : `<button class="tool-btn" onclick="togglePicker(this)">${ico("smile")}</button><button class="tool-btn" title="Trả lời" onclick="startReply('${sid(m.id)}')">${ico("reply")}</button>`}
-      ${mine && !m.isRecalled ? `<button class="tool-btn" title="Thu hồi" onclick="recallMessage('${sid(m.id)}')">${ico("undo")}</button>` : ""}
-      <button class="tool-btn" title="Xóa tin nhắn này (chỉ phía tôi)" onclick="deleteMessageForMe('${sid(m.id)}')">${ico("trash")}</button>`;
+    const more = (mine && !m.isRecalled) || true ? `<details class="cm-menu post-menu msg-more"><summary aria-label="Thêm">•••</summary><div>${mine && !m.isRecalled ? `<button onclick="recallMessage('${sid(m.id)}')">${ico("undo")} Thu hồi với mọi người</button>` : ""}<button class="danger" onclick="deleteMessageForMe('${sid(m.id)}')">${ico("trash")} Xóa phía tôi</button></div></details>` : "";
+    const tools = `${m.isRecalled ? "" : `<button class="tool-btn" title="Cảm xúc" onclick="togglePicker(this)">${ico("smile")}</button><button class="tool-btn" title="Trả lời" onclick="startReply('${sid(m.id)}')">${ico("reply")}</button>`}${more}`;
     const body = isImg ? `<img src="${escapeHTML(text)}" alt="Ảnh" data-zoom="1" style="max-width:100%;max-height:260px;border-radius:10px;display:block;cursor:pointer">` : fmtMsg(text);
     const bubbleStyle = isImg ? "padding:4px" : "";
     return `${sep}<div class="message-wrapper ${mine ? "me" : "other"}" data-mid="${escapeHTML(sid(m.id))}">
@@ -5597,6 +5613,10 @@ async function renderMessages(stick = false){
   if (currentPage === "chat") markRead(c.id, msgDocs);
 }
 
+document.addEventListener("click", e => {
+  const inBtn = e.target.closest(".post-menu>div button");
+  document.querySelectorAll("details.post-menu[open]").forEach(d => { if (inBtn ? d.contains(inBtn) : !d.contains(e.target)) d.open = false; });
+});
 window.togglePicker = btn => {
   const wrap = btn.closest(".message-wrapper"); const open = wrap.classList.contains("open");
   document.querySelectorAll(".message-wrapper.open").forEach(w => w.classList.remove("open"));
@@ -6618,7 +6638,7 @@ function renderKeyPanel(c, key, ok, isOwner){
     lb.innerHTML = `${ico(ok ? "lock" : "unlock")}<span class="lbl"> ${ok ? "Khóa lại" : "Mở khóa"}</span>`;
     lb.onclick = () => (ok ? window.lockChat() : window.focusUnlock());
     lb.style.color = ok ? "var(--danger)" : "";
-    lb.style.borderColor = ok ? "var(--danger)" : "";
+    lb.style.borderColor = "";
   }
   document.querySelector("#chat .chat-box")?.classList.toggle("is-locked", !!c && !ok);
   if (c && !ok) $("keyPanel").classList.remove("open");
