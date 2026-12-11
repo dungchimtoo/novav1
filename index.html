@@ -1961,7 +1961,7 @@ body.light .sens-wrap:not(.txt) .sens-hide{background:rgba(255,255,255,.85);colo
 </div>
 
 <nav class="bottom-nav">
- <button class="nav-btn active" data-page="home" onclick="refreshFeed()"><svg class="ico"><use href="#i-home"/></svg>Feed</button>
+ <button class="nav-btn active" data-page="home" onclick="navFeed()"><svg class="ico"><use href="#i-home"/></svg>Feed</button>
  <button class="nav-btn" data-page="chat" onclick="showPage('chat')"><svg class="ico"><use href="#i-comment"/></svg>Chat<span id="chatDot" class="dot nav-badge"></span></button>
  <button class="nav-plus" onclick="composeNow()" title="Tạo bài viết"><svg class="ico" style="width:26px;height:26px;stroke-width:2.4"><use href="#i-plus"/></svg></button>
  <button class="nav-btn" data-page="friends" onclick="showPage('friends')"><svg class="ico"><use href="#i-users"/></svg>Friends<span id="friendDot" class="dot nav-badge"></span></button>
@@ -2543,6 +2543,8 @@ window.deleteMyAccount = async () => {
   }
 };
 
+let homeScroll = 0;
+window.navFeed = () => { if (currentPage === "home") refreshFeed(); else showPage("home"); };
 window.refreshFeed = async () => {
   if (!me) return;
   showPage("home");
@@ -2550,6 +2552,7 @@ window.refreshFeed = async () => {
   try {
     const s = await getDocs(query(collection(db,"posts"), orderBy("createdAt","desc"), limit(100)));
     posts = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    feedScoreCache.clear(); seenBase = new Set(seenNow);
     renderFeed(); updateProfileView();
     toast("Đã tải bài viết mới nhất");
   } catch (e) { console.error(e); toast("Không tải lại được bảng tin"); }
@@ -3029,6 +3032,7 @@ window.sendFloatImage = async input => {
 
 window.showPage = page => {
   const changed = currentPage !== page;
+  if (currentPage === "home" && page !== "home") homeScroll = window.scrollY;
   if (page === "search" && currentPage !== "search") searchPrev = currentPage;
   currentPage = page;
   if (page === "games") closeGame(true); else if (curGame) closeGame();
@@ -3047,7 +3051,7 @@ window.showPage = page => {
   if (page === "a11y") renderA11y();
   if (page === "settings") { renderVibBtn(); renderDevNotifBtn(); initTrLang(); renderBlocked(); initBdayForm(); $("newName").value = me?.name || ""; $("newHandle").value = me?.handle || ""; $("myNidLine").textContent = me?.nid ? "NOVA ID của bạn: " + me.nid + " (cố định)" : ""; }
   if (page === "search") searchEverything();
-  if (changed) window.scrollTo(0,0);
+  if (changed) window.scrollTo(0, page === "home" ? homeScroll : 0);
 };
 
 function genPostCode(){
