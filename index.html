@@ -1180,6 +1180,80 @@ body.light .fr-info .item-sub .on{color:#16a34a}
 .chat-head .post-menu>div{right:0}
 .chat-head .post-menu>div button,.fr-card .post-menu>div button,#upActions .post-menu>div button{flex-wrap:nowrap;white-space:nowrap}
 .chat-head .post-menu summary{padding:6px 8px}
+/* nova30 */
+.pc-p{right:7px;bottom:6px;display:inline-flex}
+.poll{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.poll-opt{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;background:var(--input-bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px;color:var(--text);font-size:14px;cursor:pointer}
+.poll-opt.on{border-color:var(--purple)}
+.poll-bar{position:absolute;left:0;top:0;bottom:0;background:rgba(155,77,255,.22);transition:width .3s;z-index:0}
+.poll-t,.poll-n{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px}
+.poll-n{font-size:12px;color:var(--muted);flex:none}
+.poll-foot{font-size:12px;color:var(--muted)}
+.poll-edit{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.poll-add{background:none;border:0;color:var(--purple);font-size:13px;text-align:left;cursor:pointer;padding:2px 0}
+#pollToggle.on{border-color:var(--purple);color:var(--purple)}
+.reaction-picker span[title]{cursor:pointer}
+body.light .poll-opt{background:#fff}
+/* nova31 */
+.reply-bar{display:flex;align-items:center;gap:8px;margin:0 10px;padding:8px 10px;border-left:3px solid var(--purple);background:var(--input-bg);border-radius:10px 10px 0 0;font-size:12.5px}
+.reply-bar .rb-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.reply-bar b{color:var(--purple);font-weight:600}
+.reply-bar span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reply-bar button{background:none;border:0;color:var(--muted);cursor:pointer;padding:2px}
+.reply-quote{border-left:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);border-radius:8px;padding:4px 8px;margin-bottom:5px;font-size:12px;cursor:pointer;display:flex;flex-direction:column;max-width:240px}
+.reply-quote b{font-weight:600;opacity:.95}
+.reply-quote span{opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.message.other .reply-quote{border-left-color:var(--purple);background:rgba(155,77,255,.12)}
+.message-wrapper.flash .message{animation:msgflash 1.2s ease}
+@keyframes msgflash{0%,60%{box-shadow:0 0 0 3px rgba(155,77,255,.7)}100%{box-shadow:0 0 0 0 rgba(155,77,255,0)}}
+/* nova32: giao diện feed mới */
+.hero,body.light .hero{padding:4px 2px 2px;margin-bottom:6px;border:0;background:none;box-shadow:none;border-radius:0}
+.hero-t,body.light .hero-t{font-size:15px;font-weight:700;display:flex;gap:6px;align-items:baseline;white-space:nowrap;overflow:hidden;padding-right:44px;color:var(--text)}
+.hero-s,body.light .hero-s{font-size:13px;font-weight:400;color:var(--muted);margin:0;overflow:hidden;text-overflow:ellipsis}
+.hero-more,.hero-more.has{top:-2px;right:-4px;width:34px;height:34px;border:0;background:none;color:var(--muted)}
+body.light .hero-more{color:#6b5b95}
+.hero-more.has{color:var(--purple)}
+.hero-wrap .mob-chips{top:34px;right:0}
+.qs-bar{display:flex;align-items:center;gap:2px;margin:6px 0 10px;padding:5px 6px 5px 16px;border:1px solid var(--border);border-radius:999px;background:var(--card,rgba(255,255,255,.04))}
+.qs-input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:14.5px;padding:8px 0;margin:0}
+.qs-input::placeholder{color:var(--muted)}
+.qs-ic{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.qs-ic.on{color:var(--purple)}
+.qs-ic .ico{width:20px;height:20px}
+.qs-send{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:linear-gradient(135deg,#9d4edd,#6d3df0);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin-left:2px}
+.qs-send .ico{width:18px;height:18px}
+body.light .qs-bar{background:#fff}
+.st-item{width:78px}
+.st-ring{width:66px;height:66px}
+.st-name{color:var(--text);font-size:12.5px;font-weight:600}
+.st-sub{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+.st-emo{display:none}
+.st-on{position:absolute;right:1px;bottom:1px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2.5px solid var(--bg,#0b0618);z-index:2}
+.post-mid{display:flex;gap:12px;align-items:flex-start;margin-top:4px}
+.pm-text{flex:1;min-width:0}
+.pm-thumb{flex:0 0 92px;width:92px;height:92px;border-radius:14px;overflow:hidden;margin-top:6px}
+.pm-thumb .sens-wrap{margin:0;height:100%;border-radius:14px}
+.pm-thumb img,.pm-thumb .post-image{width:100%;height:100%;max-height:none;object-fit:cover;margin:0;border-radius:0;cursor:pointer;display:block}
+.pm-thumb .sens-note div{display:none}
+.sens-wrap.txt{min-height:0;padding:12px;background:rgba(255,179,71,.09);border:1px solid rgba(255,179,71,.45);border-radius:14px}
+.sens-wrap.txt:not(.revealed) .post-text{display:none}
+.sens-wrap.txt .sens-note{position:static;inset:auto;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:10px;text-align:left;color:#ffb454;text-shadow:none;padding:0;font-weight:400}
+body.light .sens-wrap.txt .sens-note{color:#b45309}
+.sn-t{display:flex;flex-direction:column;flex:1;min-width:150px}
+.sn-t b{font-size:14px;font-weight:700}
+.sn-t span{font-size:12px;color:var(--muted);font-weight:400}
+.sn-btn{display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border-radius:10px;background:var(--input-bg);border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:600}
+.nav-badge{top:4px;right:calc(50% - 24px);width:auto;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#a855f7;color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--bg,#0b0618);line-height:1}
+.nav-badge.show{display:flex}
+.nav-btn[data-page="chat"].unread::after{display:none}
+.nav-av{width:26px;height:26px;border-radius:50%;overflow:hidden;border:2px solid currentColor;display:block;flex:none}
+.nav-av img{width:100%;height:100%;object-fit:cover;display:block}
+.nav-btn.has-av>svg{display:none}
+.post-text .mention-tag,.post-text .hashtag{background:none;padding:0;border-radius:0;color:#5aa9ff;font-weight:500}
+.post-text .mention-tag:hover{background:none}
+body.light .post-text .mention-tag,body.light .post-text .hashtag{color:#2563eb}
+.hero-t,body.light .hero-t{padding-right:32px}
+.hero-s,body.light .hero-s{font-size:12.5px}
 </style>
 </head>
 
@@ -1256,6 +1330,7 @@ body.light .fr-info .item-sub .on{color:#16a34a}
   <symbol id="i-arrow-down" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></symbol>
   <symbol id="i-chevron-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
   <symbol id="i-chevron-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></symbol>
   <symbol id="i-undo" viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
@@ -1375,7 +1450,7 @@ body.light .fr-info .item-sub .on{color:#16a34a}
 
   <section id="home" class="page active">
    <div class="hero-wrap">
-   <div class="hero"><div class="hero-t">Chào <span id="heroName">bạn</span></div><div class="hero-s">Khám phá thế giới cùng NOVA</div></div>
+   <div class="hero"><div class="hero-t">Chào <span id="heroName">bạn</span><span class="hero-s">• Khám phá thế giới cùng NOVA</span></div></div>
    <button class="hero-more" id="heroMore" onclick="toggleHeroMenu()" aria-label="Tâm trạng, Sinh nhật, Memory" aria-expanded="false" title="Tiện ích"><svg class="ico"><use href="#i-grid"/></svg></button>
    <div class="mob-chips" id="mobChips">
     <button data-w="moodBoxHome" onclick="toggleWidget(this)"><svg class="ico"><use href="#i-comment"/></svg> Tâm trạng</button>
@@ -1386,6 +1461,13 @@ body.light .fr-info .item-sub .on{color:#16a34a}
    <div class="card" id="moodBoxHome"></div>
    <div class="card" id="bdayBoxHome"></div>
    <div class="card" id="notesBoxHome"></div>
+   <div class="qs-bar" id="qsBar">
+    <input id="qsText" class="qs-input" placeholder="Chia sẻ nhanh..." maxlength="2000" autocomplete="off" onkeydown="if(event.key==='Enter')qsSend()">
+    <button type="button" class="qs-ic" onclick="qsCamera()" title="Thêm ảnh" aria-label="Thêm ảnh"><svg class="ico"><use href="#i-camera"/></svg></button>
+    <button type="button" class="qs-ic" id="qsAnon" onclick="qsToggleAnon()" title="Ẩn danh" aria-label="Ẩn danh"><svg class="ico"><use href="#i-mask"/></svg></button>
+    <button type="button" class="qs-ic" id="qsPriv" onclick="qsCyclePrivacy()" title="Quyền xem" aria-label="Quyền xem"><svg class="ico"><use href="#i-globe"/></svg></button>
+    <button type="button" class="qs-send" onclick="qsSend()" title="Đăng" aria-label="Đăng"><svg class="ico"><use href="#i-send"/></svg></button>
+   </div>
    <div class="story-row" id="storyRow"></div>
    <div class="feed-tabs" id="feedTabs">
     <button class="on" data-f="foryou" onclick="setFeedMode('foryou')">Dành cho bạn</button>
@@ -1444,6 +1526,7 @@ body.light .fr-info .item-sub .on{color:#16a34a}
     <div class="chat-window" id="chatWindow"><div id="messages"></div></div>
 
     <div id="emojiPanelMain" class="emoji-panel"></div>
+    <div id="replyBar" class="reply-bar" style="display:none"></div>
     <div class="chat-input main-input">
      <button class="ci-btn" onclick="document.getElementById('chatImageFile').click()" title="Gửi ảnh từ thư viện" aria-label="Gửi ảnh từ thư viện"><svg class="ico"><use href="#i-plus"/></svg></button>
      <button class="ci-btn" onclick="document.getElementById('chatCameraFile').click()" title="Chụp ảnh" aria-label="Chụp ảnh"><svg class="ico"><use href="#i-camera"/></svg></button>
@@ -1608,6 +1691,10 @@ body.light .fr-info .item-sub .on{color:#16a34a}
     <div class="set-row">
      <div><div class="set-label"><svg class="ico"><use href="#i-smartphone"/></svg> Rung khi có thông báo mới</div><div class="set-sub">Rung điện thoại + chuông báo lắc khi đang mở NOVA (chỉ Android/Chrome hỗ trợ rung)</div></div>
      <button class="secondary" onclick="toggleVibrate()" id="vibBtn">Đang bật</button>
+    </div>
+    <div class="set-row">
+     <div><div class="set-label"><svg class="ico"><use href="#i-bell"/></svg> Thông báo trên thiết bị</div><div class="set-sub">Hiện thông báo của trình duyệt (tin nhắn, lời mời, được tag) khi bạn đang ở tab khác. Chỉ nhận được khi NOVA còn mở trong nền, đóng hẳn tab thì không có.</div></div>
+     <button class="secondary" onclick="toggleDevNotif()" id="devNotifBtn">Đang tắt</button>
     </div>
     <div class="set-row">
      <div><div class="set-label"><svg class="ico"><use href="#i-moon"/></svg> Chế độ màu</div><div class="set-sub">Chuyển qua lại giữa nền tối và nền sáng</div></div>
@@ -1840,9 +1927,9 @@ body.light .fr-info .item-sub .on{color:#16a34a}
 
 <nav class="bottom-nav">
  <button class="nav-btn active" data-page="home" onclick="refreshFeed()"><svg class="ico"><use href="#i-home"/></svg>Feed</button>
- <button class="nav-btn" data-page="chat" onclick="showPage('chat')"><svg class="ico"><use href="#i-comment"/></svg>Chat</button>
+ <button class="nav-btn" data-page="chat" onclick="showPage('chat')"><svg class="ico"><use href="#i-comment"/></svg>Chat<span id="chatDot" class="dot nav-badge"></span></button>
  <button class="nav-plus" onclick="composeNow()" title="Tạo bài viết"><svg class="ico" style="width:26px;height:26px;stroke-width:2.4"><use href="#i-plus"/></svg></button>
- <button class="nav-btn" data-page="friends" onclick="showPage('friends')"><svg class="ico"><use href="#i-users"/></svg>Friends<span id="friendDot" class="dot"></span></button>
+ <button class="nav-btn" data-page="friends" onclick="showPage('friends')"><svg class="ico"><use href="#i-users"/></svg>Friends<span id="friendDot" class="dot nav-badge"></span></button>
  <button class="nav-btn" data-page="profile" onclick="showPage('profile')"><svg class="ico"><use href="#i-user"/></svg>Me</button>
 </nav>
 
@@ -1861,6 +1948,15 @@ body.light .fr-info .item-sub .on{color:#16a34a}
       <div id="postImageGrid" style="display:grid;grid-template-columns:repeat(4, 1fr);gap:8px;"></div>
     </div>
 
+    <div id="pollBox" style="display:none">
+     <div class="poll-edit">
+      <input class="input" id="pollOpt0" maxlength="60" placeholder="Lựa chọn 1">
+      <input class="input" id="pollOpt1" maxlength="60" placeholder="Lựa chọn 2">
+      <input class="input" id="pollOpt2" maxlength="60" placeholder="Lựa chọn 3 (không bắt buộc)" style="display:none">
+      <input class="input" id="pollOpt3" maxlength="60" placeholder="Lựa chọn 4 (không bắt buộc)" style="display:none">
+      <button type="button" class="poll-add" id="pollAdd" onclick="addPollOpt()">+ Thêm lựa chọn</button>
+     </div>
+    </div>
     <div class="post-opts" id="postOpts">
      <div class="opt-row">
       <span class="opt-label">Chế độ đăng</span>
@@ -1884,6 +1980,7 @@ body.light .fr-info .item-sub .on{color:#16a34a}
     </div>
     <div class="row" style="margin-top:12px;gap:8px;">
      <button class="secondary" style="padding:8px 12px;font-size:14px" onclick="document.getElementById('postImageFile').click()" title="Đính kèm ảnh (tối đa 8)"><svg class="ico"><use href="#i-camera"/></svg> Ảnh</button>
+     <button class="secondary" id="pollToggle" style="padding:8px 12px;font-size:14px" onclick="togglePollBox()" title="Thêm bình chọn"><svg class="ico"><use href="#i-list"/></svg> Bình chọn</button>
      <button class="secondary" id="optToggle" style="padding:8px 12px;font-size:14px;flex:1" onclick="togglePostOpts()" title="Chế độ đăng · Ẩn danh · Nhạy cảm"><svg class="ico"><use href="#i-settings"/></svg> <span id="optSummary"></span></button>
      <button class="primary" id="postBtn" onclick="createPost()">Đăng</button>
     </div>
@@ -2016,7 +2113,9 @@ const floatOpen = new Set();
 const userCache = new Map();
 const decCache = new Map();
 const openComments = new Set();
-const EMOJIS = ["❤️","👍","😂","😢","🔥","🎉"];
+const EMOJIS = ["😂","👍","😡","❤️","😢"];
+const EMOJI_LABEL = { "😂": "Vui", "👍": "Like", "😡": "Phẫn nộ", "❤️": "Tim", "😢": "Buồn" };
+const REACT_OK = [...EMOJIS, "🔥", "🎉"];
 
 /* ---- Bài chia sẻ: lưu bản sao bài gốc (kể cả bài cũ ngoài 100 bài mới nhất) ---- */
 const extraPosts = new Map();
@@ -2539,7 +2638,7 @@ onAuthStateChanged(auth, async user => {
   } else {
     if (isSignInWithEmailLink(auth, location.href)) { setTimeout(() => signInViaResetLink(), 300); }
     me = null; currentChat = null; localKeys = {}; viewingUid = null; currentPage = "home";
-    friendMoods = []; notifsReady = false; notes = []; friendUsers = []; closeGame(); userCache.clear(); decCache.clear(); openComments.clear(); extraPosts.clear();
+    friendMoods = []; chatsReady = false; notifsReady = false; notes = []; friendUsers = []; closeGame(); userCache.clear(); decCache.clear(); openComments.clear(); extraPosts.clear();
     $("app").style.display = "none";
     $("auth").style.display = "flex";
     showLogin();
@@ -2555,12 +2654,12 @@ function listen(q, cb){
 function stopListeners(){
   unsubs.forEach(u => u()); unsubs = [];
   if (msgUnsub) { msgUnsub(); msgUnsub = null; }
-  blocksIn = new Set(); notifsReady = false; posts = []; incoming = []; outgoing = []; friendships = []; chats = []; notifs = []; myShares = [];
+  blocksIn = new Set(); shareCounts.clear(); chatsReady = false; notifsReady = false; posts = []; incoming = []; outgoing = []; friendships = []; chats = []; notifs = []; myShares = [];
 }
 function startListeners(){
   listen(query(collection(db,"posts"), orderBy("createdAt","desc"), limit(100)), s => {
     posts = s.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderFeed(); updateProfileView();
+    renderFeed(); updateProfileView(); loadShareCounts();
     if (pvPostId) renderPostView();
     if (currentPage === "profile") { renderMyPosts(); renderMyComments(); renderMyShares(); if ($("profileColPhotos")?.style.display === "block") renderMyPhotos(); }
     if (currentPage === "userProfile" && viewingUid) { renderUserPosts(viewingUid); renderUserShares(viewingUid); }
@@ -2568,7 +2667,7 @@ function startListeners(){
   });
   listen(query(collection(db,"friendRequests"), where("to","==",me.id)), s => {
     incoming = s.docs.map(d => ({ id: d.id, ...d.data() }));
-    $("friendDot").classList.toggle("show", incoming.length > 0);
+    { const n = incoming.filter(r => !isBlocked(r.from)).length; $("friendDot").textContent = n > 9 ? "9+" : n; $("friendDot").classList.toggle("show", n > 0); }
     renderRequests();
   });
   listen(query(collection(db,"friendRequests"), where("from","==",me.id)), s => {
@@ -2582,8 +2681,16 @@ function startListeners(){
     if (currentPage === "userProfile" && viewingUid) { renderUserPosts(viewingUid); renderUserShares(viewingUid); }
   });
   listen(query(collection(db,"chats"), where("members","array-contains",me.id)), async s => {
+    const prevAt = new Map(chats.map(c => [c.id, sortKey(c.lastAt)]));
     chats = s.docs.map(d => ({ id: d.id, ...d.data() }));
     chats.sort((a,b) => sortKey(b.lastAt) - sortKey(a.lastAt));
+    if (chatsReady) chats.forEach(async c => {
+      if (!prevAt.has(c.id) || sortKey(c.lastAt) <= prevAt.get(c.id) || !c.lastSender || c.lastSender === me.id || isBlocked(c.lastSender)) return;
+      if (c.id === currentChat && !document.hidden) return;
+      let who = c.type === "group" ? (c.name || "Nhóm") : (await getUser(c.lastSender)).name;
+      deviceNotify("Tin nhắn mới", `${who} vừa nhắn cho bạn`, "chat_" + c.id);
+    });
+    chatsReady = true;
     if (currentChat && !chats.find(c => c.id === currentChat)) { currentChat = null; detachMessages(); }
     await autoUnlockAll();
     await renderChatTabs(); renderGroups(); updateProfileView(); renderSidebars();
@@ -2813,7 +2920,7 @@ function renderFloat(stick){
       ? `<img src="${escapeHTML(t)}" alt="Ảnh" data-zoom="1" style="max-width:100%;border-radius:8px;display:block;cursor:pointer">`
       : fmtMsg(t);
     const rx = m.reactions || {}, counts = {};
-    Object.values(rx).filter(e => EMOJIS.includes(e)).forEach(e => counts[e] = (counts[e] || 0) + 1);
+    Object.values(rx).filter(e => REACT_OK.includes(e)).forEach(e => counts[e] = (counts[e] || 0) + 1);
     const chips = Object.entries(counts).map(([e, n]) =>
       `<span class="chip ${rx[me.id] === e ? "mine" : ""}" onclick="reactFloat('${sid(m.id)}','${e}')">${e}${n > 1 ? " " + n : ""}</span>`).join("");
     return `<div style="display:flex;flex-direction:column;align-items:${mine ? "flex-end" : "flex-start"};margin-bottom:6px">
@@ -2822,7 +2929,7 @@ function renderFloat(stick){
         ${m.isRecalled ? "" : `<button class="tool-btn" onclick="toggleFloatPicker('${sid(m.id)}')">${ico("smile")}</button>`}
         <button class="tool-btn" title="Xóa tin nhắn này (chỉ phía tôi)" onclick="deleteMessageForMe('${sid(m.id)}', true)">${ico("trash")}</button>
       </div>
-      ${floatOpen.has(m.id) ? `<div class="reaction-picker" style="display:flex;margin-top:3px">${EMOJIS.map(e => `<span onclick="reactFloat('${sid(m.id)}','${e}')">${e}</span>`).join("")}</div>` : ""}
+      ${floatOpen.has(m.id) ? `<div class="reaction-picker" style="display:flex;margin-top:3px">${EMOJIS.map(e => `<span title="${EMOJI_LABEL[e]}" aria-label="${EMOJI_LABEL[e]}" onclick="reactFloat('${sid(m.id)}','${e}')">${e}</span>`).join("")}</div>` : ""}
       ${chips ? `<div class="reactions">${chips}</div>` : ""}
     </div>`;
   }).join("");
@@ -2855,7 +2962,7 @@ window.sendFloatMessage = async () => {
   try {
     const enc = await encrypt(text, key);
     await addDoc(collection(db, "chats", activeFloatChatId, "messages"), { sender: me.id, cipher: enc.cipher, iv: enc.iv, reactions: {}, isRecalled: false, createdAt: serverTimestamp() });
-    await updateDoc(doc(db, "chats", activeFloatChatId), { lastAt: serverTimestamp() });
+    await updateDoc(doc(db, "chats", activeFloatChatId), { lastAt: serverTimestamp(), lastSender: me.id });
   } catch (e) { console.error(e); input.value = text; toast("Gửi thất bại"); }
 };
 
@@ -2871,7 +2978,7 @@ window.sendFloatImage = async input => {
   try {
     const enc = await encrypt(await resizeImage(file, 640, false), key);
     await addDoc(collection(db, "chats", activeFloatChatId, "messages"), { sender: me.id, cipher: enc.cipher, iv: enc.iv, reactions: {}, isRecalled: false, createdAt: serverTimestamp() });
-    await updateDoc(doc(db, "chats", activeFloatChatId), { lastAt: serverTimestamp() });
+    await updateDoc(doc(db, "chats", activeFloatChatId), { lastAt: serverTimestamp(), lastSender: me.id });
     toast("Đã gửi ảnh");
   } catch (e) { console.error(e); toast("Gửi ảnh thất bại"); }
 };
@@ -2894,7 +3001,7 @@ window.showPage = page => {
   if (me) updateChatDot();
   document.body.classList.toggle("on-profile", page === "profile" || page === "userProfile");
   if (page === "a11y") renderA11y();
-  if (page === "settings") { renderVibBtn(); initTrLang(); renderBlocked(); initBdayForm(); $("newName").value = me?.name || ""; $("newHandle").value = me?.handle || ""; $("myNidLine").textContent = me?.nid ? "NOVA ID của bạn: " + me.nid + " (cố định)" : ""; }
+  if (page === "settings") { renderVibBtn(); renderDevNotifBtn(); initTrLang(); renderBlocked(); initBdayForm(); $("newName").value = me?.name || ""; $("newHandle").value = me?.handle || ""; $("myNidLine").textContent = me?.nid ? "NOVA ID của bạn: " + me.nid + " (cố định)" : ""; }
   if (page === "search") searchEverything();
   if (changed) window.scrollTo(0,0);
 };
@@ -3104,6 +3211,66 @@ function initTrLang(){
   el.value = tgtLang();
 }
 
+const PRIV_ORDER = ["PUBLIC", "FRIENDS", "ONLY_ME"], PRIV_NAME = { PUBLIC: "Công khai", FRIENDS: "Bạn bè", ONLY_ME: "Chỉ mình tôi" };
+function syncQuick(){
+  const pv = $("postPrivacy")?.value || "PUBLIC", an = !!$("postAnonymous")?.checked;
+  const p = $("qsPriv"), a = $("qsAnon"); if (!p || !a) return;
+  p.innerHTML = ico({ FRIENDS: "users", ONLY_ME: "lock" }[pv] || "globe"); p.title = "Quyền xem: " + PRIV_NAME[pv];
+  a.classList.toggle("on", an); a.title = an ? "Đang đăng ẩn danh" : "Đang đăng hiện tên";
+}
+window.qsCyclePrivacy = () => {
+  const cur = $("postPrivacy").value || "PUBLIC", next = PRIV_ORDER[(PRIV_ORDER.indexOf(cur) + 1) % 3];
+  document.querySelector(`#privacySeg button[data-v="${next}"]`)?.click();
+  syncQuick(); toast("Quyền xem: " + PRIV_NAME[next]);
+};
+window.qsToggleAnon = () => { $("postAnonymous").click(); syncQuick(); toast($("postAnonymous").checked ? "Đăng ẩn danh: BẬT" : "Đăng ẩn danh: TẮT (hiện tên)"); };
+window.qsCamera = () => { const t = $("qsText").value; if (t.trim()) $("postText").value = t; composeNow(); $("postImageFile").click(); };
+window.qsSend = async () => {
+  const t = $("qsText").value.trim();
+  if (!t && !currentPostImages.length) { composeNow(); return; }
+  if (t) $("postText").value = t;
+  await createPost();
+};
+window.togglePollBox = () => {
+  const b = $("pollBox"), on = b.style.display === "none";
+  b.style.display = on ? "" : "none";
+  $("pollToggle").classList.toggle("on", on);
+  if (on) $("pollOpt0").focus();
+};
+window.addPollOpt = () => {
+  const next = [2, 3].find(i => $("pollOpt" + i).style.display === "none");
+  if (next === undefined) return;
+  $("pollOpt" + next).style.display = ""; $("pollOpt" + next).focus();
+  if (next === 3) $("pollAdd").style.display = "none";
+};
+function resetPollBox(){
+  [0, 1, 2, 3].forEach(i => { const el = $("pollOpt" + i); el.value = ""; if (i > 1) el.style.display = "none"; });
+  $("pollBox").style.display = "none"; $("pollAdd").style.display = ""; $("pollToggle").classList.remove("on");
+}
+function pollHTML(p){
+  const pl = p.poll; if (!pl || !Array.isArray(pl.options)) return "";
+  const opts = pl.options.slice(0, 4).map(o => String(o)), votes = pl.votes && typeof pl.votes === "object" ? pl.votes : {};
+  const counts = opts.map(() => 0);
+  Object.values(votes).forEach(v => { if (Number.isInteger(v) && counts[v] !== undefined) counts[v]++; });
+  const total = counts.reduce((a, b) => a + b, 0), mine = votes[me.id];
+  return `<div class="poll">` + opts.map((o, i) => {
+    const pct = total ? Math.round(counts[i] * 100 / total) : 0;
+    return `<button type="button" class="poll-opt ${mine === i ? "on" : ""}" onclick="votePoll('${sid(p.id)}',${i})"><span class="poll-bar" style="width:${pct}%"></span><span class="poll-t">${mine === i ? ico("check") + " " : ""}${escapeHTML(o)}</span><span class="poll-n">${pct}%</span></button>`;
+  }).join("") + `<div class="poll-foot">${total} phiếu${mine === undefined ? " · bấm để bình chọn" : " · bấm lại để bỏ phiếu"}</div></div>`;
+}
+window.votePoll = async (id, i) => {
+  const p = findPost(id); if (!p?.poll || !Number.isInteger(i) || i < 0 || i >= (p.poll.options || []).length) return;
+  const cur = p.poll.votes?.[me.id];
+  try { await updateDoc(doc(db, "posts", id), { ["poll.votes." + me.id]: cur === i ? deleteField() : i }); }
+  catch (e) { console.error(e); toast("Không bình chọn được"); }
+};
+window.pinPost = async (id, on) => {
+  try {
+    if (on) for (const o of posts.filter(x => x.userId === me.id && x.pinned && x.id !== id)) await updateDoc(doc(db, "posts", o.id), { pinned: false }).catch(() => {});
+    await updateDoc(doc(db, "posts", id), { pinned: !!on });
+    toast(on ? "Đã ghim lên trang cá nhân" : "Đã bỏ ghim");
+  } catch (e) { console.error(e); toast("Không ghim được"); }
+};
 window.createPost = async () => {
   if (posting) return;
   const text = $("postText").value.trim();
@@ -3133,14 +3300,20 @@ window.createPost = async () => {
       createdAt: serverTimestamp()
     };
     if (currentPostImages.length > 0) postData.images = currentPostImages;
+    if ($("pollBox").style.display !== "none") {
+      const opts = [0, 1, 2, 3].map(i => $("pollOpt" + i).value.trim()).filter(Boolean).slice(0, 4);
+      if (opts.length < 2) { toast("Bình chọn cần ít nhất 2 lựa chọn"); posting = false; $("postBtn").disabled = false; return; }
+      postData.poll = { options: opts, votes: {} };
+    }
 
     const postRef = await addDoc(collection(db,"posts"), postData);
     const who = isAnonymous ? "Một người ẩn danh" : me.name;
     mentionedIds(text).forEach(id => pushNotif(id, `${who} đã nhắc đến bạn trong một bài viết`, postRef.id));
 
-    $("postText").value = ""; try { localStorage.removeItem(draftKey()); } catch {} $("postSensitive").checked = false;
+    $("postText").value = ""; const qs = $("qsText"); if (qs) qs.value = ""; try { localStorage.removeItem(draftKey()); } catch {} $("postSensitive").checked = false;
     currentPostImages = [];
     renderPostImagePreviews();
+    resetPollBox();
     $("mentionDropdown").classList.remove("show");
     const counter = $("postCharCounter"); if (counter) counter.textContent = "0 / 3000 chữ";
     closeCompose();
@@ -3165,8 +3338,10 @@ function badText(t){ if (!t) return false; return BAD_PATTERNS.some(r => r.test(
 function isFlagged(p){ return p.sensitive === true || (p.reports || []).length >= REPORT_LIMIT || badText(p.text); }
 function sensWrap(p, inner, cls = ""){
   if (!isFlagged(p)) return inner;
-  return `<div class="sens-wrap ${cls} ${revealed.has(p.id) ? "revealed" : ""}" data-reveal="${escapeHTML(p.id)}">${inner}
-    <div class="sens-note">${ico("alert", "ico-lg")}<div>Nội dung nhạy cảm</div><div style="font-size:12px;font-weight:normal">Bấm để xem</div></div></div>`;
+  const note = cls === "txt"
+    ? `<div class="sens-note">${ico("alert", "ico-lg")}<div class="sn-t"><b>Nội dung nhạy cảm</b><span>Đã làm mờ để bảo vệ trải nghiệm của bạn</span></div><span class="sn-btn">${ico("eye")} Xem nội dung</span></div>`
+    : `<div class="sens-note">${ico("alert", "ico-lg")}<div>Nội dung nhạy cảm</div><div style="font-size:12px;font-weight:normal">Bấm để xem</div></div>`;
+  return `<div class="sens-wrap ${cls} ${revealed.has(p.id) ? "revealed" : ""}" data-reveal="${escapeHTML(p.id)}">${inner}${note}</div>`;
 }
 window.reportPost = async id => {
   const p = findPost(id); if (!p) return;
@@ -3256,23 +3431,26 @@ function postHTML(p, withActions = true, ctx = "feed"){
   const privacyName = { FRIENDS: "Bạn bè", ONLY_ME: "Chỉ mình tôi" }[privacy] || "Công khai";
   const mineNote = mine ? ` · ${isAnon ? "Ẩn danh" : "Hiện tên"}` : "";
 
+  const imgs = p.images || (p.image ? [p.image] : []);
+  const textBlock = (p.text ? sensWrap(p, `<div class="post-text" data-trt="${escapeHTML(trId(p.id))}">${trTextHTML(p)}</div>`, "txt") : "") + trBar(p) + pollHTML(p);
+  const thumbMode = !!p.text && imgs.length === 1;
   let html = `<div class="card post-card">
     <div class="post-head">
       ${avatar}
       <div class="user-info-area">
         <span class="user" ${(!isAnon && p.userId) ? `data-uid="${escapeHTML(p.userId)}"` : ""}>${displayName}</span>
-        <span class="post-meta">${handle}${toDate(ts).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"})} · ${ago(ts)} · <span class="post-badge" title="${privacyName}" aria-label="${privacyName}">${privacyIcon}</span></span>
+        <span class="post-meta">${handle}${toDate(ts).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"})} · ${ago(ts)} · <span class="post-badge" title="${privacyName}" aria-label="${privacyName}">${privacyIcon}</span>${p.pinned ? ` · <span class="post-badge" title="Đã ghim" aria-label="Đã ghim">${ico("pin")}</span>` : ""}</span>
       </div>
       <details class="cm-menu post-menu"><summary aria-label="Tùy chọn bài viết">•••</summary><div>
         <button data-code="${escapeHTML(p.postCode)}" onclick="copyPostCode(this)">${ico("clipboard")} Copy Post ID<small>${escapeHTML(p.postCode)}</small></button>
+        ${withActions && mine && !isAnon && !p.isShared ? `<button onclick="pinPost('${sid(p.id)}',${p.pinned ? "false" : "true"})">${ico("pin")} ${p.pinned ? "Bỏ ghim khỏi trang cá nhân" : "Ghim lên trang cá nhân"}</button>` : ""}
         ${withActions ? (mine ? `<button class="danger" onclick="deletePost('${sid(p.id)}')">${ico("trash")} Xóa bài</button>`
           : `<button onclick="reportPost('${sid(p.id)}')">${ico("flag")} Báo cáo nhạy cảm</button>`) : ""}
       </div></details>
     </div>
-    ${p.text ? sensWrap(p, `<div class="post-text" data-trt="${escapeHTML(trId(p.id))}">${trTextHTML(p)}</div>`, "txt") : ""}${trBar(p)}`;
+    ${thumbMode ? `<div class="post-mid"><div class="pm-text">${textBlock}</div><div class="pm-thumb">${sensWrap(p, `<img src="${escapeHTML(imgs[0])}" alt="Ảnh bài viết" class="post-image" data-zoom="1" loading="lazy">`)}</div></div>` : textBlock}`;
 
-  const imgs = p.images || (p.image ? [p.image] : []);
-  if (imgs.length > 0) {
+  if (imgs.length > 0 && !thumbMode) {
     let gridStyle = "grid-template-columns: 1fr;";
     if (imgs.length === 2) gridStyle = "grid-template-columns: 1fr 1fr;";
     else if (imgs.length >= 3) gridStyle = "grid-template-columns: repeat(2, 1fr);";
@@ -3291,8 +3469,8 @@ function postHTML(p, withActions = true, ctx = "feed"){
     html += `<div class="actions">
       <button class="action ${liked ? "liked" : ""}" onclick="likePost('${sid(p.id)}')">${ico("heart")} ${likes.length}</button>
       <button class="action" onclick="toggleComments('${sid(p.id)}','${sid(ctx)}')">${ico("comment")} ${comments.length}</button>
-      <button class="action save-btn ${isSaved(p.id) ? "saved" : ""}" data-save="${escapeHTML(p.id)}" aria-pressed="${isSaved(p.id)}" title="Thêm vào ghi chú" onclick="toggleSavePost('${sid(p.id)}')">${ico("bookmark")}</button>
-      <button class="action" onclick="openShare('${sid(p.id)}')">${ico("share")}</button>
+      <button class="action save-btn ${isSaved(p.id) ? "saved" : ""}" data-save="${escapeHTML(p.id)}" aria-pressed="${isSaved(p.id)}" title="Thêm vào ghi chú" onclick="toggleSavePost('${sid(p.id)}')">${ico("bookmark")}${cntTxt((p.saves || []).length)}</button>
+      <button class="action" title="Chia sẻ" onclick="openShare('${sid(p.id)}')">${ico("share")}${cntTxt(shareCounts.get(p.id) || 0)}</button>
     </div>
     
     <div id="comments-${ctx}-${p.id}" class="comments" style="display:${openComments.has(cKey) ? "block" : "none"}">
@@ -3524,6 +3702,7 @@ function updatePostSummary(){
   const pv = $("postPrivacy")?.value || "PUBLIC";
   const pvIco = { PUBLIC: ico("globe"), FRIENDS: ico("users"), ONLY_ME: ico("lock") }[pv] || ico("globe");
   el.innerHTML = `${pvIco} ${($("postAnonymous")?.checked) ? "Ẩn danh" : "Hiện tên"}${$("postSensitive")?.checked ? " " + ico("alert") : ""}`;
+  syncQuick();
 }
 document.addEventListener("click", () => setTimeout(updatePostSummary, 60));
 document.addEventListener("change", updatePostSummary);
@@ -3587,14 +3766,14 @@ window.setPostView = v => {
 function renderMyPosts(){
   if (!me) return;
   const box = $("myPosts"); if (!box) return;
-  const myPostList = posts.filter(p => p.userId === me.id && !p.isShared);
+  const myPostList = posts.filter(p => p.userId === me.id && !p.isShared).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
   if (!myPostList.length) { box.innerHTML = `<p class="muted" style="margin-top:10px">Bạn chưa đăng bài viết nào.</p>`; return; }
   if (myPostView === "list") { box.innerHTML = myPostList.map(p => postHTML(p, true, "me")).join(""); return; }
   box.innerHTML = `<div class="photo-grid">` + myPostList.map(p => {
     const imgs = p.images || (p.image ? [p.image] : []);
     const likes = `<span class="pc-l">${ico("heart")} ${(p.likes || []).length}</span>`;
     const lock = (p.privacy === "ONLY_ME" ? ico("lock") : p.privacy === "FRIENDS" ? ico("users") : "") + (p.sensitive ? ico("alert") : "");
-    const flag = lock ? `<span class="pc-s">${lock}</span>` : "";
+    const flag = (lock ? `<span class="pc-s">${lock}</span>` : "") + (p.pinned ? `<span class="pc-p">${ico("pin")}</span>` : "");
     if (imgs.length) return `<div class="photo-cell" onclick="openPostView('${sid(p.id)}')"><img loading="lazy" src="${escapeHTML(imgs[0])}" alt="">${imgs.length > 1 ? `<span class="pc-n">1/${imgs.length}</span>` : ""}${likes}${flag}</div>`;
     const t = (p.text || "").slice(0, 90);
     return `<div class="photo-cell txt" onclick="openPostView('${sid(p.id)}')"><div class="pc-t">${escapeHTML(t)}${(p.text || "").length > 90 ? "…" : ""}</div>${likes}${flag}</div>`;
@@ -3862,10 +4041,11 @@ function renderStories(){
   const row = $("storyRow"); if (!row || !me) return;
   const mine = activeMood(me.mood), seen = storySeen();
   const list = friendMoods.filter(u => u.id !== me.id);
+  const sub = m => escapeHTML(((m.emoji || "") + " " + (m.text || "")).trim());
   const mineHTML = mine
-    ? `<button class="st-item" onclick="openStory('${escapeHTML(me.id)}')"><div class="st-ring">${avatarHTML(me, "mini-avatar")}<span class="st-emo">${escapeHTML(mine.emoji)}</span></div><div class="st-name">Tin của bạn</div></button>`
+    ? `<button class="st-item" onclick="openStory('${sid(me.id)}')"><div class="st-ring">${avatarHTML(me, "mini-avatar")}</div><div class="st-name">Tin của bạn</div><div class="st-sub">${sub(mine)}</div></button>`
     : `<button class="st-item" onclick="openMoodComposer()"><div class="st-ring add">+</div><div class="st-name">Tâm trạng</div></button>`;
-  row.innerHTML = mineHTML + list.map(u => `<button class="st-item" onclick="openStory('${escapeHTML(u.id)}')"><div class="st-ring ${seen[u.id] === u.mood.at ? "seen" : ""}">${avatarHTML(u, "mini-avatar")}<span class="st-emo">${escapeHTML(u.mood.emoji)}</span></div><div class="st-name">${escapeHTML(u.name || "Bạn bè")}</div></button>`).join("");
+  row.innerHTML = mineHTML + list.map(u => `<button class="st-item" onclick="openStory('${sid(u.id)}')"><div class="st-ring ${seen[u.id] === u.mood.at ? "seen" : ""}">${avatarHTML(u, "mini-avatar")}${isOnline(u) ? '<i class="st-on"></i>' : ""}</div><div class="st-name">${escapeHTML(u.name || "Bạn bè")}</div><div class="st-sub">${sub(u.mood)}</div></button>`).join("");
 }
 window.openMoodComposer = () => {
   const btn = document.querySelector('#mobChips button[data-w="moodBoxHome"]');
@@ -4355,12 +4535,34 @@ function syncSaveBtns(){
     b.classList.toggle("saved", on); b.setAttribute("aria-pressed", on);
   });
 }
+const shareCounts = new Map();
+async function loadShareCounts(force){
+  if (!me) return;
+  const ids = [...new Set([...posts, ...extraPosts.values()].map(p => p.id))];
+  const need = force ? ids : ids.filter(id => !shareCounts.has(id));
+  if (!need.length) return;
+  const fresh = new Map();
+  for (let i = 0; i < need.length; i += 30) {
+    const chunk = need.slice(i, i + 30);
+    try {
+      const sn = await getDocs(query(collection(db, "shares"), where("postId", "in", chunk)));
+      chunk.forEach(id => fresh.set(id, 0));
+      sn.docs.forEach(d => { const id = d.data().postId; if (fresh.has(id)) fresh.set(id, fresh.get(id) + 1); });
+    } catch (e) { console.warn("shareCounts:", e); return; }
+  }
+  let changed = false;
+  fresh.forEach((n, id) => { if (shareCounts.get(id) !== n) changed = true; shareCounts.set(id, n); });
+  if (changed) { renderFeed(); if (currentPage === "profile") renderMyPosts(); if (currentPage === "userProfile" && viewingUid) renderUserPosts(viewingUid); }
+}
+setInterval(() => { if (me && !document.hidden) loadShareCounts(true); }, 120000);
+const cntTxt = n => n > 0 ? " " + (n > 99 ? "99+" : n) : "";
 window.toggleSavePost = id => {
   const before = notes;
   if (isSaved(id)) {
     notes = notes.filter(n => n.postId !== id);
     if (!saveNotes()) { notes = before; return; }
     toast("Đã bỏ khỏi ghi chú");
+    updateDoc(doc(db, "posts", id), { saves: arrayRemove(me.id) }).catch(() => {});
   } else {
     const p = findPost(id); if (!p) return;
     const who = (p.isAnonymous ?? true) ? "Anonymous" : (p.authorName || "Người dùng NOVA");
@@ -4368,6 +4570,7 @@ window.toggleSavePost = id => {
     notes = [{ id: crypto.randomUUID(), postId: id, text: `${who}: ${body}`.slice(0, 300), img: null, pin: false, at: Date.now() }, ...notes];
     if (!saveNotes()) { notes = before; return; }
     toast("Đã thêm vào ghi chú (Memory)");
+    updateDoc(doc(db, "posts", id), { saves: arrayUnion(me.id) }).catch(() => {});
   }
   renderNotes();
 };
@@ -4912,6 +5115,7 @@ async function syncChatHeader(){
   $("messageInput").disabled = !c || !ok;
   $("messageInput").placeholder = !c ? "Chọn cuộc trò chuyện..." : (!ok ? "Cuộc trò chuyện đang khóa..." : "Nhập tin nhắn...");
   applyChatBg($("chatWindow"), c);
+  renderReplyBar();
   const more = $("chatMore"); if (more) { more.style.display = c && c.type === "private" ? "" : "none"; }
 }
 window.blockChatPeer = () => {
@@ -5057,8 +5261,9 @@ const isSeen = (c, m) => {
   return !!m.createdAt && others.length > 0 && others.every(u => c.reads?.[u] && sortKey(c.reads[u]) >= sortKey(m.createdAt));
 };
 function updateChatDot(){
-  const unread = chats.some(c => !(c.id === currentChat && currentPage === "chat") && c.reads?.[me.id] && c.lastAt && sortKey(c.lastAt) > sortKey(c.reads[me.id]) + 2000);
-  document.querySelector('.nav-btn[data-page="chat"]')?.classList.toggle("unread", unread);
+  const n = chats.filter(c => !(c.id === currentChat && currentPage === "chat") && c.reads?.[me.id] && c.lastAt && sortKey(c.lastAt) > sortKey(c.reads[me.id]) + 2000).length;
+  document.querySelector('.nav-btn[data-page="chat"]')?.classList.toggle("unread", n > 0);
+  const d = $("chatDot"); if (d) { d.textContent = n > 9 ? "9+" : n; d.classList.toggle("show", n > 0); }
 }
 document.addEventListener("visibilitychange", () => { if (me && !document.hidden && currentPage === "chat") renderMessages(); });
 
@@ -5358,6 +5563,7 @@ async function renderMessages(stick = false){
     m, text: await decrypt(m, c), sender: c.type === "group" && m.sender !== me.id ? (await getUser(m.sender)).name : ""
   })));
   if (tok !== renderToken) return;
+  rowCache = new Map(rows.map(r => [r.m.id, { m: r.m, text: r.text, mine: r.m.sender === me.id, name: r.m.sender === me.id ? "bạn" : (senders.get(r.m.sender)?.name || peer?.name || "") }]));
   let lastDay = "";
   box.innerHTML = banner + rows.map(({ m, text, sender }) => {
     if (isMsgHidden(c.id, m.id)) return "";
@@ -5368,19 +5574,21 @@ async function renderMessages(stick = false){
     const isImg = !m.isRecalled && !locked && text.startsWith("data:image/");
     const cls = m.isRecalled ? "recalled" : locked ? "locked" : "";
     const rx = m.reactions || {}; const counts = {};
-    Object.values(rx).filter(e => EMOJIS.includes(e)).forEach(e => counts[e] = (counts[e] || 0) + 1);
+    Object.values(rx).filter(e => REACT_OK.includes(e)).forEach(e => counts[e] = (counts[e] || 0) + 1);
     const chips = Object.entries(counts).map(([e,n]) =>
       `<span class="chip ${rx[me.id] === e ? "mine" : ""}" onclick="reactMessage('${sid(m.id)}','${e}')">${e}${n > 1 ? " " + n : ""}</span>`).join("");
-    const tools = `${m.isRecalled ? "" : `<button class="tool-btn" onclick="togglePicker(this)">${ico("smile")}</button>`}
+    const orig = m.replyTo ? rowCache.get(m.replyTo) : null;
+    const quote = m.replyTo && !m.isRecalled ? `<div class="reply-quote" onclick="jumpToMsg('${sid(m.replyTo)}')"><b>${escapeHTML(orig ? (orig.mine ? "Bạn" : orig.name || "Người dùng") : "Tin nhắn gốc")}</b><span>${escapeHTML(orig ? msgSnippet(orig.text, orig.m) : "Không còn trong khung chat")}</span></div>` : "";
+    const tools = `${m.isRecalled ? "" : `<button class="tool-btn" onclick="togglePicker(this)">${ico("smile")}</button><button class="tool-btn" title="Trả lời" onclick="startReply('${sid(m.id)}')">${ico("reply")}</button>`}
       ${mine && !m.isRecalled ? `<button class="tool-btn" title="Thu hồi" onclick="recallMessage('${sid(m.id)}')">${ico("undo")}</button>` : ""}
       <button class="tool-btn" title="Xóa tin nhắn này (chỉ phía tôi)" onclick="deleteMessageForMe('${sid(m.id)}')">${ico("trash")}</button>`;
     const body = isImg ? `<img src="${escapeHTML(text)}" alt="Ảnh" data-zoom="1" style="max-width:100%;max-height:260px;border-radius:10px;display:block;cursor:pointer">` : fmtMsg(text);
     const bubbleStyle = isImg ? "padding:4px" : "";
-    return `${sep}<div class="message-wrapper ${mine ? "me" : "other"}">
+    return `${sep}<div class="message-wrapper ${mine ? "me" : "other"}" data-mid="${escapeHTML(sid(m.id))}">
       ${sender ? `<div class="sender-name">${escapeHTML(sender)}</div>` : ""}
-      <div class="msg-line"><div class="bubble-wrap"><div class="message ${mine ? "me" : "other"} ${cls}" style="${bubbleStyle}">${body}</div></div>
+      <div class="msg-line"><div class="bubble-wrap"><div class="message ${mine ? "me" : "other"} ${cls}" style="${bubbleStyle}">${quote}${body}</div></div>
       <div class="msg-tools">${tools}</div></div>
-      <div class="reaction-picker">${EMOJIS.map(e => `<span onclick="reactMessage('${sid(m.id)}','${e}')">${e}</span>`).join("")}</div>
+      <div class="reaction-picker">${EMOJIS.map(e => `<span title="${EMOJI_LABEL[e]}" aria-label="${EMOJI_LABEL[e]}" onclick="reactMessage('${sid(m.id)}','${e}')">${e}</span>`).join("")}</div>
       ${chips ? `<div class="reactions">${chips}</div>` : ""}
       <div class="msg-time">${hhmm(m.createdAt)}${mine && !m.isRecalled ? ` <span class="ticks" title="${isSeen(c, m) ? "Đã xem" : "Đã gửi"}">${ico(isSeen(c, m) ? "checks" : "check")}</span>` : ""}</div>
       ${mine ? "" : avatarHTML(c.type === "group" ? senders.get(m.sender) : peer, "mini-avatar msg-face")}</div>`;
@@ -5425,6 +5633,31 @@ window.toggleMessageLock = async msgId => {
   toast(next ? "Đã khóa tin nhắn này trên máy bạn" : "Đã mở khóa tin nhắn này");
 };
 
+let replyDraft = null, rowCache = new Map();
+const replyField = () => replyDraft && replyDraft.chat === currentChat ? { replyTo: replyDraft.id } : {};
+function msgSnippet(t, m){
+  if (!m || m.isRecalled) return "Tin nhắn đã thu hồi";
+  if (!t || t.startsWith("Không giải mã được")) return "Tin nhắn";
+  if (t.startsWith("data:image/")) return "Ảnh";
+  return t.length > 80 ? t.slice(0, 80) + "…" : t;
+}
+function renderReplyBar(){
+  const bar = $("replyBar"); if (!bar) return;
+  if (!replyDraft || replyDraft.chat !== currentChat) { bar.style.display = "none"; bar.innerHTML = ""; return; }
+  bar.style.display = "";
+  bar.innerHTML = `<div class="rb-body"><b>Đang trả lời ${escapeHTML(replyDraft.name)}</b><span>${escapeHTML(replyDraft.text)}</span></div><button type="button" onclick="clearReply()" aria-label="Hủy trả lời">${ico("x")}</button>`;
+}
+window.clearReply = () => { replyDraft = null; renderReplyBar(); };
+window.startReply = id => {
+  const r = rowCache.get(id); if (!r) return;
+  replyDraft = { id, chat: currentChat, name: r.mine ? "chính bạn" : (r.name || "người này"), text: msgSnippet(r.text, r.m) };
+  renderReplyBar(); $("messageInput")?.focus();
+};
+window.jumpToMsg = id => {
+  const el = document.querySelector(`.message-wrapper[data-mid="${sid(id)}"]`); if (!el) { toast("Tin nhắn gốc không còn trong khung chat"); return; }
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+};
 window.sendMessage = async () => {
   const c = chats.find(x => x.id === currentChat);
   if (!c) return;
@@ -5436,8 +5669,9 @@ window.sendMessage = async () => {
   if (!text) return; input.value = "";
   try {
     const enc = await encrypt(text, key);
-    await addDoc(collection(db,"chats",currentChat,"messages"), { sender: me.id, cipher: enc.cipher, iv: enc.iv, reactions: {}, isRecalled: false, createdAt: serverTimestamp() });
-    await updateDoc(doc(db,"chats",currentChat), { lastAt: serverTimestamp() });
+    await addDoc(collection(db,"chats",currentChat,"messages"), { sender: me.id, cipher: enc.cipher, iv: enc.iv, reactions: {}, isRecalled: false, createdAt: serverTimestamp(), ...replyField() });
+    await updateDoc(doc(db,"chats",currentChat), { lastAt: serverTimestamp(), lastSender: me.id });
+    clearReply();
   } catch (e) { console.error(e); input.value = text; toast("Gửi tin nhắn thất bại"); }
 };
 
@@ -5479,9 +5713,9 @@ window.sendChatImage = async input => {
   try {
     const dataUrl = await resizeImage(file, 640, false);
     const enc = await encrypt(dataUrl, key);
-    await addDoc(collection(db,"chats",currentChat,"messages"), { sender: me.id, cipher: enc.cipher, iv: enc.iv, reactions: {}, isRecalled: false, createdAt: serverTimestamp() });
-    await updateDoc(doc(db,"chats",currentChat), { lastAt: serverTimestamp() });
-    toast("Đã gửi ảnh");
+    await addDoc(collection(db,"chats",currentChat,"messages"), { sender: me.id, cipher: enc.cipher, iv: enc.iv, reactions: {}, isRecalled: false, createdAt: serverTimestamp(), ...replyField() });
+    await updateDoc(doc(db,"chats",currentChat), { lastAt: serverTimestamp(), lastSender: me.id });
+    clearReply(); toast("Đã gửi ảnh");
   } catch (e) { console.error(e); toast("Gửi ảnh thất bại"); }
 };
 
@@ -5539,7 +5773,7 @@ window.markAllRead = async () => {
 };
 
 /* ---- Rung khi có thông báo ---- */
-let notifsReady = false;
+let notifsReady = false, chatsReady = false;
 const VIB_KEY = "nova_vibrate";
 const vibEnabled = () => lsGet(VIB_KEY) !== "0";
 function renderVibBtn(){
@@ -5557,7 +5791,32 @@ window.toggleVibrate = () => {
     toast("Đã bật rung thông báo" + ("vibrate" in navigator ? "" : " (trình duyệt này không hỗ trợ rung)"));
   } else toast("Đã tắt rung thông báo");
 };
+const DEVN_KEY = "nova_dev_notif";
+const devNotifOn = () => "Notification" in window && Notification.permission === "granted" && lsGet(DEVN_KEY) === "1";
+function renderDevNotifBtn(){
+  const b = $("devNotifBtn"); if (!b) return;
+  if (!("Notification" in window)) { b.textContent = "Không hỗ trợ"; b.disabled = true; return; }
+  const on = devNotifOn();
+  b.textContent = Notification.permission === "denied" ? "Đã bị chặn" : on ? "Đang bật" : "Đang tắt";
+  b.style.borderColor = on ? "var(--purple)" : "";
+}
+window.toggleDevNotif = async () => {
+  if (!("Notification" in window)) { toast("Trình duyệt này không hỗ trợ thông báo"); return; }
+  if (devNotifOn()) { lsSet(DEVN_KEY, "0"); renderDevNotifBtn(); toast("Đã tắt thông báo trên thiết bị"); return; }
+  let p = Notification.permission;
+  if (p === "default") { try { p = await Notification.requestPermission(); } catch { p = "denied"; } }
+  if (p !== "granted") { renderDevNotifBtn(); toast("Trình duyệt đang chặn thông báo. Hãy cho phép trong cài đặt trang web rồi thử lại.", 4200); return; }
+  lsSet(DEVN_KEY, "1"); renderDevNotifBtn();
+  deviceNotify("NOVA", "Đã bật thông báo trên thiết bị", "dev_test", true);
+  toast("Đã bật thông báo trên thiết bị");
+};
+function deviceNotify(title, body, tag, force){
+  if (!devNotifOn() || (!force && quietNow())) return;
+  if (!force && !document.hidden && document.hasFocus()) return;
+  try { const n = new Notification(title, { body, tag, renotify: true }); n.onclick = () => { window.focus(); n.close(); }; } catch {}
+}
 function notifyAlert(n){
+  if (n?.text) deviceNotify("NOVA", n.text, "n_" + (n.id || ""));
   if (vibEnabled() && !quietNow()) {
     try { navigator.vibrate?.([140, 70, 140]); } catch {}
     if (!A11Y.motion) {
@@ -5574,6 +5833,13 @@ function renderAvatarBox(el, user){
 }
 function updateProfileView(){
   if (!me) return;
+  const navMe = document.querySelector('.nav-btn[data-page="profile"]');
+  if (navMe) {
+    let a = navMe.querySelector(".nav-av");
+    if (me.avatar) { if (!a) { a = document.createElement("span"); a.className = "nav-av"; navMe.insertBefore(a, navMe.firstChild); } a.innerHTML = `<img src="${escapeHTML(me.avatar)}" alt="">`; }
+    else a?.remove();
+    navMe.classList.toggle("has-av", !!me.avatar);
+  }
   const hn = $("heroName"); if (hn) hn.textContent = me.name;
   $("profileName").textContent = me.name;
   const idText = idLine(me) || me.email;
@@ -5640,7 +5906,11 @@ function renderMyShares(){
   box.innerHTML = shareGrid(myShares.map(s => shareCardHTML(s, true)));
 }
 window.unshare = async id => {
-  try { await deleteDoc(doc(db,"shares",id)); toast("Đã gỡ bài chia sẻ"); } catch { toast("Không gỡ được"); }
+  const pid = myShares.find(x => x.id === id)?.postId;
+  try {
+    await deleteDoc(doc(db,"shares",id)); toast("Đã gỡ bài chia sẻ");
+    if (pid && shareCounts.has(pid)) { shareCounts.set(pid, Math.max(0, shareCounts.get(pid) - 1)); renderFeed(); }
+  } catch { toast("Không gỡ được"); }
 };
 
 window.openShare = id => {
@@ -5667,6 +5937,7 @@ async function shareToProfile(p){
     };
     if (imgs.length) { shareObj.postImages = imgs; shareObj.postImage = imgs[0]; }
     await addDoc(collection(db,"shares"), shareObj);
+    shareCounts.set(p.id, (shareCounts.get(p.id) || 0) + 1); renderFeed();
     toast("Đã chia sẻ lên trang cá nhân"); closeModal();
   } catch (e) { console.error(e); toast("Chia sẻ thất bại"); }
 }
@@ -5773,13 +6044,14 @@ let upView = "grid";
 function userPostList(uid){
   const all = [...posts]; const ids = new Set(posts.map(p => p.id));
   extraPosts.forEach(p => { if (!ids.has(p.id)) all.push(p); });
-  return all.filter(p => !p.isShared && p.userId === uid && (p.isAnonymous ?? true) === false && canViewPost(p));
+  return all.filter(p => !p.isShared && p.userId === uid && (p.isAnonymous ?? true) === false && canViewPost(p))
+    .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 }
 function postCell(p){
   const imgs = p.images || (p.image ? [p.image] : []);
   const likes = `<span class="pc-l">${ico("heart")} ${(p.likes || []).length}</span>`;
   const lock = (p.privacy === "FRIENDS" ? ico("users") : "") + (p.sensitive ? ico("alert") : "");
-  const flag = lock ? `<span class="pc-s">${lock}</span>` : "";
+  const flag = (lock ? `<span class="pc-s">${lock}</span>` : "") + (p.pinned ? `<span class="pc-p">${ico("pin")}</span>` : "");
   if (imgs.length) return `<div class="photo-cell" onclick="openPostView('${sid(p.id)}')"><img loading="lazy" src="${escapeHTML(imgs[0])}" alt="" ${isFlagged(p) ? 'style="filter:blur(14px)"' : ""}>${imgs.length > 1 ? `<span class="pc-n">1/${imgs.length}</span>` : ""}${likes}${flag}</div>`;
   const t = (p.text || "").slice(0, 90);
   return `<div class="photo-cell txt" onclick="openPostView('${sid(p.id)}')"><div class="pc-t">${isFlagged(p) ? "Nội dung nhạy cảm" : escapeHTML(t) + ((p.text || "").length > 90 ? "…" : "")}</div>${likes}${flag}</div>`;
