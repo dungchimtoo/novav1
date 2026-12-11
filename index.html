@@ -1279,6 +1279,9 @@ body.light .post-text .mention-tag,body.light .post-text .hashtag{color:#2563eb}
 .pm-thumb .sens-hide span{display:none}
 .pm-thumb .sens-hide{padding:5px 7px;top:5px;right:5px}
 body.light .sens-wrap:not(.txt) .sens-hide{background:rgba(255,255,255,.85);color:#4c1d95}
+
+/* nova35: bảng tin gợi ý */
+.feed-note{padding:10px 14px;margin-bottom:10px;border-radius:12px;background:var(--input-bg);border:1px dashed var(--border);color:var(--muted);font-size:13px;text-align:center}
 </style>
 </head>
 
@@ -1761,6 +1764,10 @@ body.light .sens-wrap:not(.txt) .sens-hide{background:rgba(255,255,255,.85);colo
      <summary><span><svg class="ico"><use href="#i-x"/></svg> Người đã chặn <span id="blockedCount" class="muted"></span></span></summary>
      <div id="blockedList" style="padding:4px 2px 8px"></div>
     </details>
+    <div class="set-row">
+     <div><div class="set-label"><svg class="ico"><use href="#i-refresh"/></svg> Gợi ý bảng tin</div><div class="set-sub">Sở thích được học và lưu trên máy này, không gửi lên máy chủ</div></div>
+     <button class="secondary" onclick="resetFeedLearning()">Đặt lại</button>
+    </div>
    </div>
 
    <div class="set-title">Pháp lý</div>
@@ -1800,7 +1807,7 @@ body.light .sens-wrap:not(.txt) .sens-hide{background:rgba(255,255,255,.85);colo
        <li><b>Bạn cung cấp:</b> ngày sinh (không bắt buộc, năm có thể để trống), tâm trạng, bài viết, ảnh, bình luận, lượt thích, danh sách bạn bè và lời mời kết bạn.</li>
        <li><b>Tin nhắn:</b> nội dung được mã hóa trên thiết bị của bạn trước khi gửi; chúng tôi vẫn thấy thông tin về cuộc trò chuyện như ai nhắn với ai và thời điểm.</li>
        <li><b>Hoạt động:</b> thời điểm bạn hoạt động lần cuối và các thông báo gửi cho bạn.</li>
-       <li><b>Trên thiết bị của bạn:</b> khóa chat, mã PIN (đã băm), danh sách tìm kiếm gần đây và các tùy chọn giao diện.</li>
+       <li><b>Trên thiết bị của bạn:</b> khóa chat, mã PIN (đã băm), danh sách tìm kiếm gần đây, các tùy chọn giao diện và dữ liệu gợi ý bảng tin (chủ đề bạn quan tâm, bài đã xem, bài đã ẩn). Dữ liệu gợi ý chỉ nằm trên máy bạn và bạn có thể đặt lại trong Cài đặt.</li>
       </ul>
       <h4>2. Mục đích sử dụng</h4>
       <p>Để tạo và bảo vệ tài khoản, hiển thị nội dung cho đúng người, gửi thông báo, kết nối bạn bè, xử lý báo cáo vi phạm và cải thiện dịch vụ. NOVA không bán dữ liệu cá nhân của bạn.</p>
@@ -2691,7 +2698,7 @@ function listen(q, cb){
 function stopListeners(){
   unsubs.forEach(u => u()); unsubs = [];
   if (msgUnsub) { msgUnsub(); msgUnsub = null; }
-  blocksIn = new Set(); shareCounts.clear(); chatsReady = false; notifsReady = false; posts = []; incoming = []; outgoing = []; friendships = []; chats = []; notifs = []; myShares = [];
+  blocksIn = new Set(); shareCounts.clear(); feedLoadedFor = ""; feedScoreCache.clear(); chatsReady = false; notifsReady = false; posts = []; incoming = []; outgoing = []; friendships = []; chats = []; notifs = []; myShares = [];
 }
 function startListeners(){
   listen(query(collection(db,"posts"), orderBy("createdAt","desc"), limit(100)), s => {
@@ -3471,7 +3478,7 @@ function postHTML(p, withActions = true, ctx = "feed"){
   const imgs = p.images || (p.image ? [p.image] : []);
   const textBlock = (p.text ? sensWrap(p, `<div class="post-text" data-trt="${escapeHTML(trId(p.id))}">${trTextHTML(p)}</div>`, "txt") : "") + trBar(p) + pollHTML(p);
   const thumbMode = !!p.text && imgs.length === 1;
-  let html = `<div class="card post-card">
+  let html = `<div class="card post-card" data-pid="${escapeHTML(p.id)}">
     <div class="post-head">
       ${avatar}
       <div class="user-info-area">
@@ -3482,7 +3489,7 @@ function postHTML(p, withActions = true, ctx = "feed"){
         <button data-code="${escapeHTML(p.postCode)}" onclick="copyPostCode(this)">${ico("clipboard")} Copy Post ID<small>${escapeHTML(p.postCode)}</small></button>
         ${withActions && mine && !isAnon && !p.isShared ? `<button onclick="pinPost('${sid(p.id)}',${p.pinned ? "false" : "true"})">${ico("pin")} ${p.pinned ? "Bỏ ghim khỏi trang cá nhân" : "Ghim lên trang cá nhân"}</button>` : ""}
         ${withActions ? (mine ? `<button class="danger" onclick="deletePost('${sid(p.id)}')">${ico("trash")} Xóa bài</button>`
-          : `<button onclick="reportPost('${sid(p.id)}')">${ico("flag")} Báo cáo nhạy cảm</button>`) : ""}
+          : `<button onclick="hidePost('${sid(p.id)}')">${ico("eye-off")} Không quan tâm</button><button onclick="reportPost('${sid(p.id)}')">${ico("flag")} Báo cáo nhạy cảm</button>`) : ""}
       </div></details>
     </div>
     ${thumbMode ? `<div class="post-mid"><div class="pm-text">${textBlock}</div><div class="pm-thumb">${sensWrap(p, `<img src="${escapeHTML(imgs[0])}" alt="Ảnh bài viết" class="post-image" data-zoom="1" loading="lazy">`)}</div></div>` : textBlock}`;
@@ -3667,6 +3674,7 @@ window.addComment = async (id, ctx = "feed") => {
     input.value = "";
     await updateDoc(doc(db,"posts",id), { comments: arrayUnion(newComment) });
     const post = findPost(id), who = isAnonymous ? "Một người ẩn danh" : me.name;
+    learn(post, 1.5);
     if (post) {
       pushNotif(post.userId, `${who} đã bình luận bài viết của bạn`, id);
       mentionedIds(text).filter(u => u !== post.userId).forEach(u => pushNotif(u, `${who} đã nhắc đến bạn trong một bình luận`, id));
@@ -3747,7 +3755,7 @@ document.addEventListener("input", e => { if (e.target?.id === "postText" && me)
 setTimeout(updatePostSummary, 500);
 let feedMode = "foryou";
 window.setFeedMode = m => {
-  feedMode = m;
+  feedMode = m; feedScoreCache.clear();
   document.querySelectorAll("#feedTabs button").forEach(b => b.classList.toggle("on", b.dataset.f === m));
   renderFeed();
 };
@@ -3762,22 +3770,145 @@ window.closeCompose = () => {
   $("mentionDropdown").classList.remove("show");
 };
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeCompose(); });
+/* ---- THUẬT TOÁN BẢNG TIN "DÀNH CHO BẠN" (chạy trên máy, không gửi dữ liệu đi đâu) ---- */
+const FEED_W = { share: 5, comment: 3, save: 2, like: 1 };
+let interest = { t: {}, a: {} }, seenBase = new Set(), seenNow = new Set(), hiddenPosts = new Set();
+let feedScoreCache = new Map(), feedLoadedFor = "", feedUsedFallback = false, feedSaveT = 0;
+const fkey = n => `nova_${n}_${me?.id || ""}`;
+function feedLoad(){
+  if (!me || feedLoadedFor === me.id) return; feedLoadedFor = me.id;
+  try { interest = JSON.parse(lsGet(fkey("interest")) || "null") || { t: {}, a: {} }; } catch { interest = { t: {}, a: {} }; }
+  interest.t = interest.t || {}; interest.a = interest.a || {};
+  for (const g of ["t", "a"]) for (const k of Object.keys(interest[g])) { interest[g][k] *= 0.95; if (Math.abs(interest[g][k]) < 0.05) delete interest[g][k]; }
+  try { const a = JSON.parse(lsGet(fkey("seen")) || "[]"); seenBase = new Set(a); seenNow = new Set(a); } catch { seenBase = new Set(); seenNow = new Set(); }
+  try { hiddenPosts = new Set(JSON.parse(lsGet(fkey("hidden")) || "[]")); } catch { hiddenPosts = new Set(); }
+  feedScoreCache.clear();
+}
+function feedPersist(){
+  clearTimeout(feedSaveT);
+  feedSaveT = setTimeout(() => {
+    if (!me) return;
+    lsSet(fkey("interest"), JSON.stringify(interest));
+    lsSet(fkey("seen"), JSON.stringify([...seenNow].slice(-600)));
+    lsSet(fkey("hidden"), JSON.stringify([...hiddenPosts].slice(-300)));
+  }, 800);
+}
+function postTopics(p){
+  const t = new Set((p.hashtags || []).map(x => String(x).toLowerCase()));
+  extractHashtags(p.text || "").forEach(x => t.add(x));
+  return [...t].slice(0, 6);
+}
+function learn(p, w){
+  if (!p || !me) return; feedLoad();
+  const clamp = v => Math.max(-6, Math.min(6, v));
+  postTopics(p).forEach(t => { interest.t[t] = clamp((interest.t[t] || 0) + w); });
+  if (!(p.isAnonymous ?? true) && p.userId && p.userId !== me.id) interest.a[p.userId] = clamp((interest.a[p.userId] || 0) + w * 0.5);
+  feedPersist();
+}
+function markSeen(id){ if (!seenNow.has(id)) { seenNow.add(id); feedPersist(); } }
+function feedScore(p, touch){
+  const comments = (p.comments || []).reduce((a, c) => a + 1 + (c.replies || []).length, 0);
+  const eng = FEED_W.share * (shareCounts.get(p.id) || 0) + FEED_W.comment * comments + FEED_W.save * (p.saves || []).length + FEED_W.like * (p.likes || []).length;
+  const hours = Math.max(0, (Date.now() - sortKey(p.createdAt)) / 3600000);
+  const decay = 1 / Math.pow(hours + 2, 1.4);
+  const anon = p.isAnonymous ?? true;
+  return (eng + 2) * decay * Math.max(0.2, 1 + feedAffinity(p, touch) + Math.max(-0.8, Math.min(2, feedInterest(p))));
+}
+function feedAffinity(p, touch){
+  if ((p.isAnonymous ?? true) || !p.userId || p.userId === me.id) return 0;
+  let a = isFriend(p.userId) ? 0.3 : 0;
+  const c = chats.find(x => x.type === "private" && (x.members || []).includes(p.userId));
+  if (c && c.lastAt) a += 0.7 * Math.exp(-(Date.now() - sortKey(c.lastAt)) / (3 * 86400000));
+  a += Math.min(0.6, 0.15 * (touch.get(p.userId) || 0));
+  return a;
+}
+function feedInterest(p){
+  let v = 0; postTopics(p).forEach(t => { v += (interest.t[t] || 0) * 0.25; });
+  if (!(p.isAnonymous ?? true)) v += (interest.a[p.userId] || 0) * 0.15;
+  return v;
+}
+function spreadAuthors(arr){
+  const out = [], rest = arr.slice();
+  while (rest.length) {
+    const last = out.length ? out[out.length - 1].userId : null;
+    let i = rest.findIndex(p => p.userId !== last); if (i < 0) i = 0;
+    out.push(rest.splice(i, 1)[0]);
+  }
+  return out;
+}
+function buildForYou(list){
+  const touch = new Map();
+  posts.forEach(p => {
+    if (!p.userId || p.isShared) return;
+    if ((p.likes || []).includes(me.id) || (p.comments || []).some(c => c.userId === me.id)) touch.set(p.userId, (touch.get(p.userId) || 0) + 1);
+  });
+  const sc = p => { if (!feedScoreCache.has(p.id)) feedScoreCache.set(p.id, feedScore(p, touch)); return feedScoreCache.get(p.id); };
+  const byScore = (a, b) => sc(b) - sc(a);
+  const isSeen = p => p.userId !== me.id && seenBase.has(p.id);
+  const unseen = list.filter(p => !isSeen(p)), seen = list.filter(isSeen);
+  const hrs = p => (Date.now() - sortKey(p.createdAt)) / 3600000;
+  const lowEng = p => (p.likes || []).length + (p.comments || []).length + (shareCounts.get(p.id) || 0) < 3;
+  const isNew = p => hrs(p) < 6 && lowEng(p) && p.userId !== me.id && feedAffinity(p, touch) < 0.3;
+  const fresh = unseen.filter(isNew).sort((a, b) => sortKey(b.createdAt) - sortKey(a.createdAt));
+  const main = unseen.filter(p => !isNew(p)).sort(byScore);
+  const out = []; let mi = 0, fi = 0;
+  while (mi < main.length || fi < fresh.length) {
+    if ((out.length + 1) % 5 === 0 && fi < fresh.length) out.push(fresh[fi++]);
+    else if (mi < main.length) out.push(main[mi++]);
+    else out.push(fresh[fi++]);
+  }
+  feedUsedFallback = false;
+  if (out.length < 5 && seen.length) { feedUsedFallback = true; out.push(...seen.sort(byScore).slice(0, 8 - out.length)); }
+  return spreadAuthors(out);
+}
+let feedIO = null; const dwellStart = new Map();
+function endDwell(id, final){
+  const t = dwellStart.get(id); dwellStart.delete(id); if (t == null) return;
+  const p = findPost(id); if (!p || p.userId === me?.id) return;
+  const sec = (Date.now() - t) / 1000;
+  if (sec >= 1) markSeen(id);
+  if (sec >= 3) learn(p, Math.min(1, sec / 10) * 0.6);
+  else if (sec < 1 && final && currentPage === "home" && feedMode === "foryou") learn(p, -0.2);
+}
+function flushDwell(){ [...dwellStart.keys()].forEach(id => endDwell(id, false)); }
+function feedObserve(){
+  if (feedIO) { flushDwell(); feedIO.disconnect(); feedIO = null; }
+  if (!("IntersectionObserver" in window) || document.hidden) return;
+  feedIO = new IntersectionObserver(es => es.forEach(e => {
+    const id = e.target.dataset.pid; if (!id) return;
+    if (e.isIntersecting && e.intersectionRatio >= 0.5) { if (!dwellStart.has(id)) dwellStart.set(id, Date.now()); }
+    else if (dwellStart.has(id)) endDwell(id, true);
+  }), { threshold: [0, 0.5] });
+  document.querySelectorAll("#feed .post-card[data-pid]").forEach(el => feedIO.observe(el));
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) { flushDwell(); } else if (me) feedObserve(); });
+window.hidePost = id => {
+  const p = findPost(id); if (!p) return; feedLoad();
+  hiddenPosts.add(id); learn(p, -3); feedPersist();
+  toast("Đã ẩn bài. NOVA sẽ gợi ý ít bài như vậy hơn"); renderFeed();
+};
+window.resetFeedLearning = () => {
+  if (!confirm("Đặt lại gợi ý bảng tin? NOVA sẽ quên sở thích, bài đã xem và bài đã ẩn trên máy này.")) return;
+  interest = { t: {}, a: {} }; seenBase = new Set(); seenNow = new Set(); hiddenPosts = new Set(); feedScoreCache.clear();
+  ["interest", "seen", "hidden"].forEach(n => lsSet(fkey(n), n === "interest" ? '{"t":{},"a":{}}' : "[]"));
+  renderFeed(); toast("Đã đặt lại gợi ý bảng tin");
+};
+
 function renderFeed(){
   if (!me) return;
+  feedLoad();
   const focused = document.activeElement?.id || "";
   const keep = focused.startsWith("comment-feed-") ? { id: focused, val: document.activeElement.value } : null;
 
-  const visiblePosts = posts.filter(p => !p.isShared && canViewPostOnFeed(p));
+  const visiblePosts = posts.filter(p => !p.isShared && canViewPostOnFeed(p) && (p.userId === me.id || !hiddenPosts.has(p.id)));
 
   let list = visiblePosts.slice();
   if (feedMode === "following") list = list.filter(p => p.userId === me.id || ((p.isAnonymous ?? true) === false && isFriend(p.userId)));
   else if (feedMode === "latest") list.sort((a, b) => sortKey(b.createdAt) - sortKey(a.createdAt));
-  else {
-    const sc = p => ((p.likes || []).length + (p.comments || []).length * 2 + 3) / Math.pow((Date.now() - sortKey(p.createdAt)) / 3600000 + 2, 1.2);
-    list.sort((a, b) => sc(b) - sc(a));
-  }
+  else list = buildForYou(list);
   if (!list.length) { $("feed").innerHTML = `<div class="card empty">${feedMode === "following" ? "Chưa có bài viết nào từ bạn bè." : "Chưa có bài viết nào hiển thị."}</div>`; return; }
-  $("feed").innerHTML = list.map(p => postHTML(p, true, "feed")).join("");
+  $("feed").innerHTML = (feedMode === "foryou" && feedUsedFallback ? `<div class="feed-note">Bạn đã xem hết bài mới, NOVA hiện lại vài bài cũ.</div>` : "") + list.map(p => postHTML(p, true, "feed")).join("");
+  feedObserve();
   if (keep) { const el = $(keep.id); if (el) { el.value = keep.val; el.focus(); } }
 }
 
@@ -3910,6 +4041,7 @@ window.likePost = async id => {
   const liked = (p.likes || []).includes(me.id);
   try {
     await updateDoc(doc(db,"posts",id), { likes: liked ? arrayRemove(me.id) : arrayUnion(me.id) });
+    learn(p, liked ? -1 : 1);
     refreshShared(id);
   } catch { toast("Lỗi"); }
 };
@@ -4606,6 +4738,7 @@ window.toggleSavePost = id => {
     const body = isFlagged(p) ? "Nội dung nhạy cảm" : (p.text || "(bài đăng ảnh)");
     notes = [{ id: crypto.randomUUID(), postId: id, text: `${who}: ${body}`.slice(0, 300), img: null, pin: false, at: Date.now() }, ...notes];
     if (!saveNotes()) { notes = before; return; }
+    learn(p, 1);
     toast("Đã thêm vào ghi chú (Memory)");
     updateDoc(doc(db, "posts", id), { saves: arrayUnion(me.id) }).catch(() => {});
   }
@@ -5977,7 +6110,7 @@ async function shareToProfile(p){
     };
     if (imgs.length) { shareObj.postImages = imgs; shareObj.postImage = imgs[0]; }
     await addDoc(collection(db,"shares"), shareObj);
-    shareCounts.set(p.id, (shareCounts.get(p.id) || 0) + 1); renderFeed();
+    shareCounts.set(p.id, (shareCounts.get(p.id) || 0) + 1); learn(p, 2); renderFeed();
     toast("Đã chia sẻ lên trang cá nhân"); closeModal();
   } catch (e) { console.error(e); toast("Chia sẻ thất bại"); }
 }
