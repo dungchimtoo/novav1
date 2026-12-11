@@ -1366,7 +1366,7 @@ body.light .post-text .mention-tag,body.light .post-text .hashtag{color:#2563eb}
 
   <!-- Row 7 -->
   <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></symbol>
-  <symbol id="i-mask" viewBox="0 0 24 24"><path d="M4 6c0 7 3.5 13 8 15 4.5-2 8-8 8-15-3-1.5-5.5-2-8-2S7 4.5 4 6z"/><path d="M8 10h2M14 10h2"/><path d="M9 14c1 1 5 1 6 0"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24"><path d="M2.5 11.5h19"/><path d="M6 11.5L7.8 4.5h8.4L18 11.5"/><path d="M7.9 8h8.2"/><circle cx="7.5" cy="17" r="3"/><circle cx="16.5" cy="17" r="3"/><path d="M10.5 16.6c1-.8 2-.8 3 0"/></symbol>
   <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
   <symbol id="i-delete" viewBox="0 0 24 24"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></symbol>
   <symbol id="i-snake" viewBox="0 0 24 24"><path d="M17 5H9a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8H7"/><circle cx="18" cy="5" r="1" fill="currentColor"/></symbol>
@@ -5596,7 +5596,7 @@ async function renderMessages(stick = false){
       `<span class="chip ${rx[me.id] === e ? "mine" : ""}" onclick="reactMessage('${sid(m.id)}','${e}')">${e}${n > 1 ? " " + n : ""}</span>`).join("");
     const orig = m.replyTo ? rowCache.get(m.replyTo) : null;
     const quote = m.replyTo && !m.isRecalled ? `<div class="reply-quote" onclick="jumpToMsg('${sid(m.replyTo)}')"><b>${escapeHTML(orig ? (orig.mine ? "Bạn" : orig.name || "Người dùng") : "Tin nhắn gốc")}</b><span>${escapeHTML(orig ? msgSnippet(orig.text, orig.m) : "Không còn trong khung chat")}</span></div>` : "";
-    const more = (mine && !m.isRecalled) || true ? `<details class="cm-menu post-menu msg-more"><summary aria-label="Thêm">•••</summary><div>${mine && !m.isRecalled ? `<button onclick="recallMessage('${sid(m.id)}')">${ico("undo")} Thu hồi với mọi người</button>` : ""}<button class="danger" onclick="deleteMessageForMe('${sid(m.id)}')">${ico("trash")} Xóa phía tôi</button></div></details>` : "";
+    const more = (mine && !m.isRecalled) || true ? `<details class="cm-menu post-menu msg-more"><summary aria-label="Thêm">•••</summary><div>${mine && !m.isRecalled ? `<button onclick="recallMessage('${sid(m.id)}')">${ico("undo")} Thu hồi với mọi người</button>` : ""}<button class="danger" onclick="deleteMessageForMe('${sid(m.id)}')">${ico("trash")} Xóa phía tôi</button>${!mine && m.sender ? `<button class="danger" onclick="blockUser('${sid(m.sender)}')">${ico("x")} Chặn người gửi</button>` : ""}</div></details>` : "";
     const tools = `${m.isRecalled ? "" : `<button class="tool-btn" title="Cảm xúc" onclick="togglePicker(this)">${ico("smile")}</button><button class="tool-btn" title="Trả lời" onclick="startReply('${sid(m.id)}')">${ico("reply")}</button>`}${more}`;
     const body = isImg ? `<img src="${escapeHTML(text)}" alt="Ảnh" data-zoom="1" style="max-width:100%;max-height:260px;border-radius:10px;display:block;cursor:pointer">` : fmtMsg(text);
     const bubbleStyle = isImg ? "padding:4px" : "";
